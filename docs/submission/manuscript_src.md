@@ -94,7 +94,7 @@ We ran SOC plus all 64 POC combinations at 98% specificity, and re-ran six of th
 
 ## Outcomes
 
-New infections were the sum of NG, CT, and TV infections. A treatment was unnecessary if the person was not infected with the targeted pathogen at the time of treatment. An index case was a person receiving NG or CT treatment, who then triggered partner notification; people treated only with metronidazole were excluded from the false-positive measures, because metronidazole treats bacterial vaginosis as well as TV. A false-positive index case had neither NG nor CT at the time of treatment: under SOC this arises from presumptive treatment, and under POC from a false-positive test. The false-positive share was the number of false-positive index cases divided by all index cases, reported separately for women and men, and a false-positive notification was a partner notified by a false-positive index case. Presenter prevalence was NG or CT prevalence among women presenting with discharge, which sets the test's positive predictive value.
+New infections were the sum of NG, CT, and TV infections. A treatment was unnecessary if the person was not infected with the targeted pathogen at the time of treatment. Any NG, CT, or metronidazole treatment triggered partner notification. For the false-positive measures, an index case was a person receiving NG or CT treatment; people treated only with metronidazole were excluded, because metronidazole treats bacterial vaginosis as well as TV. A false-positive index case had neither NG nor CT at the time of treatment: under SOC this arises from presumptive treatment, and under POC from a false-positive test. The false-positive share was the number of false-positive index cases divided by all index cases, reported separately for women and men, and a false-positive notification was a partner notified by a false-positive index case (estimated as in the appendix). Presenter prevalence was NG or CT prevalence among women presenting with discharge, which sets the test's positive predictive value.
 
 Uncertainty is reported as the median and IQR across parameter sets. Each intervention's contribution to infections averted was estimated by exact Shapley decomposition over the three interventions, which does not depend on the order in which they are layered. Model and analysis code are available online (see data sharing).
 
@@ -104,7 +104,7 @@ Uncertainty is reported as the median and IQR across parameter sets. Each interv
 
 # Results
 
-The 30 retained parameter sets reproduced the HIV, NG, CT, and TV targets (appendix). Among women presenting with discharge in 2014–16, 53% (range 50–58) had none of NG, CT, or TV, compared with about 57% in the Zimbabwe STI Etiology Study,{Chirenje2018} and 36% (29–41) had NG or CT, compared with about 33%. Figure 2 shows the projected aetiology under SOC over 2027–40.
+The 30 retained parameter sets reproduced the HIV, NG, CT, and TV targets (appendix). Among women presenting with discharge in 2014–16, 52% (range 47–58) had none of NG, CT, or TV, compared with about 57% in the Zimbabwe STI Etiology Study,{Chirenje2018} and 37% (29–44) had NG or CT, compared with about 33% (figure 2).
 
 Relative to SOC, POC testing alone at 98% specificity averted 7·5% (IQR 6·8–8·1) of NG, CT, and TV infections over 2027–40, and reduced unnecessary NG and CT treatment by 97% (97–97). It cut the false-positive share of female index cases from 61% (59–64) to 8·1% (7·3–9·0), and of male index cases from 19% (17–22) to 1·1% (0·9–1·3; figure 3). False-positive notifications fell from about 91 500 to 6800 per year.
 
@@ -206,9 +206,9 @@ Data are median (IQR) across 30 parameter sets, or median. Infections averted ar
 
 (A) Syndromic standard of care, as applied in practice in Zimbabwe: after risk assessment and, where available, speculum examination, the share of women with (blue) and without (pink) cervical infection receiving each treatment combination. (B) Point-of-care testing for NG, CT, and TV, with treatment matched to the identified infections and presumptive treatment for bacterial vaginosis. NG=*Neisseria gonorrhoeae*. CT=*Chlamydia trachomatis*. TV=*Trichomonas vaginalis*. BV=bacterial vaginosis. VDS=vaginal discharge syndrome. POC=point-of-care.
 
-**Figure 2: Aetiology of vaginal discharge among women presenting for care under standard of care, 2027–40**
+**Figure 2: Aetiology of vaginal discharge among women presenting for care, 2014–16**
 
-Bars show the share of women presenting with VDS who carry each combination of infections (marked by the dots below), in the 30 calibrated parameter sets. Horizontal bars show the share carrying each infection. Non-STI=bacterial vaginosis, candidiasis, or idiopathic discharge. VDS=vaginal discharge syndrome.
+Vertical bars show the median share of women presenting with VDS who carry each combination of infections (marked by the dots below), across the 30 calibrated parameter sets (five seeds each); the 5% of presentations in which no infection was present at the time of presentation are not shown. Horizontal bars show the share carrying each infection. The inset compares the model with the Zimbabwe STI Etiology Study, which was a calibration target (no NG, CT, or TV) and a validation (NG or CT). Non-STI=bacterial vaginosis, candidiasis, or idiopathic discharge. NG=*Neisseria gonorrhoeae*. CT=*Chlamydia trachomatis*. TV=*Trichomonas vaginalis*. VDS=vaginal discharge syndrome.
 
 **Figure 3: Unnecessary treatment and false-positive notifications under standard of care and point-of-care testing alone, 2027–40**
 

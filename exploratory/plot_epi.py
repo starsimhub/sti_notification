@@ -96,7 +96,7 @@ def main():
         ax.spines[['top', 'right']].set_visible(False)
         if d == 'ng':
             ax.set_ylabel('prevalence (%)', fontsize=8.5)
-    axes[0, 4].legend(fontsize=6.3, frameon=False, loc='upper right')
+    axes[0, -1].legend(fontsize=6.3, frameon=False, loc='upper right')
 
     # --- bottom row: prevalence by age + sex (bars, median + whiskers) + data ---
     x = np.arange(len(AGES)); w = 0.38

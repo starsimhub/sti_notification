@@ -17,7 +17,7 @@ from matplotlib.gridspec import GridSpec
 from plot_result1 import upset_panels, VDS_PATHS, COMBOS, FONT
 
 REPO = Path(__file__).resolve().parent.parent
-VDS_CSV = REPO / 'results' / 'vds_etiology_presenters.csv'  # women presenting with discharge (diagnostics/vds_etiology.py); vds_etiology.csv is every woman with symptoms
+VDS_CSV = REPO / 'results' / 'vds_etiology_presenters_ensemble.csv'  # women presenting with discharge, 2014-16, 30 draws x 5 seeds (diagnostics/vds_etiology_ensemble.py)
 FIGS = REPO / 'figures'
 
 
@@ -25,8 +25,9 @@ def main():
     sc.fonts(add=FONT)
     sc.options(font='Libertinus Sans', fontsize=11)
 
-    vd = dict(zip(*[pd.read_csv(VDS_CSV)[c] for c in ('metric', 'value')]))
-    vds_prev = vd['vds_prev']
+    ens = pd.read_csv(VDS_CSV).set_index('metric')
+    vd = ens['median'].to_dict()
+    vds_prev = None
     marg = {p: vd[f'marg_{p}'] for p in VDS_PATHS}
     combo = {c: vd[c] for c in COMBOS}
 
@@ -43,7 +44,13 @@ def main():
     ax_set = fig.add_subplot(gs[1, 0], sharey=ax_mat)
 
     upset_panels(ax_bar, ax_mat, ax_set, marg, combo, vds_prev, fs=11)
-    ax_bar.set_title('Aetiology of VDS presentations (SOC, 2027–40)', fontsize=12, pad=6)
+    ax_bar.set_title('Women presenting with vaginal discharge, 2014–16', fontsize=12, pad=6)
+    # Comparison with the Zimbabwe STI Etiology Study (Chirenje 2018): calibration target and validation
+    rng = lambda k: f"{ens.at[k, 'median']:.0%} ({ens.at[k, 'lo']:.0%}–{ens.at[k, 'hi']:.0%})"
+    ax_bar.text(0.98, 0.95, 'Model (range across parameter sets) vs\nZimbabwe STI Etiology Study\n\n'
+                f"No NG, CT, or TV:  {rng('no_ngcttv')} vs ~57%\n"
+                f"NG or CT:  {rng('ngct')} vs ~33%",
+                transform=ax_bar.transAxes, ha='right', va='top', fontsize=9.5, linespacing=1.3)
 
     FIGS.mkdir(exist_ok=True)
     p = FIGS / 'fig_slide4_etiology.png'
