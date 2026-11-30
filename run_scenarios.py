@@ -62,6 +62,7 @@ RAW_OUT = REPO / 'raw_results'  # fat VM-only outputs (jsonl, full TS/snap parqu
 INTV_YEAR = 2027
 END_YEAR = 2040
 N_AGENTS = int(os.environ.get('N_AGENTS', 10_000))  # match the exp 13 calibration
+P_MTNZ_NEG = float(os.environ.get('P_MTNZ_NEG', 0.0))  # POC: presumptive metronidazole for test-negative women
 
 # Annualised time series we want per (cell, draw, seed).
 # Include enough that re-processing (process_results.py) can pick up new metrics
@@ -111,9 +112,18 @@ DRAWS_CSV = Path(os.environ.get(
 
 
 def build_cells():
-    """SOC + POC 4x4x4 factorial at BASE_SPEC + specificity sweep (83 cells)."""
+    """SOC + POC 4x4x4 factorial at BASE_SPEC + specificity sweep (83 cells).
+
+    With SOC_X=1, also SOC with the demand-side interventions of the specificity-sweep
+    combinations (each alone at high, all moderate, all high): the SOC counterfactual for
+    POC + the same interventions. Labels SOC_c-..._p-..._b-....
+    """
     cells = [dict(label='SOC', poc=None, care='baseline', pn='baseline', bp='none',
                   spec=None)]
+    if os.environ.get('SOC_X'):
+        for c, p, b in SPEC_SWEEP_CELLS:
+            if (c, p, b) != ('baseline', 'baseline', 'none'):
+                cells.append(dict(label=f'SOC_c-{c}_p-{p}_b-{b}', poc=None, care=c, pn=p, bp=b, spec=None))
     for c in CARE_SEEKING:
         for p in PN_INTENSITY:
             for b in CONDOM_COUNSELLING:
@@ -143,7 +153,7 @@ def build_sim(cell, seed, sim_pars):
     sim = make_sim(seed=seed, start=1985, stop=END_YEAR, n_agents=N_AGENTS,
                    poc=cell['poc'], pn_pars=PN_INTENSITY['baseline'],
                    poc_spec=None if cell['poc'] is None else cell['spec'],
-                   care_seek_mult=1.0,
+                   care_seek_mult=1.0, p_mtnz_neg=P_MTNZ_NEG,
                    fetal_health=False, verbose=0)
     set_pars_local(sim, sim_pars)
     extra_intvs = []
@@ -219,6 +229,8 @@ def extract(sim, cell, draw, sub_idx, seed):
                      'new_notified', 'new_notified_no_sti',
                      'new_attending', 'new_attended_no_sti'):
             pn_keys += [f'{base}_f', f'{base}_m']
+        pn_keys += [f'new_{kind}_{cat}_{sx}' for kind in ('index', 'notified_by', 'attending_by')
+                    for cat in getattr(pn, 'INDEX_CATEGORIES', ()) for sx in ('f', 'm')]
         for k in pn_keys:
             if k in pn.results:
                 row[f'pn_{k}'] = _wsum(pn.results[k], yv)
@@ -360,9 +372,13 @@ def main():
         raise SystemExit(f'draws not found: {DRAWS_CSV} (set DRAWS env var)')
     draws = pd.read_csv(DRAWS_CSV)
     cells = build_cells()
-    outfile = RAW_OUT / 'scenarios.jsonl'
-    ts_parquet = RAW_OUT / 'scenarios_timeseries.parquet'
-    snap_parquet = RAW_OUT / 'scenarios_snapshots.parquet'
+    if os.environ.get('CELLS'):  # regex on cell labels, to run a subset
+        import re
+        cells = [c for c in cells if re.fullmatch(os.environ['CELLS'], c['label'])]
+    tag = os.environ.get('OUT_TAG', '')  # suffix for output files, so a subset run does not overwrite the full factorial
+    outfile = RAW_OUT / f'scenarios{tag}.jsonl'
+    ts_parquet = RAW_OUT / f'scenarios{tag}_timeseries.parquet'
+    snap_parquet = RAW_OUT / f'scenarios{tag}_snapshots.parquet'
 
     if smoke:
         # Validation run: 5 cells x 5 draws x K=5 seeds = 125 sims.

@@ -147,6 +147,85 @@ class PartnerNotification(ss.Intervention):
             ss.Result('new_attended_no_sti_m', dtype=int,
                       label='PN attendees, male, no STI', auto_plot=False),
         )
+        # Index cases, and the partners they notify, by the index's status at treatment
+        # (see INDEX_CATEGORIES). A partner linked to index cases in several categories
+        # takes the first in INDEX_CATEGORIES order.
+        defs = []
+        for cat in self.INDEX_CATEGORIES:
+            for sx in ('f', 'm'):
+                defs += [ss.Result(f'new_index_{cat}_{sx}', dtype=int, auto_plot=False,
+                                   label=f'Index cases, {cat}, {sx}'),
+                         ss.Result(f'new_notified_by_{cat}_{sx}', dtype=int, auto_plot=False,
+                                   label=f'Partners notified by {cat} index cases, {sx} partners'),
+                         ss.Result(f'new_attending_by_{cat}_{sx}', dtype=int, auto_plot=False,
+                                   label=f'Partners attending from {cat} index cases, {sx} partners')]
+        self.define_results(*defs)
+        return
+
+    # Index-case categories, from the index's infections at the time of the treatment that triggered PN:
+    #   ngct:    had NG or CT
+    #   tv:      had TV (treated with metronidazole) and neither NG nor CT
+    #   fp_ngct: treated for NG/CT with neither NG, CT, nor TV (a false-positive NG/CT index)
+    #   fp_mtnz: metronidazole only, without TV (eg, non-STI discharge under SOC)
+    INDEX_CATEGORIES = ('ngct', 'tv', 'fp_ngct', 'fp_mtnz')
+
+    def _index_categories(self, index_uids):
+        """ Split this step's index cases into INDEX_CATEGORIES, using treatment outcomes recorded before clearance """
+        ti = self.ti
+        intvs = self.sim.interventions
+        ngct_tx, had_ngct, had_tv = ss.uids(), ss.uids(), ss.uids()
+        for tx_name, d_key in (('ng_tx', 'ng'), ('ct_tx', 'ct')):
+            tx = intvs.get(tx_name)
+            if tx is None:
+                continue
+            ngct_tx = ngct_tx | (tx.ti_treated == ti).uids
+            out = getattr(tx, 'outcomes', {}) or {}
+            if d_key in out:
+                had_ngct = had_ngct | out[d_key].get('successful', ss.uids()) | out[d_key].get('unsuccessful', ss.uids())
+        mtnz = intvs.get('metronidazole')
+        out = (getattr(mtnz, 'outcomes', None) or {}) if mtnz is not None else {}
+        if 'tv' in out:
+            had_tv = out['tv'].get('successful', ss.uids()) | out['tv'].get('unsuccessful', ss.uids())
+        index_uids = ss.uids(index_uids)
+        ngct = index_uids & had_ngct
+        tv = (index_uids & had_tv) - ngct
+        rest = index_uids - ngct - tv
+        fp_ngct = rest & ngct_tx
+        fp_mtnz = rest - fp_ngct
+        return dict(ngct=ngct, tv=tv, fp_ngct=fp_ngct, fp_mtnz=fp_mtnz)
+
+    def _record_by_index_category(self, index_uids, notified, attending):
+        """ Count index cases, and the partners they notified and who attended, by index category """
+        ti = self.ti
+        female = self.sim.people.female
+        cats = self._index_categories(index_uids)
+        # (index, partner) pairs over the current network, and its history if used
+        nets = [self._cur_nw] + ([self._cur_nw.history] if self._use_previous and self._cur_nw.history is not None else [])
+        idx_end, par_end = [], []
+        for nw in nets:
+            p1, p2 = np.asarray(nw.p1), np.asarray(nw.p2)
+            p1_idx, p2_idx = np.isin(p1, index_uids), np.isin(p2, index_uids)
+            one = p1_idx ^ p2_idx
+            idx_end.append(np.where(p1_idx, p1, p2)[one])
+            par_end.append(np.where(p1_idx, p2, p1)[one])
+        idx_end, par_end = np.concatenate(idx_end), np.concatenate(par_end)
+        assigned_not, assigned_att = ss.uids(), ss.uids()
+        for cat in self.INDEX_CATEGORIES:
+            c = cats[cat]
+            if len(c):
+                self.results[f'new_index_{cat}_f'][ti] += int(female[c].sum())
+                self.results[f'new_index_{cat}_m'][ti] += int((~female[c]).sum())
+            partners = ss.uids(np.unique(par_end[np.isin(idx_end, c)])) if len(c) else ss.uids()
+            for kind, group in (('notified', notified), ('attending', attending)):
+                done = assigned_not if kind == 'notified' else assigned_att
+                mine = (partners & group) - done
+                if len(mine):
+                    self.results[f'new_{kind}_by_{cat}_f'][ti] += int(female[mine].sum())
+                    self.results[f'new_{kind}_by_{cat}_m'][ti] += int((~female[mine]).sum())
+                if kind == 'notified':
+                    assigned_not = assigned_not | mine
+                else:
+                    assigned_att = assigned_att | mine
         return
 
     def notify_attendees(self, uids):
@@ -309,6 +388,8 @@ class PartnerNotification(ss.Intervention):
                 f_att = female[all_attending]
                 self.results['new_attended_no_sti_f'][ti] += int((no_sti_att & f_att).sum())
                 self.results['new_attended_no_sti_m'][ti] += int((no_sti_att & ~f_att).sum())
+
+        self._record_by_index_category(index_uids, all_notified, all_attending)
 
         if len(all_attending):
             self.ti_notified[all_attending] = self.ti

@@ -237,7 +237,14 @@ def accuracy_dict(value, diseases=('ng', 'ct', 'tv')):
 
 def make_testing(poc=None, stop=2040, poc_sens=None, poc_spec=None,
                  fsw_outreach=False,
-                 fsw_coverage_per_step=0.10):
+                 fsw_coverage_per_step=0.10, p_mtnz_neg=0.0):
+    """NG/CT/TV detection (syndromic, and the POC panel if ``poc``) and treatments.
+
+    ``p_mtnz_neg``: under POC, the probability that a woman testing negative for NG, CT, and TV
+    is given presumptive metronidazole (for bacterial vaginosis). It is a separate treatment,
+    ``mtnz_presumptive``, which is not an index treatment, so it does not trigger partner
+    notification. Default 0, as in the runs up to Nov 2026.
+    """
 
     intv_year = 2027
     sens = accuracy_dict(poc_sens) or POC_SENS
@@ -339,6 +346,9 @@ def make_testing(poc=None, stop=2040, poc_sens=None, poc_spec=None,
     # that doesn't exist under syndromic management, and is large enough to
     # materially shift NG's endemic equilibrium under POC.
     detection = [syndromic_vds, syndromic_uds]
+    presumptive = []
+    if poc and p_mtnz_neg > 0:
+        presumptive = [sti.STITreatment(diseases=['tv', 'bv'], name='mtnz_presumptive', label='mtnz_presumptive')]
     if poc:
         # POC etiological panel: single eligibility filter for both sexes,
         # high-sensitivity molecular test per pathogen, no presumptive
@@ -355,8 +365,8 @@ def make_testing(poc=None, stop=2040, poc_sens=None, poc_spec=None,
             eligibility=seeking_care_any,
             treatments=treatments,
             disease_treatment_map=disease_treatment_map,
-            negative_treatments=[],
-            pars=dict(sens=sens, spec=spec),
+            negative_treatments=presumptive,
+            pars=dict(sens=sens, spec=spec, p_mtnz=ss.bernoulli(p=p_mtnz_neg)),
         )
         detection.append(panel)
 
@@ -386,7 +396,7 @@ def make_testing(poc=None, stop=2040, poc_sens=None, poc_spec=None,
     # explicit: make_testing builds NG/CT/TV testing + treatments and
     # make_pn builds the single PN intervention.
 
-    return detection + treatments
+    return detection + treatments + presumptive
 
 
 class CondomCounseling(ss.Intervention):

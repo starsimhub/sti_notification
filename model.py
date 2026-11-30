@@ -97,7 +97,7 @@ def make_networks(dur_recall=ss.years(0.25)):
 def make_interventions(poc=None, pn_pars=None, stop=2040,
                        poc_sens=None, poc_spec=None,
                        fsw_outreach=False, fsw_coverage_per_step=0.10,
-                       presenter_etiology=True):
+                       presenter_etiology=True, p_mtnz_neg=0.0):
     """Orchestrate intervention construction.
 
     Layout (top to bottom in the returned list):
@@ -120,7 +120,8 @@ def make_interventions(poc=None, pn_pars=None, stop=2040,
         intvs.append(PresenterEtiology())
     intvs += make_testing(poc=poc, stop=stop, poc_sens=poc_sens, poc_spec=poc_spec,
                           fsw_outreach=fsw_outreach,
-                          fsw_coverage_per_step=fsw_coverage_per_step)
+                          fsw_coverage_per_step=fsw_coverage_per_step,
+                          p_mtnz_neg=p_mtnz_neg)
     intvs.append(make_pn(poc=poc, pn_pars=pn_pars))
     return intvs
 
@@ -130,7 +131,7 @@ def make_sim(seed=1, n_agents=5e3, start=1985, stop=2030,
              dur_recall=ss.years(0.25),
              fetal_health=True, care_seek_mult=1.0, verbose=1/12,
              fsw_outreach=False, fsw_coverage_per_step=0.10,
-             presenter_etiology=True, **legacy):
+             presenter_etiology=True, p_mtnz_neg=0.0, **legacy):
     """Build the Zimbabwe NG/CT/TV/BV + HIV sim.
 
     Legacy syphilis keyword arguments (``which``, ``poc_syph``,
@@ -147,7 +148,8 @@ def make_sim(seed=1, n_agents=5e3, start=1985, stop=2030,
                                        poc_sens=poc_sens, poc_spec=poc_spec,
                                        fsw_outreach=fsw_outreach,
                                        fsw_coverage_per_step=fsw_coverage_per_step,
-                                       presenter_etiology=presenter_etiology)
+                                       presenter_etiology=presenter_etiology,
+                                       p_mtnz_neg=p_mtnz_neg)
 
     # FetalHealth tracks adverse birth outcomes; the sti_fetal connector
     # translates NG/CT/TV infections + treatments into FetalHealth API calls.
