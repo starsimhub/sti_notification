@@ -122,7 +122,9 @@ def main():
 
     FIGS.mkdir(exist_ok=True)
     p = FIGS / 'fig_slide5.png'
-    fig.savefig(p, dpi=200)
+    fig.savefig(p, dpi=200, bbox_inches='tight')
+    for ext in ('pdf', 'svg'):
+        fig.savefig(p.with_suffix(f'.{ext}'), bbox_inches='tight')
     print('wrote', p)
 
 

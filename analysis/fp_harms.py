@@ -196,6 +196,8 @@ def fig_mechanism(d):
     ax.legend(title='Specificity', frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(FIG / 'fig_fp_mechanism.png', dpi=200)
+    for ext in ('pdf', 'svg'):
+        fig.savefig(FIG / f'fig_fp_mechanism.{ext}')
     plt.close(fig)
 
 
@@ -214,6 +216,8 @@ def fig_harm_benefit(d):
     cb.set_label('Partner notification intensity')
     fig.tight_layout()
     fig.savefig(FIG / 'fig_harm_benefit.png', dpi=200)
+    for ext in ('pdf', 'svg'):
+        fig.savefig(FIG / f'fig_harm_benefit.{ext}')
     plt.close(fig)
 
 

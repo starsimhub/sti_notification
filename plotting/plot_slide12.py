@@ -167,6 +167,8 @@ def draw_heatmap_grid(arm_pct, cbar_label, out_png, censor_negative=False, with_
 
     out_png.parent.mkdir(exist_ok=True)
     fig.savefig(out_png, dpi=200, bbox_inches='tight')
+    for ext in ('pdf', 'svg'):
+        fig.savefig(Path(out_png).with_suffix(f'.{ext}'), bbox_inches='tight')
     print(f'wrote {out_png}')
 
 

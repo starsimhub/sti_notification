@@ -35,19 +35,21 @@ def main():
     # first bar (~62% BV-only).
     fig = pl.figure(figsize=(5.88, 4.25))
     gs = GridSpec(2, 2, figure=fig,
-                  width_ratios=[0.85, 5], height_ratios=[3.6, 1.6],
-                  left=0.01, right=0.985, top=0.94, bottom=0.11,
-                  hspace=0.06, wspace=0.14)
+                  width_ratios=[1.05, 5], height_ratios=[3.6, 1.6],
+                  left=0.07, right=0.985, top=0.94, bottom=0.11,
+                  hspace=0.06, wspace=0.32)
     ax_bar = fig.add_subplot(gs[0, 1])
     ax_mat = fig.add_subplot(gs[1, 1], sharex=ax_bar)
     ax_set = fig.add_subplot(gs[1, 0], sharey=ax_mat)
 
     upset_panels(ax_bar, ax_mat, ax_set, marg, combo, vds_prev, fs=11)
-    ax_bar.set_title('Etiology of VDS presentations (SOC, 2027–40)', fontsize=12, pad=6)
+    ax_bar.set_title('Aetiology of VDS presentations (SOC, 2027–40)', fontsize=12, pad=6)
 
     FIGS.mkdir(exist_ok=True)
     p = FIGS / 'fig_slide4_etiology.png'
     fig.savefig(p, dpi=200)
+    for ext in ('pdf', 'svg'):
+        fig.savefig(p.with_suffix(f'.{ext}'))
     print('wrote', p)
 
 
