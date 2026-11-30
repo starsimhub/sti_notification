@@ -105,3 +105,47 @@ PN_LEVELS = list(PN_INTENSITY)
 CC_LEVELS = list(CONDOM_COUNSELLING)
 BP_LEVELS = CC_LEVELS
 CARE_LEVELS = list(CARE_SEEKING)
+
+
+# --- Partner-notification strategies (Dec 2026 redesign) --------------------
+# The PN-focused design (run_scenarios.py with DESIGN=pn): SOC and POC, each with
+# these strategies from 2027. Evidence in docs/pn_strategies_review.md. Each entry has
+# notify_rates / attendance_rates (as PN_INTENSITY), and optionally notify_previous /
+# attend_previous (partnerships ended in the last 3 months) and ept.
+#
+#   none      no partner notification from 2027 (reference for PN's benefit and harm)
+#   current   patient referral with slips as calibrated: stable male partner of a
+#             female index reached 0.20 x 0.50 = 0.10, casual 0.025 (youth-like; STICH)
+#   ipsaz     current, with notification x2.5: stable male partner reached 0.25,
+#             as in IPSAZ antenatal care (Martin 2025); a sensitivity on current
+#   enhanced  enhanced PN counselling (Mathews 2021, Cape Town RCT): notification by
+#             male index cases x1.35 (45% -> 61%), by female index cases unchanged
+#             (69% -> 70%); casual partners x1.5 (35.5% -> 56.6%); attendance unchanged
+#   ept       expedited partner therapy (hypothetical in Zimbabwe): the index offers EPT to
+#             a partner with probability 0.75 (stable; Juma 2026 uptake [verify]) or 0.40
+#             (casual), who takes it with probability 0.90 (Omollo 2021): stable 0.68 and
+#             casual 0.36 reached, as in Nuwaha 2001 (74%, 34%); partners are treated
+#             with their index's regimen, without testing
+#   *_past    adds partnerships ended in the last 3 months: extrapolated (no data)
+_BASE_ATT = PN_INTENSITY['baseline']['attendance_rates']
+PN_STRATEGIES = {
+    'none':     dict(notify_rates={'stable': 0.0, 'casual': 0.0}, attendance_rates=_BASE_ATT),
+    'current':  PN_INTENSITY['baseline'],
+    'ipsaz':    dict(notify_rates={'stable': 0.50, 'casual': 0.25}, attendance_rates=_BASE_ATT),
+    'enhanced': dict(notify_rates={'stable': {'f': 0.27, 'm': 0.20}, 'casual': {'f': 0.15, 'm': 0.15}},
+                     attendance_rates=_BASE_ATT),
+    'ept':      dict(notify_rates={'stable': 0.75, 'casual': 0.40},
+                     attendance_rates={'stable': {'f': 0.90, 'm': 0.90}, 'casual': {'f': 0.90, 'm': 0.90}},
+                     ept=True),
+}
+PN_STRATEGIES['current_past'] = dict(PN_STRATEGIES['current'], notify_previous=0.15, attend_previous=0.25)
+PN_STRATEGIES['ept_past'] = dict(PN_STRATEGIES['ept'], notify_previous=0.25, attend_previous=0.90)
+
+# Stylised reach sweep: a share r of current stable partners and r/2 of casual partners
+# are reached (notified and attend), for "how good does PN have to be?"
+PN_REACH = (0.05, 0.10, 0.20, 0.30, 0.45, 0.60, 0.75, 0.90)
+_ALL_ATTEND = {'stable': {'f': 1.0, 'm': 1.0}, 'casual': {'f': 1.0, 'm': 1.0}}
+for _r in PN_REACH:
+    PN_STRATEGIES[f'reach-{_r:g}'] = dict(notify_rates={'stable': _r, 'casual': _r / 2}, attendance_rates=_ALL_ATTEND)
+
+PN_SPEC_SWEEP_STRATEGIES = ('current', 'ept')  # POC cells re-run at the other SPEC_SWEEP values

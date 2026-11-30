@@ -62,7 +62,11 @@ class PartnerNotification(ss.Intervention):
 
         self.define_states(
             ss.FloatArr('ti_notified'),
+            ss.FloatArr('referred_by'),  # The index case who notified this person (last attendance); they are not notified back by this person
+            ss.FloatArr('ti_ept'),  # When this person was given expedited partner therapy (EPT)
         )
+        self.ept = False  # If True, attending partners receive their index case's treatment directly (EPT) instead of being tested
+        self.block_back_notification = True  # An index reached through PN does not notify back the person who referred them
         self._cur_nw = None
         self._use_previous = False
         self.current_partner_edges = defaultdict(list)
@@ -203,12 +207,11 @@ class PartnerNotification(ss.Intervention):
         nets = [self._cur_nw] + ([self._cur_nw.history] if self._use_previous and self._cur_nw.history is not None else [])
         idx_end, par_end = [], []
         for nw in nets:
-            p1, p2 = np.asarray(nw.p1), np.asarray(nw.p2)
-            p1_idx, p2_idx = np.isin(p1, index_uids), np.isin(p2, index_uids)
-            one = p1_idx ^ p2_idx
-            idx_end.append(np.where(p1_idx, p1, p2)[one])
-            par_end.append(np.where(p1_idx, p2, p1)[one])
+            i, j, _ = self._pairs(nw, index_uids)
+            idx_end.append(i)
+            par_end.append(j)
         idx_end, par_end = np.concatenate(idx_end), np.concatenate(par_end)
+        self._last_pairs = (idx_end, par_end)
         assigned_not, assigned_att = ss.uids(), ss.uids()
         for cat in self.INDEX_CATEGORIES:
             c = cats[cat]
@@ -226,6 +229,22 @@ class PartnerNotification(ss.Intervention):
                     assigned_not = assigned_not | mine
                 else:
                     assigned_att = assigned_att | mine
+        return
+
+    INDEX_TREATMENTS = ('ng_tx', 'ct_tx', 'metronidazole')
+
+    def deliver_ept(self, idx_end, par_end):
+        """ Expedited partner therapy: each attending partner is queued for the treatments their index case
+        received this step, without testing. Treatment is given next step; recipients are not index cases. """
+        intvs = self.sim.interventions
+        for name in self.INDEX_TREATMENTS:
+            tx = intvs.get(name)
+            if tx is None or callable(tx.eligibility):
+                continue
+            got = np.isin(idx_end, (tx.ti_treated == self.ti).uids)
+            if got.any():
+                tx.eligibility = tx.eligibility | ss.uids(np.unique(par_end[got]))
+        self.ti_ept[ss.uids(np.unique(par_end))] = self.ti
         return
 
     def notify_attendees(self, uids):
@@ -253,19 +272,35 @@ class PartnerNotification(ss.Intervention):
         ``pn_rates`` callables map unrecognized edge_type ints to
         probability 0, gracefully disabling edge-type stratification.
         """
-        p1_is_index = np.isin(nw.p1, index_uids)
-        p2_is_index = np.isin(nw.p2, index_uids)
-        # XOR: keep edges where exactly one endpoint is an index.
-        has_one_index = p1_is_index ^ p2_is_index
-        partner_uids = np.where(p1_is_index, nw.p2, nw.p1)[has_one_index]
+        idx_end, partner_uids, keep = self._pairs(nw, index_uids)
         if hasattr(nw, 'edges') and 'edge_type' in nw.edges:
-            edge_types = nw.edges.edge_type[has_one_index]
+            edge_types = nw.edges.edge_type[keep]
         else:
             edge_types = np.full(len(partner_uids), -1, dtype=int)
         return partner_uids, edge_types
 
+    def _pairs(self, nw, index_uids):
+        """ (index, partner) pairs over the edges of ``nw`` with exactly one index endpoint, and the edge mask.
+
+        A partner who notified this index case (``referred_by``) in the last 3 months is excluded: an index
+        case who was reached through partner notification does not notify back the person who referred them.
+        """
+        p1, p2 = np.asarray(nw.p1), np.asarray(nw.p2)
+        p1_is_index = np.isin(p1, index_uids)
+        p2_is_index = np.isin(p2, index_uids)
+        keep = p1_is_index ^ p2_is_index  # Edges connecting two index cases drop out
+        idx_end = np.where(p1_is_index, p1, p2)
+        par_end = np.where(p1_is_index, p2, p1)
+        iu = ss.uids(idx_end)
+        recent = (self.ti - np.asarray(self.ti_notified[iu])) <= 3  # Referred within the last 3 months (NaN compares False)
+        if self.block_back_notification:
+            keep = keep & ~(recent & (np.asarray(self.referred_by[iu]) == par_end))
+        return idx_end[keep], par_end[keep], keep
+
     def step(self):
-        index_uids = self.eligibility(self.sim)
+        index_uids = ss.uids(self.eligibility(self.sim))
+        # People treated through EPT (queued last step) have no diagnosis, so they are not index cases
+        index_uids = index_uids[~(np.asarray(self.ti_ept[index_uids]) == self.ti - 1)]
         if len(index_uids) == 0:
             return
 
@@ -393,7 +428,13 @@ class PartnerNotification(ss.Intervention):
 
         if len(all_attending):
             self.ti_notified[all_attending] = self.ti
-            self.notify_attendees(all_attending)
+            idx_end, par_end = self._last_pairs
+            m = np.isin(par_end, all_attending)
+            self.referred_by[ss.uids(par_end[m])] = idx_end[m]
+            if self.ept:
+                self.deliver_ept(idx_end[m], par_end[m])
+            else:
+                self.notify_attendees(all_attending)
 
         if self.trace_events is not None:
             self._log_trace(index_uids, cur_notified, cur_attending)

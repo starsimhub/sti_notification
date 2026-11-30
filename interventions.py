@@ -547,11 +547,15 @@ class PNIntensitySwitch(ss.Intervention):
     """
 
     def __init__(self, notify_rates, attendance_rates, start=2027,
-                 pn_name='pn', name='pn_intensity_switch', *args, **kwargs):
+                 pn_name='pn', name='pn_intensity_switch',
+                 notify_previous=0.0, attend_previous=0.0, ept=False, *args, **kwargs):
         super().__init__(name=name)
         self.update_pars(*args, **kwargs)
         self.notify_rates = notify_rates
         self.attendance_rates = attendance_rates
+        self.notify_previous = notify_previous  # Partnerships ended within the network's memory (3 months)
+        self.attend_previous = attend_previous
+        self.ept = ept  # Attending partners get the index's treatment without testing
         self.start = start
         self.pn_name = pn_name
         self._fired = False
@@ -579,5 +583,10 @@ class PNIntensitySwitch(ss.Intervention):
             pn.pars.p_notify_current.set(p=_pn_rates(self.notify_rates))
         if hasattr(pn.pars, 'p_attends_current'):
             pn.pars.p_attends_current.set(p=_pn_rates(self.attendance_rates))
+        if self.notify_previous > 0:
+            pn.pars.p_notify_previous.set(p=self.notify_previous)
+            pn.pars.p_attends_previous.set(p=self.attend_previous)
+            pn._use_previous = True
+        pn.ept = self.ept
         self._fired = True
         return

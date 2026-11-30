@@ -55,7 +55,8 @@ from _pipeline import row_to_sim_pars, set_pars_local                 # noqa
 from model import make_sim                                            # noqa
 from interventions import condom_counseling, CareSeekScaler, PNIntensitySwitch  # noqa
 from scenarios import (CARE_SEEKING, PN_INTENSITY, CONDOM_COUNSELLING,  # noqa
-                       BASE_SPEC, SPEC_SWEEP, SPEC_SWEEP_CELLS)
+                       BASE_SPEC, SPEC_SWEEP, SPEC_SWEEP_CELLS,
+                       PN_STRATEGIES, PN_SPEC_SWEEP_STRATEGIES)
 
 OUT = REPO / 'results'          # small, committable aggregates (kavg CSV)
 RAW_OUT = REPO / 'raw_results'  # fat VM-only outputs (jsonl, full TS/snap parquets)
@@ -111,6 +112,21 @@ DRAWS_CSV = Path(os.environ.get(
     REPO / 'experiments' / '13_2026-11-25_nonsti_vds' / 'outputs' / 'draws_used.csv'))
 
 
+def build_pn_cells():
+    """The PN-focused design (DESIGN=pn): SOC and POC (BASE_SPEC), each with every PN_STRATEGIES entry,
+    plus POC with PN_SPEC_SWEEP_STRATEGIES at the other SPEC_SWEEP values. No care-seeking or counselling."""
+    cells = []
+    for strat in PN_STRATEGIES:
+        cells.append(dict(label=f'SOC_pn-{strat}', poc=None, care='baseline', pn=strat, bp='none', spec=None))
+        cells.append(dict(label=f'POC_pn-{strat}', poc=True, care='baseline', pn=strat, bp='none', spec=BASE_SPEC))
+    for spec in SPEC_SWEEP:
+        if spec == BASE_SPEC:
+            continue
+        for strat in PN_SPEC_SWEEP_STRATEGIES:
+            cells.append(dict(label=f'POC_pn-{strat}_s-{spec:g}', poc=True, care='baseline', pn=strat, bp='none', spec=spec))
+    return cells
+
+
 def build_cells():
     """SOC + POC 4x4x4 factorial at BASE_SPEC + specificity sweep (83 cells).
 
@@ -160,11 +176,14 @@ def build_sim(cell, seed, sim_pars):
     csm = CARE_SEEKING[cell['care']]
     if csm != 1.0:
         extra_intvs += CareSeekScaler(mult=csm, start=INTV_YEAR)
-    if cell['pn'] != 'baseline':
-        pn_int = PN_INTENSITY[cell['pn']]
+    if cell['pn'] not in ('baseline', 'current'):
+        pn_int = PN_INTENSITY.get(cell['pn']) or PN_STRATEGIES[cell['pn']]
         extra_intvs.append(PNIntensitySwitch(
             notify_rates=pn_int['notify_rates'],
             attendance_rates=pn_int['attendance_rates'],
+            notify_previous=pn_int.get('notify_previous', 0.0),
+            attend_previous=pn_int.get('attend_previous', 0.0),
+            ept=pn_int.get('ept', False),
             start=INTV_YEAR))
     if cell['bp'] != 'none':
         bp = CONDOM_COUNSELLING[cell['bp']]
@@ -371,7 +390,7 @@ def main():
     if not DRAWS_CSV.exists():
         raise SystemExit(f'draws not found: {DRAWS_CSV} (set DRAWS env var)')
     draws = pd.read_csv(DRAWS_CSV)
-    cells = build_cells()
+    cells = build_pn_cells() if os.environ.get('DESIGN') == 'pn' else build_cells()
     if os.environ.get('CELLS'):  # regex on cell labels, to run a subset
         import re
         cells = [c for c in cells if re.fullmatch(os.environ['CELLS'], c['label'])]
