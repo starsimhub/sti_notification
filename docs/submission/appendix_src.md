@@ -1,6 +1,6 @@
 ---
 title: "Supplementary appendix"
-subtitle: "The false-positive share of partner notifications rises as curable sexually transmitted infections decline: a modelling study of point-of-care testing and demand-side interventions in Zimbabwe"
+subtitle: "The shrinking specificity dividend of point-of-care STI testing in Zimbabwe: a modelling study"
 author:
   - "Robyn M Stuart, Lori M Newman, Michael Marks, Griffins Manguro,"
   - "Chido Dziva Chikwari, Remco P H Peters, Darcy W Rao"

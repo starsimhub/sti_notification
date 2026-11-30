@@ -1,5 +1,5 @@
 ---
-title: "The false-positive share of partner notifications rises as curable sexually transmitted infections decline: a modelling study of point-of-care testing and demand-side interventions in Zimbabwe"
+title: "The shrinking specificity dividend of point-of-care STI testing in Zimbabwe: a modelling study"
 ---
 
 Robyn M Stuart [degree], Lori M Newman [degree], Michael Marks [degree], Griffins Manguro [degree], Chido Dziva Chikwari [degree], Remco P H Peters [degree], Darcy W Rao [degree]
@@ -116,7 +116,7 @@ At 95% specificity the false-positive share of female index cases with all inter
 
 # Discussion
 
-Replacing syndromic management with POC NG, CT, and TV testing sharply reduces the share of partner notifications triggered by a false-positive diagnosis, but that gain is not permanent. As care-seeking, partner notification, and condom counselling reduce NG and CT, the women presenting with discharge are increasingly those with bacterial vaginosis, candidiasis, or no identified pathogen, so the positive predictive value of even a highly specific test falls. At 98% specificity the false-positive share of female index cases climbed back from 8% with POC alone to 12% with all interventions at high intensity, and from 17% to 25% at 95% specificity. Because the same interventions notify more partners per index case, the number of false-positive notifications rose six-fold. Meanwhile, the combined interventions averted a third of curable STI infections over 2027–40.
+Replacing syndromic management with POC NG, CT, and TV testing sharply reduces the share of partner notifications triggered by a false-positive diagnosis, but this specificity dividend shrinks as the programme succeeds. As care-seeking, partner notification, and condom counselling reduce NG and CT, the women presenting with discharge are increasingly those with bacterial vaginosis, candidiasis, or no identified pathogen, so the positive predictive value of even a highly specific test falls. At 98% specificity the false-positive share of female index cases climbed back from 8% with POC alone to 12% with all interventions at high intensity, and from 17% to 25% at 95% specificity. Because the same interventions notify more partners per index case, the number of false-positive notifications rose six-fold. Meanwhile, the combined interventions averted a third of curable STI infections over 2027–40.
 
 This is a direct consequence of the aetiology of VDS. Fewer than half of women presenting with discharge in Zimbabwe have an STI,^4^ and our calibrated model reproduces this. Non-STI discharge is unaffected by STI control, so its share of presentations can only grow as STIs decline, and partner notification triggered from the VDS pathway increasingly follows presentations in which a positive result is most likely to be wrong.
 

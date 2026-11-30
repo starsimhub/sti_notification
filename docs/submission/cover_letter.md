@@ -5,7 +5,7 @@ The Editor
 
 Dear Editor,
 
-We are pleased to submit our Article, "The false-positive share of partner notifications rises as curable sexually transmitted infections decline: a modelling study of point-of-care testing and demand-side interventions in Zimbabwe", for consideration in *The Lancet Global Health*.
+We are pleased to submit our Article, "The shrinking specificity dividend of point-of-care STI testing in Zimbabwe: a modelling study", for consideration in *The Lancet Global Health*.
 
 Point-of-care tests for gonorrhoea, chlamydia, and trichomoniasis are now being introduced in place of syndromic management of vaginal discharge across sub-Saharan Africa. They are often paired with efforts to raise care-seeking and strengthen partner notification. A test's positive predictive value falls as the prevalence of infection among the people tested falls, so a successful programme lowers the predictive value of its own test. Because most women presenting with vaginal discharge do not have a sexually transmitted infection, this effect is large. Each false-positive diagnosis can lead to the notification of a partner, with the risks of blame, relationship breakdown, and violence that disclosure carries.
 
