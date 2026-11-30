@@ -1,6 +1,6 @@
 ---
 title: "Supplementary appendix"
-subtitle: "The shrinking specificity dividend of point-of-care STI testing in Zimbabwe: a modelling study"
+subtitle: "Weighing the harms and benefits of partner notification for curable STIs in Zimbabwe: a modelling study"
 author:
   - "Robyn M Stuart, Lori M Newman, Michael Marks, Griffins Manguro,"
   - "Chido Dziva Chikwari, Remco P H Peters, Darcy W Rao"
@@ -18,7 +18,7 @@ We describe the model following the ODD (overview, design concepts, and details)
 
 ## 1.1 Purpose
 
-The model projects how replacing syndromic management of vaginal discharge syndrome (VDS) with point-of-care (POC) testing for *Neisseria gonorrhoeae* (NG), *Chlamydia trachomatis* (CT), and *Trichomonas vaginalis* (TV), alone and combined with demand-side interventions, changes curable STI incidence and the share of index cases and partner notifications that follow a false-positive diagnosis in Zimbabwe. It is designed to reproduce three patterns: Zimbabwe's HIV epidemic since 2000, the prevalence of NG, CT, and TV among adults and young women, and the aetiology of VDS among women presenting for care.
+The model estimates the benefits (infections averted) and harms (notifications asked of women, and unwarranted notifications) of partner-notification strategies for *Neisseria gonorrhoeae* (NG), *Chlamydia trachomatis* (CT), and *Trichomonas vaginalis* (TV) in Zimbabwe, under syndromic management of vaginal discharge syndrome (VDS) and under point-of-care (POC) testing. It is designed to reproduce three patterns: Zimbabwe's HIV epidemic since 2000, the prevalence of NG, CT, and TV among adults and young women, and the aetiology of VDS among women presenting for care.
 
 ## 1.2 Entities, state variables, and scales
 
@@ -28,11 +28,11 @@ The model runs from 1985 to 2040 with a monthly time step. 10 000 agents represe
 
 ## 1.3 Process overview and scheduling
 
-Each month the model updates, in order: demography (ageing, births, deaths, and migration); the sexual network (sexual debut, partnership formation and dissolution); disease progression, including the onset of symptoms and the decision to seek care; interventions; and transmission over the network. Interventions run in a fixed order: HIV testing, antiretroviral therapy (ART), voluntary medical male circumcision (VMMC), and pre-exposure prophylaxis; recording of the infection status of people presenting for care; syndromic management or the POC panel; NG, CT, and metronidazole treatment; partner notification; and, in scenarios, the demand-side interventions. Detection precedes treatment within the step, so people presenting under SOC and POC are treated in the same month.
+Each month the model updates, in order: demography (ageing, births, deaths, and migration); the sexual network (sexual debut, partnership formation and dissolution); disease progression, including the onset of symptoms and the decision to seek care; interventions; and transmission over the network. Interventions run in a fixed order: HIV testing, antiretroviral therapy (ART), voluntary medical male circumcision (VMMC), and pre-exposure prophylaxis; recording of the infection status of people presenting for care; syndromic management or the POC panel; NG, CT, and metronidazole treatment; partner notification; and, in scenarios, the switch to the scenario's partner-notification strategy in 2027. Detection precedes treatment within the step, so people presenting under SOC and POC are treated in the same month.
 
 ## 1.4 Design concepts
 
-Population-level prevalence, incidence, the aetiology of VDS presentations, and the false-positive share of index cases emerge from individual infection, symptom, care-seeking, testing, and partner-notification events. Stochasticity enters through partnership formation, transmission, natural history, care-seeking, test results, and notification; each parameter set is run with five random seeds, and seeds are paired across scenarios so that differences between scenarios are not driven by random noise. Model outputs are recorded by analyzers that count events (eg, treatments, notifications, presentations) and states (eg, prevalence by age and sex) at each step.
+Population-level prevalence, incidence, the aetiology of VDS presentations, and the share of notifications that are unwarranted emerge from individual infection, symptom, care-seeking, testing, and partner-notification events. Stochasticity enters through partnership formation, transmission, natural history, care-seeking, test results, and notification; each parameter set is run with five random seeds, and seeds are paired across scenarios so that differences between scenarios are not driven by random noise. Model outputs are recorded by analyzers that count events (eg, treatments, notifications, presentations) and states (eg, prevalence by age and sex) at each step.
 
 ## 1.5 Initialisation
 
@@ -74,15 +74,15 @@ Women seeking care with vaginal discharge, and men with urethral discharge, are 
 
 ### POC testing
 
-From 2027 in POC scenarios, everyone seeking care with discharge, and every partner attending through partner notification, is tested for NG, CT, and TV, with 95% sensitivity and 98% specificity per pathogen (95–99·5% in the specificity sweep), independently across pathogens. People are treated for each infection they test positive for. No presumptive metronidazole is given.
+From 2027 in POC scenarios, everyone seeking care with discharge, and every partner attending through partner notification, is tested for NG, CT, and TV, with 95% sensitivity and 98% specificity per pathogen, independently across pathogens. Specificity was varied from 95% to 99·5%, and also set to the WHO minimal (NG 90%, CT 98%, TV 99%) and optimal (NG >98%, modelled as 99%; CT and TV 100%, modelled as 99·9%) specificities.{WHOTPP2023} People are treated for each infection they test positive for. Women who test negative for all three receive presumptive metronidazole with probability 0·8 (main text figure 1B); this treatment does not make them index cases.
 
 ### Partner notification
 
-Any NG, CT, or metronidazole treatment makes the treated person an index case. Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex (main text table 1). Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. Under the baseline, the probabilities reproduce patient referral as observed in Zimbabwe.{Lariat2023,Martin2025}
+Any NG, CT, or metronidazole treatment makes the treated person an index case, except presumptive metronidazole after a negative POC test and treatment given through expedited partner therapy (EPT). Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex. Transactional partnerships are not notified. Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. A partner who attends and is treated becomes an index case in turn, but does not notify the index case who notified them within the previous 3 months. Before this exclusion was added, index cases could be notified back by their own partners; the exclusion reduced notifications by 8% and changed STI prevalence in 2015–25 by less than 0·02 percentage points. Under current patient referral, the probabilities reproduce patient referral as observed in Zimbabwe,{Lariat2023,Martin2025} and were used throughout the calibration.
 
-### Demand-side interventions
+### Partner-notification strategies
 
-All three interventions start in 2027, so that every scenario has the same history to 2026. Care-seeking scales the probability of seeking care for symptoms that start from 2027, for NG, CT, TV, and non-STI discharge, by 1·2, 1·4, or 1·75 (capped at 1).{Seidu2023} Partner notification switches the notification and attendance probabilities to the scenario level.{Taleghani2019} Condom counselling enrols a share of newly treated people, whose susceptibility to NG, CT, and TV is reduced by 30% for 6 months after enrolment.{Kamb1998,Henderson2020}
+From 2027, every scenario switches to its partner-notification strategy (main text table 1), so that every scenario has the same history to 2026. Under EPT, an attending partner receives the index case's treatment (NG, CT, or metronidazole, as the index received) the following month, without testing. Strategies that include past partners also notify partners from partnerships that ended in the previous 3 months, with a single notification and attendance probability for all partnership types. In the reach sweep, current stable partners are notified with probability *r* and casual partners with probability *r*/2, and every notified partner attends.
 
 # 2 Calibration
 
@@ -112,23 +112,21 @@ Modelled CT incidence is about four times the IHME estimate, while CT prevalence
 
 # 3 Outcomes
 
-Outcomes are summed over 2027–40 and scaled to the national population. For each scenario and parameter set, outcomes are averaged over five seeds, and we report the median and IQR across the 30 parameter sets.
+Outcomes are summed over 2027–40 and scaled to the national population; per-year values are means over the period. For each scenario and parameter set, outcomes are averaged over five seeds, and we report the median and 95% uncertainty interval (2·5th–97·5th percentiles) across the 30 parameter sets.
 
-*Infections averted* are the reduction in cumulative NG, CT, and TV infections relative to SOC with the same parameter set and seeds.
+*Infections averted* are the reduction in cumulative NG, CT, and TV infections relative to no partner notification under the same diagnostic strategy, with the same parameter set and seeds. For POC scenarios at other specificities, the reference is no partner notification under POC at 98% specificity.
 
-*Index cases and the false-positive share.* Any NG, CT, or metronidazole treatment triggers partner notification. For the false-positive measures, an index case is a person whose NG or CT treatment fired, and a false-positive index case is one with neither NG nor CT at the time of treatment. The false-positive share is the number of false-positive index cases divided by all index cases, by sex.
+*Index cases* are classified by their infections at the time of the treatment that triggered partner notification, using treatment outcomes recorded before treatment clears infection: (1) NG or CT present; (2) TV present, without NG or CT; (3) treated for NG or CT without NG, CT, or TV; and (4) treated with metronidazole only, without TV. Categories 3 and 4 are unwarranted index cases: under SOC, mostly women with non-STI discharge treated syndromically; under POC, false-positive tests.
 
-*False-positive notifications.* The partner-notification module does not tag notified partners by their index case's infection status, so the number of false-positive notifications is estimated as the number of male partners notified multiplied by the false-positive share of female index cases, plus the number of female partners notified multiplied by the false-positive share of male index cases.
+*Notifications* are counted by the category of the index case who notified the partner. A partner notified by index cases in more than one category in the same month is attributed to the first category in the order above. *Notifications by women* are male partners notified by female index cases. *Unwarranted notifications* are notifications by index cases in categories 3 and 4.
 
-*Presenter prevalence* is NG or CT prevalence among women presenting with discharge, recorded before detection and treatment within the step.
-
-*Shapley decomposition.* For each of the three interventions *i* (care-seeking, partner notification, and condom counselling) at a given intensity, let *v*(*S*) be the infections averted beyond POC alone when the interventions in *S* are at that intensity and the others at baseline. The Shapley share of intervention *i* is the average, over the six orders in which the three interventions can be added, of the increase in *v* when *i* is added, divided by *v* of all three.{Shapley1953} The shares sum to one.
+*Reach needed* to avert 5% or 10% of infections is found by linear interpolation of the median infections averted across the reach sweep.
 
 # 4 Additional results
 
-@@TABLE_MEN@@
+@@TABLE_REACH@@
 
-@@TABLE_FACTORIAL@@
+@@TABLE_MEN@@
 
 \newpage
 

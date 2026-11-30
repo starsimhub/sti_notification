@@ -180,31 +180,47 @@ def validation_table():
 
 
 # ---------------------------------------------------------------- results tables
-MEN = md_table(['Scenario', 'Women', 'Men'], [  # from results/headlines.md (analysis/headlines.py)
-    ['Standard of care', '60·8 (58·5–64·0)', '18·6 (17·1–22·0)'],
-    ['POC alone', '8·1 (7·3–9·0)', '1·1 (0·9–1·3)'],
-    ['All interventions at high intensity', '12·3 (11·1–14·2)', '2·6 (2·4–3·2)'],
-], 'Table S8: False-positive share of index cases by sex (%), 2027–40, 98% specificity. Median (IQR) across 30 parameter sets.')
-
-LEVELS = ['baseline', 'low', 'moderate', 'high']
+def pn_kavg():
+    d = pd.read_csv(REPO / 'results' / 'scenarios_pn.kavg.csv')
+    d['arm'] = np.where(d.cell.str.startswith('SOC'), 'SOC', 'POC')
+    return d[(d.arm == 'SOC') | d.spec.round(4).eq(0.98)]
 
 
-def factorial_table():
-    c = pd.read_csv(REPO / 'results' / 'fp_cells.csv')
-    c = c[(c.spec == 0.98) & c.cell.str.startswith('POC')]
-    c = c.assign(**{k: pd.Categorical(c[k], LEVELS, ordered=True) for k in ('care', 'pn')},
-                 bp=pd.Categorical(c.bp, ['none', 'low', 'moderate', 'high'], ordered=True))
-    assert c[['care', 'pn', 'bp']].notna().all().all()
+def ui3(s, f):
+    return f'{f(s.median())} ({f(s.quantile(0.025))}–{f(s.quantile(0.975))})'
+
+
+def reach_table():
+    t = pd.read_csv(REPO / 'results' / 'pn_strategies.csv')
     rows = []
-    for _, r in c.sort_values(['care', 'pn', 'bp']).iterrows():
-        rows.append([r.care.capitalize(), r.pn.capitalize(), str(r.bp).capitalize(),
-                     f'{pct(r.pct_inf_averted_med, 1)} ({pct(r.pct_inf_averted_p25, 1)}–{pct(r.pct_inf_averted_p75, 1)})',
-                     f'{pct(r.fp_share_f_med, 1)} ({pct(r.fp_share_f_p25, 1)}–{pct(r.fp_share_f_p75, 1)})',
-                     thou(r.unnec_notified_med / 14), pct(r.pres_prev_ngct_f_med, 1)])
-    return md_table(['Care-seeking', 'Partner notification', 'Condom counselling', 'Infections averted, %',
-                     'False-positive share, female index cases, %', 'False-positive notifications per year',
-                     'Presenter NG or CT prevalence, %'], rows,
-                    'Table S9: All 64 POC scenarios at 98% specificity, 2027–40. Median (IQR) across 30 parameter sets; notifications and presenter prevalence are medians. Infections averted are relative to standard of care.')
+    for arm, title in (('SOC', 'Syndromic management'), ('POC', 'POC testing')):
+        s = t[(t.arm == arm) & (t.pn.str.startswith('reach') | (t.pn == 'none'))].copy()
+        s['r'] = s.pn.map(lambda x: 0.0 if x == 'none' else float(x.split('-')[1]))
+        for _, r in s.sort_values('r').iterrows():
+            rows.append([title if r.r == 0 else '', f'{pct(r.r)}%',
+                         f"{d(r.averted_pct_med)} ({d(r.averted_pct_lo)}–{d(r.averted_pct_hi)})",
+                         thou(r.by_women_med), thou(r.unwarranted_by_women_med), d(r.unwarranted_share_med)])
+    return md_table(['Diagnosis', 'Stable partners reached', 'Infections averted, %', 'Notifications by women per year',
+                     'Unwarranted notifications by women per year', 'Unwarranted, %'], rows,
+                    'Table S8: Reach sweep, 2027–40. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification; other columns are medians. Casual partners are reached half as often as stable partners, and every notified partner attends.')
+
+
+def men_table():
+    k = pn_kavg()
+    cats = ('ngct', 'tv', 'fp_ngct', 'fp_mtnz')
+    k['by_men'] = sum(k[f'pn_new_notified_by_{c}_f'] for c in cats) / 14
+    k['unw_men'] = sum(k[f'pn_new_notified_by_{c}_f'] for c in ('fp_ngct', 'fp_mtnz')) / 14
+    k['share_men'] = 100 * k.unw_men / k.by_men
+    labels = {'current': 'Patient referral (current)', 'enhanced': 'Enhanced counselling', 'ipsaz': 'Patient referral, IPSAZ-like',
+              'current_past': 'Patient referral + past partners', 'ept': 'EPT', 'ept_past': 'EPT + past partners'}
+    rows = []
+    for arm, title in (('SOC', 'Syndromic management'), ('POC', 'POC testing')):
+        for i, (pn, lab) in enumerate(labels.items()):
+            g = k[(k.arm == arm) & (k.pn == pn)]
+            rows.append([title if i == 0 else '', lab, ui3(g.by_men, thou), ui3(g.unw_men, thou), ui3(g.share_men, d)])
+    return md_table(['Diagnosis', 'Strategy', 'Notifications by men per year', 'Unwarranted notifications by men per year',
+                     'Unwarranted, %'], rows,
+                    'Table S9: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 30 parameter sets.')
 
 
 HEADER = r"""
@@ -226,7 +242,7 @@ def main():
     src = (HERE / 'appendix_src.md').read_text()
     src = re.sub(r'<!--.*?-->\n*', '', src, flags=re.S)
     tables = dict(NETWORK=NETWORK, HIV=HIV, STI=STI, SYNDROMIC=SYNDROMIC, PRIORS=priors_table(),
-                  TARGETS=targets_table(), VALIDATION=validation_table(), MEN=MEN, FACTORIAL=factorial_table())
+                  TARGETS=targets_table(), VALIDATION=validation_table(), REACH=reach_table(), MEN=men_table())
     for k, v in tables.items():
         src = src.replace(f'@@TABLE_{k}@@', v)
     order = {}

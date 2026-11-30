@@ -1,17 +1,21 @@
-"""Benefit and harm of partner notification (PN) strategies under SOC and POC (DESIGN=pn run).
+"""Benefits and harms of partner notification (PN) strategies under SOC and POC (DESIGN=pn runs).
 
-Reads results/scenarios_pn.kavg.csv (seed-averaged, per draw; outcomes summed over 2027-40 and
-scaled to the population) and writes:
-  results/pn_strategies.csv   per arm x strategy: median (IQR) across draws of
-                              - infections averted (NG + CT + TV) relative to no PN, %
-                              - notifications by women (male partners notified by female index cases) per year
-                              - unwarranted notifications by women per year: by an index case with no STI at
-                                treatment (index categories fp_ngct and fp_mtnz in pn.py)
-                              - unwarranted share, and unwarranted notifications per 100 infections averted
-  results/pn_thresholds.csv   reach of current stable partners needed to avert 5% and 10% of infections
-  figures/fig_pn_reach.{png,pdf,svg}
-                              infections averted and unwarranted notifications against reach, with the
-                              named strategies marked
+Reads results/scenarios_pn.kavg.csv (and results/scenarios_pn_tpp.kavg.csv, the WHO target-product-profile
+specificity cells, if present): seed-averaged per draw, outcomes summed over 2027-40 and scaled to the
+population. Uncertainty is the median and 95% uncertainty interval (2.5th-97.5th percentiles) across the
+calibrated parameter sets.
+
+Definitions (index categories from pn.py):
+  * infections averted: NG + CT + TV infections relative to no PN in the same arm (POC: at 98% specificity)
+  * notifications by women: male partners notified by female index cases (the network is heterosexual)
+  * unwarranted notification: by an index case with no STI at the time of the treatment that triggered PN
+    (categories fp_ngct and fp_mtnz)
+
+Writes:
+  results/pn_strategies.csv, results/pn_specificity.csv, results/pn_thresholds.csv
+  results/headlines_pn.md     every number quoted in the manuscript, formatted
+  figures/fig_pn_reach.{png,pdf,svg}       benefit and harm against reach
+  figures/fig_pn_strategies.{png,pdf,svg}  named strategies: infections averted vs unwarranted notifications
 
     python analysis/pn_harms.py
 """
@@ -27,97 +31,167 @@ RES, FIG = REPO / 'results', REPO / 'figures'
 YEARS = 14  # 2027-40
 CATS = ('ngct', 'tv', 'fp_ngct', 'fp_mtnz')
 UNWARRANTED = ('fp_ngct', 'fp_mtnz')
-# Stable male partner of a female index, end to end (notify x attend), for placing named strategies on the curve
-NAMED_REACH = {'current': 0.10, 'ipsaz': 0.25, 'enhanced': 0.10, 'ept': 0.675}
-NAMED_LABEL = {'none': 'No PN', 'current': 'Patient referral (current)', 'ipsaz': 'Patient referral, IPSAZ-like',
-               'enhanced': 'Enhanced counselling', 'ept': 'EPT (hypothetical)',
-               'current_past': 'Patient referral + past partners', 'ept_past': 'EPT + past partners'}
+NAMED = ['current', 'enhanced', 'ipsaz', 'current_past', 'ept', 'ept_past']
+LABEL = {'none': 'No PN', 'current': 'Patient referral (current)', 'ipsaz': 'Patient referral, IPSAZ-like',
+         'enhanced': 'Enhanced counselling', 'ept': 'EPT', 'current_past': 'Patient referral + past partners',
+         'ept_past': 'EPT + past partners'}
+COLORS = {'SOC': '#6f6f6f', 'POC': '#d9661f'}
+LABEL_OFFSET = {  # (dx, dy, ha) in points, so the labels of nearby strategies don't overlap
+    'SOC': {'current': (4, -12, 'left'), 'enhanced': (8, -3, 'left'), 'current_past': (6, 5, 'left')},
+    'POC': {'current': (-6, -10, 'right'), 'enhanced': (6, -11, 'left'), 'current_past': (2, 8, 'left')},
+}
+METRICS = ['averted_pct', 'averted_per_yr', 'by_women', 'unwarranted_by_women', 'unwarranted_share',
+           'unwarranted_per_100_averted', 'by_women_per_100_averted']
 
 
 def load():
-    d = pd.read_csv(RES / 'scenarios_pn.kavg.csv')
+    frames = [pd.read_csv(RES / 'scenarios_pn.kavg.csv')]
+    if (RES / 'scenarios_pn_tpp.kavg.csv').exists():
+        frames.append(pd.read_csv(RES / 'scenarios_pn_tpp.kavg.csv'))
+    d = pd.concat(frames, ignore_index=True)
     d['arm'] = np.where(d.cell.str.startswith('SOC'), 'SOC', 'POC')
-    d['spec'] = d.spec.round(4)
+    d['spec_label'] = np.where(d.arm == 'SOC', 'SOC', d.cell.str.extract(r'_s-([\w.]+)$')[0].fillna('0.98'))
     d['new_inf'] = d.ng_new_inf + d.ct_new_inf + d.tv_new_inf
-    d['by_women'] = sum(d[f'pn_new_notified_by_{c}_m'] for c in CATS)
-    d['unwarranted_by_women'] = sum(d[f'pn_new_notified_by_{c}_m'] for c in UNWARRANTED)
-    d['unwarranted_all'] = sum(d[f'pn_new_notified_by_{c}_{s}'] for c in UNWARRANTED for s in 'fm')
-    # Reference: no PN in the same arm (POC at the base specificity, also for the specificity sweep)
-    base = d[d.pn == 'none'].set_index(['arm', 'draw']).new_inf
-    soc_base = d[(d.arm == 'SOC') & (d.pn == 'none')].set_index('draw').new_inf
-    ref = base.reindex(list(zip(d.arm, d.draw))).values
-    d['averted'] = ref - d.new_inf.values
-    d['averted_pct'] = 100 * d.averted / ref
-    d['averted_vs_soc_none_pct'] = 100 * (1 - d.new_inf / soc_base.reindex(d.draw).values)
+    d['by_women'] = sum(d[f'pn_new_notified_by_{c}_m'] for c in CATS) / YEARS
+    d['unwarranted_by_women'] = sum(d[f'pn_new_notified_by_{c}_m'] for c in UNWARRANTED) / YEARS
+    ref = d[(d.pn == 'none') & d.spec_label.isin(['SOC', '0.98'])].set_index(['arm', 'draw']).new_inf
+    r = ref.reindex(list(zip(d.arm, d.draw))).values
+    d['averted_per_yr'] = (r - d.new_inf.values) / YEARS
+    d['averted_pct'] = 100 * (r - d.new_inf.values) / r
+    pos = d.averted_per_yr.where(d.averted_per_yr > 0)
     d['unwarranted_share'] = 100 * d.unwarranted_by_women / d.by_women
-    d['unwarranted_per_100_averted'] = 100 * d.unwarranted_all / d.averted.where(d.averted > 0)
+    d['unwarranted_per_100_averted'] = 100 * d.unwarranted_by_women / pos
+    d['by_women_per_100_averted'] = 100 * d.by_women / pos
     return d
 
 
-def q(s):
-    return pd.Series({'med': s.median(), 'p25': s.quantile(0.25), 'p75': s.quantile(0.75)})
+def summarise(d, keys):
+    rows = []
+    for k, g in d.groupby(keys, sort=False):
+        row = dict(zip(keys, k if isinstance(k, tuple) else (k,)))
+        for m in METRICS:
+            row[f'{m}_med'] = g[m].median()
+            row[f'{m}_lo'] = g[m].quantile(0.025)
+            row[f'{m}_hi'] = g[m].quantile(0.975)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def fmt(x, nd=1):
+    if pd.isna(x):
+        return 'NA'
+    if abs(x) >= 1000:
+        v = int(round(x, -2))
+        return f'{v:,}'.replace(',', ' ') if v >= 10_000 else str(v)
+    return f'{x:.{nd}f}'.replace('.', '·')
+
+
+def ui(row, m, nd=1):
+    return f"{fmt(row[f'{m}_med'], nd)} ({fmt(row[f'{m}_lo'], nd)}–{fmt(row[f'{m}_hi'], nd)})"
+
+
+def reach_frame(t, arm):
+    s = t[(t.arm == arm) & (t.pn.str.startswith('reach') | (t.pn == 'none'))].copy()
+    s['reach'] = s.pn.map(lambda x: 0.0 if x == 'none' else float(x.split('-')[1]))
+    return s.sort_values('reach')
 
 
 def main():
     d = load()
-    base_spec = d[(d.arm == 'SOC') | (d.spec == 0.98)]
-    out = []
-    for (arm, pn), g in base_spec.groupby(['arm', 'pn'], sort=False):
-        row = dict(arm=arm, strategy=pn)
-        for col, scale in (('averted_pct', 1), ('by_women', 1 / YEARS), ('unwarranted_by_women', 1 / YEARS),
-                           ('unwarranted_share', 1), ('unwarranted_per_100_averted', 1), ('averted_vs_soc_none_pct', 1)):
-            for k, v in q(g[col] * scale).items():
-                row[f'{col}_{k}'] = v
-        out.append(row)
-    t = pd.DataFrame(out)
+    base = d[d.spec_label.isin(['SOC', '0.98'])]
+    t = summarise(base, ['arm', 'pn'])
     t.to_csv(RES / 'pn_strategies.csv', index=False)
-    named = t[~t.strategy.str.startswith('reach')]
-    cols = ['arm', 'strategy', 'averted_pct_med', 'by_women_med', 'unwarranted_by_women_med',
-            'unwarranted_share_med', 'unwarranted_per_100_averted_med']
-    print(named[cols].round(1).to_string(index=False))
+    sp = summarise(d[(d.arm == 'POC')], ['spec_label', 'pn'])
+    sp.to_csv(RES / 'pn_specificity.csv', index=False)
 
-    # Reach needed to avert 5% and 10% of infections (linear interpolation of medians)
-    rows = []
+    # Reach needed to avert 5% and 10% of infections (interpolating medians)
+    th = []
     for arm in ('SOC', 'POC'):
-        s = t[(t.arm == arm) & (t.strategy.str.startswith('reach') | (t.strategy == 'none'))].copy()
-        s['reach'] = s.strategy.map(lambda x: 0.0 if x == 'none' else float(x.split('-')[1]))
-        s = s.sort_values('reach')
+        s = reach_frame(t, arm)
         for target in (5, 10):
             r = np.interp(target, s.averted_pct_med, s.reach) if s.averted_pct_med.max() >= target else np.nan
-            u = np.interp(r, s.reach, s.unwarranted_by_women_med) if np.isfinite(r) else np.nan
-            rows.append(dict(arm=arm, averted_target_pct=target, reach_needed=r, unwarranted_by_women_per_year=u))
-    th = pd.DataFrame(rows)
+            th.append(dict(arm=arm, target=target, reach=r,
+                           unwarranted=np.interp(r, s.reach, s.unwarranted_by_women_med),
+                           by_women=np.interp(r, s.reach, s.by_women_med)))
+    th = pd.DataFrame(th)
     th.to_csv(RES / 'pn_thresholds.csv', index=False)
-    print(th.round(3).to_string(index=False))
 
-    # Figure: benefit and harm against reach
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4), constrained_layout=True)
-    colors = {'SOC': '#7a7a7a', 'POC': '#e07b2a'}
+    # Headline numbers
+    L = ['# Partner-notification headline numbers', '',
+         'Median (95% UI) across parameter sets; 2027–40; POC at 98% specificity unless stated. '
+         'Per-year values are annual means. Generated by analysis/pn_harms.py.', '']
     for arm in ('SOC', 'POC'):
-        s = t[(t.arm == arm) & (t.strategy.str.startswith('reach') | (t.strategy == 'none'))].copy()
-        s['reach'] = s.strategy.map(lambda x: 0.0 if x == 'none' else float(x.split('-')[1]))
-        s = s.sort_values('reach')
-        for ax, col in zip(axes, ('averted_pct', 'unwarranted_by_women')):
-            div = 1e3 if col == 'unwarranted_by_women' else 1
-            ax.plot(s.reach, s[f'{col}_med'] / div, color=colors[arm], label=arm, lw=1.8)
-            ax.fill_between(s.reach, s[f'{col}_p25'] / div, s[f'{col}_p75'] / div, color=colors[arm], alpha=0.2, lw=0)
-            for strat, r in NAMED_REACH.items():
-                v = t[(t.arm == arm) & (t.strategy == strat)][f'{col}_med']
-                if len(v):
-                    ax.plot(r, v.iloc[0] / div, 'o', color=colors[arm], ms=5, mec='white')
-                    if arm == 'POC':
-                        ax.annotate(NAMED_LABEL[strat], (r, v.iloc[0] / div), fontsize=7, xytext=(4, 4), textcoords='offset points')
-    axes[0].set_ylabel('Infections averted vs no PN, 2027–40 (%)')
+        L += [f'## {arm}', '']
+        for pn in ['none'] + NAMED:
+            row = t[(t.arm == arm) & (t.pn == pn)]
+            if not len(row):
+                continue
+            row = row.iloc[0]
+            L.append(f"- **{LABEL[pn]}**: infections averted {ui(row, 'averted_pct')}% "
+                     f"({ui(row, 'averted_per_yr', 0)} per year); notifications by women {ui(row, 'by_women', 0)} per year, "
+                     f"of which unwarranted {ui(row, 'unwarranted_by_women', 0)} ({ui(row, 'unwarranted_share')}%); "
+                     f"unwarranted per 100 infections averted {ui(row, 'unwarranted_per_100_averted')}; "
+                     f"notifications by women per 100 averted {ui(row, 'by_women_per_100_averted')}")
+        L.append('')
+    L += ['## Reach of current stable partners needed (from the reach sweep, medians)', '']
+    for _, r in th.iterrows():
+        L.append(f"- {r.arm}, avert {r.target}%: reach {fmt(r.reach, 2)}; unwarranted notifications by women "
+                 f"{fmt(r.unwarranted, 0)} per year; all notifications by women {fmt(r.by_women, 0)} per year")
+    L += ['', '## POC specificity (current patient referral and EPT)', '']
+    for _, r in sp[sp.pn.isin(['current', 'ept'])].iterrows():
+        L.append(f"- {r.spec_label}, {LABEL[r.pn]}: unwarranted {ui(r, 'unwarranted_by_women', 0)} per year "
+                 f"({ui(r, 'unwarranted_share')}%); infections averted {ui(r, 'averted_pct')}%")
+    (RES / 'headlines_pn.md').write_text('\n'.join(L) + '\n')
+    print('\n'.join(L))
+
+    plt.rcParams.update({'font.size': 9})
+    # Figure: benefit and harm against reach
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), constrained_layout=True)
+    for arm in ('SOC', 'POC'):
+        s = reach_frame(t, arm)
+        for ax, m, div in ((axes[0], 'averted_pct', 1), (axes[1], 'unwarranted_by_women', 1e3)):
+            ax.plot(s.reach, s[f'{m}_med'] / div, color=COLORS[arm], lw=1.8,
+                    label='Syndromic management' if arm == 'SOC' else 'Point-of-care testing')
+            ax.fill_between(s.reach, s[f'{m}_lo'] / div, s[f'{m}_hi'] / div, color=COLORS[arm], alpha=0.18, lw=0)
+    for target in (5, 10):
+        axes[0].axhline(target, color='#bbbbbb', lw=0.6, ls=':')
+    axes[0].set_ylabel('Infections averted vs no PN (%)')
     axes[1].set_ylabel('Unwarranted notifications by women\n(thousands per year)')
-    for ax in axes:
-        ax.set_xlabel('Share of current stable partners reached (notified and treated)')
+    for ax, lab in zip(axes, 'AB'):
+        ax.set_xlabel('Share of current stable partners reached')
         ax.spines[['top', 'right']].set_visible(False)
-        ax.set_xlim(0, 0.92)
+        ax.set_xlim(0, 0.9)
         ax.set_ylim(bottom=0)
-    axes[0].legend(frameon=False)
+        ax.set_title(lab, loc='left', fontweight='bold')
+    axes[0].legend(frameon=False, loc='upper left')
     for ext in ('png', 'pdf', 'svg'):
         fig.savefig(FIG / f'fig_pn_reach.{ext}', dpi=200)
-    print('wrote', FIG / 'fig_pn_reach.png')
+
+    # Figure: named strategies, benefit vs harm
+    fig, ax = plt.subplots(figsize=(6.5, 4.2), constrained_layout=True)
+    for arm in ('SOC', 'POC'):
+        s = t[(t.arm == arm) & t.pn.isin(NAMED)]
+        ax.errorbar(s.averted_pct_med, s.unwarranted_by_women_med / 1e3,
+                    xerr=[s.averted_pct_med - s.averted_pct_lo, s.averted_pct_hi - s.averted_pct_med],
+                    yerr=[(s.unwarranted_by_women_med - s.unwarranted_by_women_lo) / 1e3,
+                          (s.unwarranted_by_women_hi - s.unwarranted_by_women_med) / 1e3],
+                    fmt='o', color=COLORS[arm], ms=5, lw=0.8, capsize=0,
+                    label='Syndromic management' if arm == 'SOC' else 'Point-of-care testing')
+        for _, r in s.iterrows():
+            dx, dy, ha = LABEL_OFFSET[arm].get(r.pn, (5, 4, 'left'))
+            ax.annotate(LABEL[r.pn], (r.averted_pct_med, r.unwarranted_by_women_med / 1e3), fontsize=7,
+                        xytext=(dx, dy), textcoords='offset points', color=COLORS[arm], ha=ha)
+    ax.set_xlabel('Infections averted vs no PN, 2027–40 (%)')
+    ax.set_ylabel('Unwarranted notifications by women\n(thousands per year, log scale)')
+    ax.spines[['top', 'right']].set_visible(False)
+    ax.set_xlim(left=0)
+    ax.set_yscale('log')
+    ax.set_ylim(2, 400)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:g}'))
+    ax.legend(frameon=False, loc='lower right')
+    for ext in ('png', 'pdf', 'svg'):
+        fig.savefig(FIG / f'fig_pn_strategies.{ext}', dpi=200)
+    print('wrote figures')
 
 
 if __name__ == '__main__':

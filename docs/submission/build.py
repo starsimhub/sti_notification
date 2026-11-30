@@ -45,8 +45,106 @@ REFS = {
     'DaCostaDias2023': ('Da Costas Dias B, Kufa T, Kularatne RS', 'Factors associated with partner notification intentions among symptomatic sexually transmitted infection service attendees in South Africa', 'S Afr Med J', 2023, 113, '91–97', '10.7196/SAMJ.2023.v113i2.16510'),
     'Llata2025': ('Llata E, Danforth B, Tang J, et al', 'Infection positivity among sexual contacts to chlamydia and gonorrhea, STI Surveillance Network, 2021–2023', 'Sex Transm Dis', 2025, 52, '654–58', '10.1097/OLQ.0000000000002210'),
     'Hoffman2019': ('Hoffman CM, Fritz L, Matlakala N, et al', 'Community-based strategies to identify the unmet need for care of individuals with sexually transmitted infection-associated symptoms in rural South Africa', 'Trop Med Int Health', 2019, 24, '987–93', '10.1111/tmi.13274'),
+    'Gray2008': ('Gray JA, Patnick J, Blanks RG', 'Maximising benefit and minimising harm of screening', 'BMJ', 2008, 336, '480–83', '10.1136/bmj.39470.643218.94'),
+    'WHOTPP2023': 'WHO. Point-of-care tests for sexually transmitted infections: target product profiles. Geneva: World Health Organization, 2023.',
+    'Peters2024': ('Peters RPH, Klausner JD, Mazzola L, et al', 'Novel lateral flow assay for point-of-care detection of Neisseria gonorrhoeae infection in syndromic management settings: a cross-sectional performance evaluation', 'Lancet', 2024, 403, '657–64', '10.1016/S0140-6736(23)02240-7'),
+    'Mathews2021': ('Mathews C, Lombard C, Kalichman M, et al', 'Effects of enhanced STI partner notification counselling and provider-assisted partner services on partner referral and the incidence of STI diagnosis in Cape Town, South Africa: randomised controlled trial', 'Sex Transm Infect', 2021, 97, '38–44', '10.1136/sextrans-2020-054499'),
+    'Nuwaha2001': ('Nuwaha F, Kambugu F, Nsubuga PS, Höjer B, Faxelid E', 'Efficacy of patient-delivered partner medication in the treatment of sexual partners in Uganda', 'Sex Transm Dis', 2001, 28, '105–10', '10.1097/00007435-200102000-00008'),
+    'Juma2026': 'Juma L, Thayalan S, Rono B, et al. Expedited partner therapy uptake and STI clearance among cisgender women in a prospective study in Kenya. *Sex Transm Dis* 2026; published online Nov 25. https://doi.org/10.1097/OLQ.0000000000002446.',
+    'Omollo2021': ('Omollo V, Bukusi EA, Kidoguchi L, et al', 'A pilot evaluation of expedited partner treatment and partner human immunodeficiency virus self-testing among adolescent girls and young women diagnosed with Chlamydia trachomatis and Neisseria gonorrhoeae in Kisumu, Kenya', 'Sex Transm Dis', 2021, 48, '766–72', '10.1097/OLQ.0000000000001430'),
+    'Ferreira2013': ('Ferreira A, Young T, Mathews C, Zunza M, Low N', 'Strategies for partner notification for sexually transmitted infections, including HIV', 'Cochrane Database Syst Rev', 2013, 10, 'CD002843', '10.1002/14651858.CD002843.pub2'),
+    'ParkesRatanshi2020': ('Parkes-Ratanshi R, Mbazira Kimeze J, Nakku-Joloba E, et al', 'Low male partner attendance after syphilis screening in pregnant women leads to worse birth outcomes: the Syphilis Treatment of Partners (STOP) randomised control trial', 'Sex Health', 2020, 17, '214–22', '10.1071/SH19092'),
     'Fortas2024': ('Fortas C, Delarocque-Astagneau E, Randremanana RV, Crucitti T, Huynh BT', 'Asymptomatic infections with Chlamydia trachomatis, Neisseria gonorrhoeae, and Trichomonas vaginalis among women in low- and middle-income countries: a systematic review and meta-analysis', 'PLOS Glob Public Health', 2024, 4, 'e0003226', '10.1371/journal.pgph.0003226'),
 }
+
+
+RES = HERE.parent.parent / 'results'
+COUNT_METRICS = ('by_women', 'unwarranted_by_women', 'averted_per_yr', 'unwarranted', 'by_women_th')
+STRATEGY_LABEL = {'none': 'No partner notification', 'current': 'Patient referral (current)',
+                  'enhanced': 'Enhanced counselling', 'ipsaz': 'Patient referral, IPSAZ-like',
+                  'current_past': 'Patient referral plus past partners', 'ept': 'Expedited partner therapy',
+                  'ept_past': 'Expedited partner therapy plus past partners'}
+SPEC_LABEL = {'0.95': '95%', '0.98': '98%', '0.99': '99%', '0.995': '99·5%',
+              'tppmin': 'WHO minimal (NG 90%, CT 98%, TV 99%)', 'tppopt': 'WHO optimal (NG 99%, CT and TV 99·9%)'}
+
+
+def num(x, metric):
+    """ Lancet number format: midline decimal; counts to the nearest 100, with a thin space from 10 000 """
+    import math
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return 'NA'
+    if metric in COUNT_METRICS:
+        v = int(round(x, -2)) if x >= 1000 else int(round(x, -1)) if x >= 100 else int(round(x))
+        return f'{v:,}'.replace(',', ' ') if v >= 10_000 else str(v)
+    if metric == 'reach':
+        return f'{100 * x:.0f}%'
+    return f'{x:.1f}'.replace('.', '·')
+
+
+def results_tokens(text):
+    """ Replace [[arm:strategy:metric(:ui|:uip)]], [[spec:label:strategy:metric(...)]] and
+    [[th:arm:target:field]] with numbers from results/pn_*.csv """
+    import pandas as pd
+    st = pd.read_csv(RES / 'pn_strategies.csv')
+    sp = pd.read_csv(RES / 'pn_specificity.csv', dtype={'spec_label': str})
+    th = pd.read_csv(RES / 'pn_thresholds.csv')
+
+    def value(row, metric, style):
+        med = num(row[f'{metric}_med'], metric)
+        if not style:
+            return med
+        lo, hi = num(row[f'{metric}_lo'], metric), num(row[f'{metric}_hi'], metric)
+        if style == 'ui':
+            return f'{med} ({lo}–{hi})'
+        if style == 'uip':
+            return f'{med}% (95% UI {lo}–{hi})'
+        if style == 'uin':
+            return f'{med} (95% UI {lo}–{hi})'
+        raise ValueError(style)
+
+    def repl(m):
+        parts = m.group(1).split(':')
+        if parts[0] == 'th':
+            _, arm, target, field = parts
+            r = th[(th.arm == arm) & (th.target == int(target))].iloc[0]
+            return num(r[field], 'reach' if field == 'reach' else 'unwarranted')
+        if parts[0] == 'spec':
+            _, lab, pn, metric, *style = parts
+            r = sp[(sp.spec_label == lab) & (sp.pn == pn)]
+        else:
+            arm, pn, metric, *style = parts
+            r = st[(st.arm == arm) & (st.pn == pn)]
+        if not len(r):
+            sys.exit(f'No result for token {m.group(0)}')
+        return value(r.iloc[0], metric, style[0] if style else None)
+    text = re.sub(r'\[\[([^\]]+)\]\]', repl, text)
+
+    # Tables
+    def row(arm, pn, src=st, key='arm'):
+        r = src[(src[key] == arm) & (src.pn == pn)].iloc[0]
+        return r
+    lines = ['| Strategy | Infections averted, % | Notifications by women per year | Unwarranted notifications by women per year | Unwarranted, % | Unwarranted per 100 infections averted |',
+             '|---|---|---|---|---|---|']
+    for arm, title in (('SOC', 'Syndromic management'), ('POC', 'Point-of-care testing (98% specificity)')):
+        lines.append(f'| **{title}** | | | | | |')
+        for pn in ('current', 'enhanced', 'ipsaz', 'current_past', 'ept', 'ept_past'):
+            r = row(arm, pn)
+            lines.append(f"| {STRATEGY_LABEL[pn]} | {value(r, 'averted_pct', 'ui')} | {value(r, 'by_women', 'ui')} | "
+                         f"{value(r, 'unwarranted_by_women', 'ui')} | {value(r, 'unwarranted_share', 'ui')} | "
+                         f"{value(r, 'unwarranted_per_100_averted', 'ui')} |")
+    text = text.replace('@@TABLE_PN@@', '\n'.join(lines))
+    lines = ['| Specificity | Strategy | Unwarranted notifications by women per year | Unwarranted, % | Infections averted, % |',
+             '|---|---|---|---|---|']
+    for lab in ('tppmin', '0.95', '0.98', '0.99', '0.995', 'tppopt'):
+        for pn in ('current', 'ept'):
+            r = sp[(sp.spec_label == lab) & (sp.pn == pn)]
+            if not len(r):
+                continue
+            r = r.iloc[0]
+            lines.append(f"| {SPEC_LABEL[lab] if pn == 'current' else ''} | {STRATEGY_LABEL[pn]} | "
+                         f"{value(r, 'unwarranted_by_women', 'ui')} | {value(r, 'unwarranted_share', 'ui')} | {value(r, 'averted_pct', 'ui')} |")
+    text = text.replace('@@TABLE_SPEC@@', '\n'.join(lines))
+    return text
 
 
 def fmt(ref):
@@ -71,6 +169,7 @@ def superscript(nums):
 def main():
     src = (HERE / 'manuscript_src.md').read_text()
     src = re.sub(r'<!--.*?-->\n*', '', src, flags=re.S)
+    src = results_tokens(src)
     order = {}
     def repl(m):
         keys = [k.strip() for k in m.group(1).split(',')]

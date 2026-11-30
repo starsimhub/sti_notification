@@ -149,3 +149,12 @@ for _r in PN_REACH:
     PN_STRATEGIES[f'reach-{_r:g}'] = dict(notify_rates={'stable': _r, 'casual': _r / 2}, attendance_rates=_ALL_ATTEND)
 
 PN_SPEC_SWEEP_STRATEGIES = ('current', 'ept')  # POC cells re-run at the other SPEC_SWEEP values
+
+# WHO target product profiles for point-of-care STI tests (WHO 2023, tables 1-3): clinical specificity,
+# minimal and optimal. NG minimal 90%, optimal >98%; CT minimal 98% (lower limit >95%), optimal 100%;
+# TV minimal 99%, optimal 100%. Optimal values of 100% are modelled as 99.9%; NG ">98%" as 99%.
+TPP_SPECS = {
+    'tppmin': {'ng': [0.90, 0.90], 'ct': [0.98, 0.98], 'tv': [0.99, 0.99]},
+    'tppopt': {'ng': [0.99, 0.99], 'ct': [0.999, 0.999], 'tv': [0.999, 0.999]},
+}
+PN_TPP_STRATEGIES = ('none', 'current', 'ept')

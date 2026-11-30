@@ -56,7 +56,7 @@ from model import make_sim                                            # noqa
 from interventions import condom_counseling, CareSeekScaler, PNIntensitySwitch  # noqa
 from scenarios import (CARE_SEEKING, PN_INTENSITY, CONDOM_COUNSELLING,  # noqa
                        BASE_SPEC, SPEC_SWEEP, SPEC_SWEEP_CELLS,
-                       PN_STRATEGIES, PN_SPEC_SWEEP_STRATEGIES)
+                       PN_STRATEGIES, PN_SPEC_SWEEP_STRATEGIES, TPP_SPECS, PN_TPP_STRATEGIES)
 
 OUT = REPO / 'results'          # small, committable aggregates (kavg CSV)
 RAW_OUT = REPO / 'raw_results'  # fat VM-only outputs (jsonl, full TS/snap parquets)
@@ -124,6 +124,10 @@ def build_pn_cells():
             continue
         for strat in PN_SPEC_SWEEP_STRATEGIES:
             cells.append(dict(label=f'POC_pn-{strat}_s-{spec:g}', poc=True, care='baseline', pn=strat, bp='none', spec=spec))
+    for tpp in TPP_SPECS:  # Pathogen-specific specificity from the WHO target product profiles
+        for strat in PN_TPP_STRATEGIES:
+            cells.append(dict(label=f'POC_pn-{strat}_s-{tpp}', poc=True, care='baseline', pn=strat, bp='none',
+                              spec=None, spec_name=tpp))
     return cells
 
 
@@ -168,7 +172,7 @@ def build_sim(cell, seed, sim_pars):
     #   - CondomCounseling already uses start=INTV_YEAR internally
     sim = make_sim(seed=seed, start=1985, stop=END_YEAR, n_agents=N_AGENTS,
                    poc=cell['poc'], pn_pars=PN_INTENSITY['baseline'],
-                   poc_spec=None if cell['poc'] is None else cell['spec'],
+                   poc_spec=None if cell['poc'] is None else TPP_SPECS.get(cell.get('spec_name'), cell['spec']),
                    care_seek_mult=1.0, p_mtnz_neg=P_MTNZ_NEG,
                    fetal_health=False, verbose=0)
     set_pars_local(sim, sim_pars)

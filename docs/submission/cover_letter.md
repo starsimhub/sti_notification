@@ -5,22 +5,22 @@ The Editor
 
 Dear Editor,
 
-We are pleased to submit our Article, "The shrinking specificity dividend of point-of-care STI testing in Zimbabwe: a modelling study", for consideration in *The Lancet Global Health*.
+We are pleased to submit our Article, "Weighing the harms and benefits of partner notification for curable STIs in Zimbabwe: a modelling study", for consideration in *The Lancet Global Health*.
 
-Point-of-care tests for gonorrhoea, chlamydia, and trichomoniasis are now being introduced in place of syndromic management of vaginal discharge across sub-Saharan Africa. They are often paired with efforts to raise care-seeking and strengthen partner notification. A test's positive predictive value falls as the prevalence of infection among the people tested falls, so a successful programme lowers the predictive value of its own test. Because most women presenting with vaginal discharge do not have a sexually transmitted infection, this effect is large. Each false-positive diagnosis can lead to the notification of a partner, with the risks of blame, relationship breakdown, and violence that disclosure carries.
+Partner notification is a standard part of STI case management, and in sub-Saharan Africa it relies mostly on women telling their partners. That disclosure carries documented risks of blame, abandonment, and violence. Yet partner notification is rarely held to the standard applied to screening, that every programme does harm and only some do good. Its benefit is seldom weighed against the disclosures it requires. This matters most under syndromic management, which treats many women with vaginal discharge who have no STI, and it is timely because point-of-care tests that could replace syndromic diagnosis are in development against WHO target product profiles.
 
-Using an agent-based model calibrated to Zimbabwe, including the aetiology of vaginal discharge among women presenting for care, we found the following:
+Using an agent-based model calibrated to Zimbabwe, including the aetiology of vaginal discharge among women presenting for care, we compared partner-notification strategies evaluated in the region, under syndromic management and point-of-care testing. We found the following:
 
-- Replacing syndromic management with point-of-care testing cut the false-positive share of female index cases from 61% to 8%.
-- That share climbed back to 12% at 98% specificity, and 25% at 95%, as increased care-seeking, partner notification, and condom counselling averted a third of infections.
-- False-positive partner notifications rose six-fold, to nearly half the number under syndromic management.
-- Holding the false-positive share at its initial level required a specificity of about 98·8%.
+- Under syndromic management, current patient referral averted about 2% of infections, while more than half the notifications women made followed a diagnosis without an STI, about two unwarranted notifications for every three infections averted.
+- With accurate point-of-care diagnosis, unwarranted notifications fell to fewer than three per 100 infections averted, and the same reach did more than twice the good.
+- Even so, averting 10% of infections required reaching about a quarter of stable partners, well beyond current patient referral among young people in Zimbabwe.
+- Test specificity, as set in target product profiles, determined how many notifications were unwarranted.
 
-These findings bear directly on test procurement and on the design of partner-notification services. Specificity requirements should be set for the prevalence that programmes aim to reach, not the prevalence they start from.
+These findings bear directly on whether women treated syndromically should be asked to notify partners, on the design of partner-notification services, and on the specifications for point-of-care STI tests now in development.
 
-We believe the paper suits *The Lancet Global Health* for three reasons. It addresses a policy decision that ministries of health and procurement agencies in the region are making now. It builds directly on two trials the journal has published from Zimbabwe: the STICH trial (Dziva Chikwari and colleagues, 2025), whose population survey provides our calibration targets for young women, and the IPSAZ partner-notification trial (Martin and colleagues, 2025), which shows how few partners are reached under patient referral. And the mechanism we describe applies wherever non-STI causes dominate vaginal discharge.
+We believe the paper suits *The Lancet Global Health*. It addresses a question of practice and policy across the region, and it builds directly on two trials the journal has published from Zimbabwe: the STICH trial (Dziva Chikwari and colleagues, 2025), whose population survey provides our calibration targets for young women, and the IPSAZ partner-notification trial (Martin and colleagues, 2025), which shows how few partners are reached under patient referral.
 
-This work extends our previous modelling study of overtreatment under syndromic management in Zimbabwe (Stuart and colleagues, *Sex Transm Infect* 2026). That paper quantified unnecessary treatment under point-of-care testing alone. The present paper addresses a different question, the false-positive burden of partner notification as programmes succeed, with a recalibrated model, demand-side interventions, and a specificity analysis. [Confirm whether any results have been presented at a conference or posted as a preprint.]
+This work extends our previous modelling study of overtreatment under syndromic management in Zimbabwe (Stuart and colleagues, *Sex Transm Infect* 2026). That paper quantified unnecessary treatment under point-of-care testing. The present paper addresses a different question, the benefits and harms of partner notification, with a recalibrated model and partner-notification strategies drawn from regional trials. [Confirm whether any results have been presented at a conference or posted as a preprint.]
 
 The manuscript is not under consideration elsewhere, and all authors have approved the submitted version. [Confirm with co-authors.] Four authors (RMS, LMN, GM, and DWR) are employed by the Gates Foundation, which funded the study; the declaration of interests and role of the funding source are given in the manuscript. The model and analysis code are openly available.
 
