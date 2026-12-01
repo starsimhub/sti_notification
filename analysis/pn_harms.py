@@ -49,7 +49,8 @@ LABEL_OFFSET = {  # (dx, dy, ha) in points, so the labels of nearby strategies d
 }
 METRICS = ['averted_pct', 'averted_per_yr', 'by_women', 'unwarranted_by_women', 'unwarranted_share',
            'unwarranted_per_100_averted', 'by_women_per_100_averted',
-           'ng_averted_pct', 'ct_averted_pct', 'tv_averted_pct', 'unwarranted_share_men']
+           'ng_averted_pct', 'ct_averted_pct', 'tv_averted_pct', 'unwarranted_share_men',
+           'index_f', 'index_f_ngct', 'index_f_unwarranted', 'by_women_fp_ngct', 'by_women_fp_mtnz']
 
 
 def load(src=RES / 'scenarios_pn.kavg.csv', ref_keys=()):
@@ -70,6 +71,11 @@ def load(src=RES / 'scenarios_pn.kavg.csv', ref_keys=()):
         rd = d[(d.pn == 'none') & d.spec_label.isin(['SOC', '0.98'])].set_index(keys)[f'{dis}_new_inf']
         rd = rd.reindex(pd.MultiIndex.from_frame(d[keys])).values
         d[f'{dis}_averted_pct'] = 100 * (rd - d[f'{dis}_new_inf'].values) / rd
+    d['index_f'] = sum(d[f'pn_new_index_{c}_f'] for c in CATS) / YEARS  # Female index cases per year
+    d['index_f_ngct'] = d.pn_new_index_ngct_f / YEARS
+    d['index_f_unwarranted'] = sum(d[f'pn_new_index_{c}_f'] for c in UNWARRANTED) / YEARS
+    for c in UNWARRANTED:
+        d[f'by_women_{c}'] = d[f'pn_new_notified_by_{c}_m'] / YEARS
     by_men = sum(d[f'pn_new_notified_by_{c}_f'] for c in CATS)  # Female partners notified by male index cases
     d['unwarranted_share_men'] = 100 * sum(d[f'pn_new_notified_by_{c}_f'] for c in UNWARRANTED) / by_men
     pos = d.averted_per_yr.where(d.averted_per_yr > 0)

@@ -418,7 +418,57 @@ class PresenterEtiology(ss.Intervention):
             if d is not None:
                 seekers = seekers | d.seek_care.uids  # The care seekers that syndromic_vds/uds and the POC panel see
         self._record(sim.people.uid.isin(seekers), 'care')
+        self.seekers = seekers  # Kept for CureRoutes, which classifies this step's treatments
+        self.seekers_by = {p: dis[p].seek_care.uids for p in self.PATHOGENS}
+        self.pn_attendees = ss.uids()
         pn = sim.interventions.get(self.pn_name)
         if pn is not None and ti > 0:
-            self._record(pn.ti_notified == (ti - 1), 'pn')
+            attending = pn.ti_notified == (ti - 1)
+            self._record(attending, 'pn')
+            self.pn_attendees = attending.uids
+        return
+
+
+class CureRoutes(ss.Analyzer):
+    """ Successful treatments of NG, CT, and TV in women, by the route that brought the woman to treatment.
+
+    Uses the presenters that PresenterEtiology recorded at the start of the same step, before treatment:
+      * ``pn``: she attended as a notified partner
+      * ``own``: she sought care for symptoms of this infection
+      * ``other_discharge``: she sought care for another cause of discharge (another STI or non-STI discharge)
+      * ``other``: none of these (for example, treated through expedited partner therapy)
+    Results ``{route}_{p}_f``, counts per step, scaled to the population like the disease results.
+    """
+    ROUTES = ('pn', 'own', 'other_discharge', 'other')
+    TX = {'ng': 'ng_tx', 'ct': 'ct_tx', 'tv': 'metronidazole'}
+
+    def __init__(self, name='cure_routes', **kwargs):
+        super().__init__(name=name, **kwargs)
+        return
+
+    def init_results(self):
+        super().init_results()
+        self.define_results(*[ss.Result(f'{r}_{p}_f', dtype=int, kind='flow', auto_plot=False)
+                              for r in self.ROUTES for p in self.TX])
+        return
+
+    def step(self):
+        sim, ti = self.sim, self.ti
+        pe = sim.interventions.get('presenter_etiology')
+        if pe is None or not hasattr(pe, 'seekers'):
+            return
+        female = sim.people.female
+        for p, txname in self.TX.items():
+            tx = sim.interventions.get(txname)
+            out = getattr(tx, 'outcomes', None) or {}
+            if tx is None or p not in out:
+                continue
+            succ = out[p].get('successful', ss.uids()) & (tx.ti_treated == ti).uids
+            succ = succ[female[succ]]
+            pn = succ & pe.pn_attendees
+            own = (succ - pn) & pe.seekers_by[p]
+            other_dis = (succ - pn - own) & pe.seekers
+            other = succ - pn - own - other_dis
+            for r, u in zip(self.ROUTES, (pn, own, other_dis, other)):
+                self.results[f'{r}_{p}_f'][ti] = len(u)
         return

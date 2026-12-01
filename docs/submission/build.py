@@ -59,7 +59,8 @@ REFS = {
 
 
 RES = HERE.parent.parent / 'results'
-COUNT_METRICS = ('by_women', 'unwarranted_by_women', 'averted_per_yr', 'unwarranted', 'by_women_th')
+COUNT_METRICS = ('by_women', 'unwarranted_by_women', 'averted_per_yr', 'unwarranted', 'by_women_th', 'index_f',
+                 'index_f_ngct', 'index_f_unwarranted', 'by_women_fp_ngct', 'by_women_fp_mtnz')
 STRATEGY_LABEL = {'none': 'No partner notification', 'current': 'Patient referral (current)',
                   'enhanced': 'Enhanced counselling', 'ipsaz': 'Patient referral, IPSAZ-like',
                   'current_past': 'Patient referral plus past partners', 'ept': 'Expedited partner therapy',
@@ -89,6 +90,7 @@ def results_tokens(text):
     sp = pd.read_csv(RES / 'pn_specificity.csv', dtype={'spec_label': str})
     th = pd.read_csv(RES / 'pn_thresholds.csv')
     se = pd.read_csv(RES / 'pn_sensitivity.csv')
+    ca = pd.read_csv(RES / 'care_cascade.csv')
 
     def value(row, metric, style):
         med = num(row[f'{metric}_med'], metric)
@@ -109,6 +111,12 @@ def results_tokens(text):
             _, arm, target, field = parts
             r = th[(th.arm == arm) & (th.target == int(target))].iloc[0]
             return num(r[field], 'reach' if field == 'reach' else 'unwarranted')
+        if parts[0] == 'casc':  # [[casc:disease:step]], per 100 new infections in women (diagnostics/care_cascade.py)
+            _, dis, step = parts
+            r = ca[(ca.disease == dis) & (ca.step == step)]
+            if not len(r):
+                sys.exit(f'No result for token {m.group(0)}')
+            return f"{r.iloc[0]['median']:.0f}"
         if parts[0] == 'sens':  # [[sens:variant:arm:strategy:metric(:style)]], from the sensitivity analysis
             _, var, arm, pn, metric, *style = parts
             r = se[(se.variant == var) & (se.arm == arm) & (se.pn == pn)]
