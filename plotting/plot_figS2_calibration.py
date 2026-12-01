@@ -1,10 +1,10 @@
-"""Appendix figure: calibration fit of the retained parameter sets (experiment 13).
+"""Appendix figure S2: calibration fit of the retained parameter sets (experiment 14).
 
-Same data as experiments/13_2026-11-25_nonsti_vds/plot_ensemble.py, without the
+Same data as experiments/14_2026-12-01_larger_mix_and_match/plot_ensemble.py, without the
 working title, the validation table (in the appendix text instead), and the
-unfitted CT 25-30 panel. Writes figures/supplementary/figS1_calibration.{png,pdf,svg}.
+unfitted CT 25-30 panel. Writes figures/supplementary/figS2_calibration.{png,pdf,svg}, and a copy in the experiment's figures/.
 
-    conda run -n stinotif4 python plotting/plot_figS1_calibration.py
+    conda run -n stinotif4 python plotting/plot_figS2_calibration.py
 """
 import importlib.util
 import sys
@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
-EXP = REPO / 'experiments' / '13_2026-11-25_nonsti_vds'
+EXP = REPO / 'experiments' / '14_2026-12-01_larger_mix_and_match'
 spec = importlib.util.spec_from_file_location('exp10', REPO / 'experiments' / '10_2026-11-25_v4_calibration' / 'run.py')
 exp10 = sys.modules['exp10'] = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(exp10)
@@ -59,7 +59,7 @@ fig, axes = plt.subplots(3, 4, figsize=(16, 10), constrained_layout=True)
 for ax, (title, d, key, s, tgts, data) in zip(axes.flat, PANELS):
     wide = series(d, key) * s
     q = wide.quantile([0.05, 0.95], axis=1).T
-    ax.fill_between(q.index, q[0.05], q[0.95], color=ENV, lw=0, label='All 200 candidate sets, 5–95%')
+    ax.fill_between(q.index, q[0.05], q[0.95], color=ENV, lw=0, label=f'All {wide.shape[1]} candidate sets, 5–95%')
     for di in keep:
         if di in wide:
             ax.plot(wide.index, wide[di], color=STRONG, lw=0.8, alpha=0.6)
@@ -78,7 +78,9 @@ axes.flat[0].plot([], [], color=STRONG, lw=1, label=f'Retained {len(keep)} sets 
 axes.flat[0].fill_between([], [], [], color=BAND, alpha=0.3, lw=0, label='Target band and window')
 axes.flat[0].plot([], [], 'o', color=INK, ms=2.5, label='Data')
 axes.flat[0].legend(fontsize=8, frameon=False, loc='lower center')
-out = REPO / 'figures' / 'supplementary' / 'figS1_calibration'
+out = REPO / 'figures' / 'supplementary' / 'figS2_calibration'
 for ext in ('png', 'pdf', 'svg'):
     fig.savefig(out.with_suffix(f'.{ext}'))
+(EXP / 'figures').mkdir(exist_ok=True)
+fig.savefig(EXP / 'figures' / 'fig_ensemble.png')
 print('wrote', out.with_suffix('.png'))

@@ -14,8 +14,8 @@ Definitions (index categories from pn.py):
 Writes:
   results/pn_strategies.csv, results/pn_specificity.csv, results/pn_thresholds.csv
   results/headlines_pn.md     every number quoted in the manuscript, formatted
-  figures/fig3_pn_reach.{png,pdf,svg}       benefit and harm against reach
-  figures/fig4_pn_strategies.{png,pdf,svg}  named strategies: infections averted vs unwarranted notifications
+  figures/fig4_pn_benefit_harm.{png,pdf,svg}  (A) benefit against reach, with the named strategies; (B) benefit vs harm
+  figures/supplementary/figS3_pn_reach.{png,pdf,svg}  benefit and harm against reach
 
     python analysis/pn_harms.py
 """
@@ -39,6 +39,10 @@ LABEL = {'none': 'No PN', 'current': 'Patient referral (current)', 'ipsaz': 'Pat
          'enhanced': 'Enhanced counselling', 'ept': 'EPT', 'current_past': 'Patient referral + past partners',
          'ept_past': 'EPT + past partners'}
 COLORS = {'SOC': '#6f6f6f', 'POC': '#d9661f'}
+ARM_LABEL = {'SOC': 'Syndromic management', 'POC': 'Point-of-care testing'}
+MUTED_INK = '#3d434a'
+STRATEGY_REACH = {'current': 0.10, 'enhanced': 0.10, 'ipsaz': 0.25, 'ept': 0.675}  # Stable male partner of a female index case (table 1)
+REACH_LABEL_OFFSET = {'current': (7, -6, 'left'), 'enhanced': (7, 1, 'left'), 'ipsaz': (7, -2, 'left'), 'ept': (7, -2, 'left')}
 LABEL_OFFSET = {  # (dx, dy, ha) in points, so the labels of nearby strategies don't overlap
     'SOC': {'current': (4, -12, 'left'), 'enhanced': (17, -4, 'left'), 'current_past': (6, 5, 'left')},
     'POC': {'current': (-6, -10, 'right'), 'enhanced': (6, -11, 'left'), 'current_past': (2, 8, 'left')},
@@ -155,13 +159,12 @@ def main():
     print('\n'.join(L))
 
     set_style(9)
-    # Figure: benefit and harm against reach
+    # Appendix figure S3: benefit and harm against reach
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), constrained_layout=True)
     for arm in ('SOC', 'POC'):
         s = reach_frame(t, arm)
         for ax, m, div in ((axes[0], 'averted_pct', 1), (axes[1], 'unwarranted_by_women', 1e3)):
-            ax.plot(s.reach, s[f'{m}_med'] / div, color=COLORS[arm], lw=1.8,
-                    label='Syndromic management' if arm == 'SOC' else 'Point-of-care testing')
+            ax.plot(s.reach, s[f'{m}_med'] / div, color=COLORS[arm], lw=1.8, label=ARM_LABEL[arm])
             ax.fill_between(s.reach, s[f'{m}_lo'] / div, s[f'{m}_hi'] / div, color=COLORS[arm], alpha=0.18, lw=0)
     for target in (5, 10):
         axes[0].axhline(target, color='#bbbbbb', lw=0.6, ls=':')
@@ -172,20 +175,42 @@ def main():
         ax.set_xlim(0, 0.9)
         ax.set_ylim(bottom=0)
         ax.set_title(lab, loc='left', fontsize=13)
-    axes[0].legend(frameon=False, loc='upper left')
+    axes[0].legend(loc='upper left')
     for ext in ('png', 'pdf', 'svg'):
-        fig.savefig(FIG / f'fig3_pn_reach.{ext}')
+        fig.savefig(FIG / 'supplementary' / f'figS3_pn_reach.{ext}')
 
-    # Figure: named strategies, benefit vs harm
-    fig, ax = plt.subplots(figsize=(6.5, 4.2), constrained_layout=True)
+    # Figure 4: (A) benefit against reach, with the named strategies at their reach; (B) benefit against harm
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), constrained_layout=True, width_ratios=[1, 1.25])
+    ax = axes[0]
+    for arm in ('SOC', 'POC'):
+        s = reach_frame(t, arm)
+        ax.plot(s.reach, s.averted_pct_med, color=COLORS[arm], lw=1.8, label=ARM_LABEL[arm])
+        ax.fill_between(s.reach, s.averted_pct_lo, s.averted_pct_hi, color=COLORS[arm], alpha=0.18, lw=0)
+        for pn, r in STRATEGY_REACH.items():
+            row = t[(t.arm == arm) & (t.pn == pn)].iloc[0]
+            ax.errorbar(r, row.averted_pct_med, yerr=[[row.averted_pct_med - row.averted_pct_lo],
+                        [row.averted_pct_hi - row.averted_pct_med]], fmt='o', ms=5, color=COLORS[arm],
+                        mec='white', mew=0.6, lw=0.8, capsize=0, zorder=3)
+            if arm == 'POC':
+                dx, dy, ha = REACH_LABEL_OFFSET.get(pn, (6, -3, 'left'))
+                ax.annotate(LABEL[pn], (r, row.averted_pct_med), xytext=(dx, dy), textcoords='offset points',
+                            fontsize=7.5, ha=ha, color=MUTED_INK,
+                            bbox=dict(boxstyle='square,pad=0.15', fc='white', ec='none', alpha=0.85))
+    ax.set_xlabel('Share of current stable partners reached')
+    ax.set_ylabel('Infections averted vs no PN, 2027–40 (%)')
+    ax.set_xlim(0, 0.9)
+    ax.set_ylim(bottom=0)
+    ax.legend(loc='upper left')
+    ax.set_title('A', loc='left', fontsize=13)
+
+    ax = axes[1]
     for arm in ('SOC', 'POC'):
         s = t[(t.arm == arm) & t.pn.isin(NAMED)]
         ax.errorbar(s.averted_pct_med, s.unwarranted_by_women_med / 1e3,
                     xerr=[s.averted_pct_med - s.averted_pct_lo, s.averted_pct_hi - s.averted_pct_med],
                     yerr=[(s.unwarranted_by_women_med - s.unwarranted_by_women_lo) / 1e3,
                           (s.unwarranted_by_women_hi - s.unwarranted_by_women_med) / 1e3],
-                    fmt='o', color=COLORS[arm], ms=5, lw=0.8, capsize=0,
-                    label='Syndromic management' if arm == 'SOC' else 'Point-of-care testing')
+                    fmt='o', color=COLORS[arm], ms=5, lw=0.8, capsize=0, label=ARM_LABEL[arm])
         for _, r in s.iterrows():
             dx, dy, ha = LABEL_OFFSET[arm].get(r.pn, (5, 4, 'left'))
             ax.annotate(LABEL[r.pn], (r.averted_pct_med, r.unwarranted_by_women_med / 1e3), fontsize=7,
@@ -196,9 +221,9 @@ def main():
     ax.set_yscale('log')
     ax.set_ylim(2, 400)
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:g}'))
-    ax.legend(frameon=False, loc='lower right')
+    ax.set_title('B', loc='left', fontsize=13)
     for ext in ('png', 'pdf', 'svg'):
-        fig.savefig(FIG / f'fig4_pn_strategies.{ext}')
+        fig.savefig(FIG / f'fig4_pn_benefit_harm.{ext}')
     print('wrote figures')
 
 

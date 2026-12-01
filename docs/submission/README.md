@@ -21,11 +21,13 @@ The journal wants editable vector files. Each script writes PNG, PDF and SVG to
 
 | Figure | File | Script |
 |---|---|---|
-| 1 | `fig1_vds_management.*` | `plotting/plot_fig1_vds_management.py` (probabilities read from `interventions.py`) |
-| 2 | `fig2_vds_aetiology.*` | `plotting/plot_fig2_vds_aetiology.py`, reading `results/vds_etiology_presenters_ensemble.csv` from `diagnostics/vds_etiology_ensemble.py` |
-| 3 | `fig3_pn_reach.*` | `analysis/pn_harms.py` |
-| 4 | `fig4_pn_strategies.*` | `analysis/pn_harms.py` |
-| S1 | `supplementary/figS1_calibration.*` | `plotting/plot_figS1_calibration.py` |
+| 1 | `fig1_vds_aetiology.*` | `plotting/plot_fig1_vds_aetiology.py`, reading `results/vds_etiology_presenters_ensemble.csv` from `diagnostics/vds_etiology_ensemble.py` |
+| 2 | `fig2_index_notifications.*` | `plotting/plot_fig2_index_notifications.py` |
+| 3 | `fig3_specificity_prevalence.*` | `plotting/plot_fig3_specificity_prevalence.py` |
+| 4 | `fig4_pn_benefit_harm.*` | `analysis/pn_harms.py` |
+| S1 | `supplementary/figS1_vds_management.*` | `plotting/plot_figS1_vds_management.py` (probabilities read from `interventions.py`) |
+| S2 | `supplementary/figS2_calibration.*` | `plotting/plot_figS2_calibration.py` |
+| S3 | `supplementary/figS3_pn_reach.*` | `analysis/pn_harms.py` |
 
 Scenario runs (DESIGN=pn in `run_scenarios.py`, 42 cells including the WHO target-product-profile cells),
 with output in `results/scenarios_pn.kavg.csv`:

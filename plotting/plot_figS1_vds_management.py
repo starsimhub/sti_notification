@@ -1,11 +1,11 @@
-"""Figure 1: management of women presenting with vaginal discharge syndrome (VDS), under syndromic
+"""Appendix figure S1: management of women presenting with vaginal discharge syndrome (VDS), under syndromic
 management (A) and with a point-of-care (POC) test for NG, CT, and TV (B).
 
 The treatment probabilities in panel A are read from interventions.SYNDROMIC_TX_MIX_CERV / _NONCERV
 (women's column), and the presumptive-BV probability in panel B is run_scenarios.P_MTNZ_NEG's value used
-for the paper (0.8). Writes figures/fig1_vds_management.{png,pdf,svg}.
+for the paper (0.8). Writes figures/figS1_vds_management.{png,pdf,svg}.
 
-    PYTHONPATH=. python plotting/plot_fig1_vds_management.py
+    PYTHONPATH=. python plotting/plot_figS1_vds_management.py
 """
 from pathlib import Path
 import matplotlib
@@ -16,7 +16,7 @@ from interventions import SYNDROMIC_TX_MIX_CERV, SYNDROMIC_TX_MIX_NONCERV
 from style import set_style
 
 P_MTNZ_NEG = 0.8  # As in the paper's scenario runs (docs/submission/README.md)
-OUT = Path(__file__).resolve().parents[1] / 'figures'
+OUT = Path(__file__).resolve().parents[1] / 'figures' / 'supplementary'
 
 INK = '#1f2328'
 DARK = '#2f3a45'
@@ -88,5 +88,5 @@ axB.text(15.1, 1.45, f'Yes  {P_MTNZ_NEG:.0%}', va='center', fontsize=11)
 axB.text(15.1, 0.55, f'No   {1 - P_MTNZ_NEG:.0%}', va='center', fontsize=11)
 
 for ext in ('png', 'pdf', 'svg'):
-    fig.savefig(OUT / f'fig1_vds_management.{ext}')
-print('wrote', OUT / 'fig1_vds_management.{png,pdf,svg}')
+    fig.savefig(OUT / f'figS1_vds_management.{ext}')
+print('wrote', OUT / 'figS1_vds_management.{png,pdf,svg}')

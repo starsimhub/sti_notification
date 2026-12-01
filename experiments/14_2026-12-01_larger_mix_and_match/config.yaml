@@ -1,0 +1,7 @@
+# Exp 14 settings (read from environment defaults in run.py and retain.py; recorded here)
+machinery: experiments/10_2026-11-25_v4_calibration/run.py   # priors, targets, scoring, acceptance
+screen: {n_draws: 3000, lhs_seed: 47, seeds: 1, stop: 2026}
+combine: {n_combos: 2000, combo_seed: 14, seeds: 5, stop: 2030, pool_rule: exp 12 (sustained, own targets within tolerance)}
+retain: {share: 0.025, n: 50, score: weighted mean band distance excluding ct_new_inf_per_yr}
+n_agents: 10000
+workers: 150

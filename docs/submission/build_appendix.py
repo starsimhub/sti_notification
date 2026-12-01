@@ -23,7 +23,7 @@ from build import REFS as MAIN_REFS, fmt, superscript  # noqa: E402
 
 BIN = Path.home() / 'miniconda/envs/pandoc/bin'
 PANDOC = shutil.which('pandoc') or str(BIN / 'pandoc')
-EXP = REPO / 'experiments' / '13_2026-11-25_nonsti_vds' / 'outputs'
+EXP = REPO / 'experiments' / '14_2026-12-01_larger_mix_and_match' / 'outputs'
 
 REFS = dict(MAIN_REFS)
 REFS.update({
@@ -213,7 +213,7 @@ def reach_table():
                          thou(r.by_women_med), thou(r.unwarranted_by_women_med), d(r.unwarranted_share_med)])
     return md_table(['Diagnosis', 'Stable partners reached', 'Infections averted, %', 'Notifications by women per year',
                      'Unwarranted notifications by women per year', 'Unwarranted, %'], rows,
-                    'Table S9: Reach sweep, 2027–40. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification; other columns are medians. Casual partners are reached half as often as stable partners, and every notified partner attends.')
+                    'Table S9: Reach sweep, 2027–40. Infections averted are median (95% UI) across 50 parameter sets, relative to no partner notification; other columns are medians. Casual partners are reached half as often as stable partners, and every notified partner attends.')
 
 
 def men_table():
@@ -231,7 +231,7 @@ def men_table():
             rows.append([title if i == 0 else '', lab, ui3(g.by_men, thou), ui3(g.unw_men, thou), ui3(g.share_men, d)])
     return md_table(['Diagnosis', 'Strategy', 'Notifications by men per year', 'Unwarranted notifications by men per year',
                      'Unwarranted, %'], rows,
-                    'Table S10: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 30 parameter sets.')
+                    'Table S10: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 50 parameter sets.')
 
 
 def sens_table():
@@ -250,7 +250,7 @@ def sens_table():
                 first = False
     return md_table(['Diagnosis', 'Parameter', 'Strategy', 'Infections averted, %', 'Notifications by women per year',
                      'Unwarranted, %', 'Unwarranted per 100 infections averted'], rows,
-                    'Table S11: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.')
+                    'Table S11: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 50 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.')
 
 
 HEADER = r"""

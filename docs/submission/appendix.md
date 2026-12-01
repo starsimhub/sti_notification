@@ -119,7 +119,7 @@ Half of women are prone to non-STI discharge, drawn at birth. Each month, prone 
 
 ### Care and treatment under standard of care
 
-Women seeking care with vaginal discharge, and men with urethral discharge, are managed with the Zimbabwean syndromic algorithm (main text figure 1A). Treatment depends on whether a woman has a cervical infection (NG or CT), which risk assessment and speculum examination detect imperfectly (table S5).^6^ Metronidazole treats TV and non-STI discharge.
+Women seeking care with vaginal discharge, and men with urethral discharge, are managed with the Zimbabwean syndromic algorithm (figure S1). Treatment depends on whether a woman has a cervical infection (NG or CT), which risk assessment and speculum examination detect imperfectly (table S5).^6^ Metronidazole treats TV and non-STI discharge.
 
 **Table S5: Treatment under syndromic management, by presence of cervical infection (NG or CT)**
 
@@ -129,6 +129,8 @@ Women seeking care with vaginal discharge, and men with urethral discharge, are 
 | NG and CT treatment only | 20% | 10% | 80% |
 | Metronidazole only | 15% | 25% | 0 |
 | No treatment | 15% | 25% | 10% |
+
+![Figure S1: Management of vaginal discharge syndrome under the two diagnostic strategies. (A) Syndromic standard of care, as applied in practice in Zimbabwe: after risk assessment and speculum examination, the share of women with (blue) and without (pink) cervical infection receiving each treatment combination (table S5). (B) Point-of-care testing for NG, CT, and TV, with treatment for each infection detected; 80% of women testing negative receive presumptive treatment for bacterial vaginosis. This algorithm was described in our previous analysis.^6^ BV=bacterial vaginosis. VDS=vaginal discharge syndrome. POC=point-of-care.](../../figures/supplementary/figS1_vds_management.pdf){width=100%}
 
 ### POC testing
 
@@ -152,16 +154,16 @@ We calibrated ten parameters (table S6) against 16 targets (table S7). Each targ
 
 | Parameter | Prior range | Prior | Retained, median (range) |
 |---|---|---|---|
-| HIV male-to-female transmission probability per act | 0·005–0·030 | Uniform | 0·011 (0·010–0·013) |
-| HIV initial prevalence multiplier | 0·30–1·50 | Uniform | 0·82 (0·40–1·48) |
-| HIV mortality multiplier | 0·50–3·00 | Log-uniform | 2·27 (0·87–2·64) |
-| NG male-to-female transmission probability per act | 0·050–0·60 | Log-uniform | 0·084 (0·061–0·15) |
-| NG untreated duration, asymptomatic (months) | 3·00–18·0 | Log-uniform | 11·7 (3·78–16·8) |
-| CT male-to-female transmission probability per act | 0·050–0·50 | Log-uniform | 0·15 (0·11–0·18) |
-| TV male-to-female transmission probability per act | 0·020–0·60 | Log-uniform | 0·12 (0·089–0·14) |
-| Share of women in the low-risk group | 0·55–0·90 | Uniform | 0·66 (0·56–0·81) |
-| Concurrency of high-risk men | 2·00–8·00 | Uniform | 4·55 (2·55–7·03) |
-| Mean duration of sex work (years) | 2·00–15·0 | Uniform | 6·57 (2·34–13·8) |
+| HIV male-to-female transmission probability per act | 0·005–0·030 | Uniform | 0·012 (0·010–0·013) |
+| HIV initial prevalence multiplier | 0·30–1·50 | Uniform | 0·78 (0·35–1·49) |
+| HIV mortality multiplier | 0·50–3·00 | Log-uniform | 2·47 (1·62–2·98) |
+| NG male-to-female transmission probability per act | 0·050–0·60 | Log-uniform | 0·088 (0·058–0·17) |
+| NG untreated duration, asymptomatic (months) | 3·00–18·0 | Log-uniform | 10·2 (3·40–17·7) |
+| CT male-to-female transmission probability per act | 0·050–0·50 | Log-uniform | 0·14 (0·13–0·19) |
+| TV male-to-female transmission probability per act | 0·020–0·60 | Log-uniform | 0·11 (0·095–0·14) |
+| Share of women in the low-risk group | 0·55–0·90 | Uniform | 0·71 (0·55–0·88) |
+| Concurrency of high-risk men | 2·00–8·00 | Uniform | 4·13 (2·27–7·97) |
+| Mean duration of sex work (years) | 2·00–15·0 | Uniform | 6·94 (2·05–14·8) |
 
 **Table S7: Calibration targets**
 
@@ -186,11 +188,11 @@ We calibrated ten parameters (table S6) against 16 targets (table S7). Each targ
 
 ## 2.2 Procedure
 
-Each disease's targets depended almost entirely on its own parameters: in an earlier calibration of the same model structure, each disease's prevalence was explained by its own parameters with R² of 0·94–1·00, and the network parameters added at most 0·02. A single Latin hypercube sample therefore rarely meets every disease's targets at once. We screened 500 Latin hypercube samples with one seed each, and formed a pool for each disease of the samples in which that disease was sustained and met its targets (for HIV, prevalence and deaths; for NG, prevalence and incidence; for CT and TV, prevalence). HIV samples also carried the network parameters. We then formed 200 candidate parameter sets by drawing one sample from each pool, and ran each with five seeds.
+Each disease's targets depended almost entirely on its own parameters: in an earlier calibration of the same model structure, each disease's prevalence was explained by its own parameters with R² of 0·94–1·00, and the network parameters added at most 0·02. A single Latin hypercube sample therefore rarely meets every disease's targets at once. We screened 3000 Latin hypercube samples with one seed each, and formed a pool for each disease of the samples in which that disease was sustained and met its targets (for HIV, prevalence and deaths; for NG, prevalence and incidence; for CT and TV, prevalence). HIV samples also carried the network parameters. The pools held 159 samples for HIV, 425 for NG, 593 for CT, and 414 for TV. We then formed 2000 candidate parameter sets by drawing one sample from each pool at random, and ran each with five seeds.
 
-A parameter set was accepted if every infection was sustained (incidence above zero and female prevalence of at least 0·1% in 2025–30) in at least four of five seeds, and if every prevalence target, both HIV mortality targets, and the VDS-aetiology target lay within half a band-width of its band; NG incidence had to lie within one band-width. Of the 200 sets, 66 were accepted, and we retained the 30 with the lowest goodness-of-fit score. Table S6 gives the retained values, and figure S1 the fit.
+A parameter set was accepted if every infection was sustained (incidence above zero and female prevalence of at least 0·1% in 2025–30) in at least four of five seeds, and if every prevalence target, both HIV mortality targets, and the VDS-aetiology target lay within half a band-width of its band; NG incidence had to lie within one band-width. Of the 2000 sets, 582 were accepted. We ranked the candidate sets by their goodness of fit to every target except CT incidence (section 2.4), and retained the best-fitting 2·5%: 50 sets, all of which were accepted, with every target within 0·48 band-widths of its band. Table S6 gives the retained values, and figure S2 the fit.
 
-![Calibration fit. Lines show the 30 retained parameter sets (each the mean of five seeds), the grey band the 5–95% range across all 200 candidate sets, shaded boxes the target bands over their windows, and points the data. HIV data are UNAIDS estimates; NG, CT, and TV adult data are IHME estimates; young-women targets are from the STICH population survey.](../../figures/supplementary/figS1_calibration.pdf){width=100%}
+![Figure S2: Calibration fit. Lines show the 50 retained parameter sets (each the mean of five seeds), the grey band the 5–95% range across all 2000 candidate sets, shaded boxes the target bands over their windows, and points the data. HIV data are UNAIDS estimates; NG, CT, and TV adult data are IHME estimates; young-women targets are from the STICH population survey.](../../figures/supplementary/figS2_calibration.pdf){width=100%}
 
 ## 2.3 Validation
 
@@ -198,16 +200,16 @@ A parameter set was accepted if every infection was sustained (incidence above z
 
 | Measure (not fitted) | Model, median (range) | Data | Source |
 |---|---|---|---|
-| NG, CT, or TV among women aged 18–24 years, 2021–22 | 22% (17–27) | 25% | STICH^15^ |
+| NG, CT, or TV among women aged 18–24 years, 2021–22 | 22% (19–25) | 25% | STICH^15^ |
 | NG or CT among women presenting with VDS, 2014–16 | 37% (29–44) | About 33% | Zimbabwe STI Etiology Study^11^ |
 
 ## 2.4 Caveats
 
-Modelled CT incidence is about four times the IHME estimate, while CT prevalence in young women matches STICH. This suggests that modelled CT infections are shorter than IHME's estimates imply; CT incidence was therefore given a low weight and not used for acceptance. Modelled TV incidence is also above the IHME estimate. Modelled HIV deaths after 2015 are lower than UNAIDS estimates, and HIV prevalence rises more slowly than the data in the early 1990s, before the fitted period. HIV prevalence among women aged 50 years or older in 2027 is higher than ZIMPHIA estimates. Because the model has no HIV–STI cofactor, these HIV discrepancies affect STI outcomes only through shared sexual behaviour and mortality.
+Modelled CT incidence is about four times the IHME estimate, while CT prevalence in young women matches STICH. This suggests that modelled CT infections are shorter than IHME's estimates imply; CT incidence was therefore not used for acceptance or for ranking parameter sets. Modelled TV incidence is also above the IHME estimate. Modelled HIV deaths after 2015 are lower than UNAIDS estimates, and HIV prevalence rises more slowly than the data in the early 1990s, before the fitted period. HIV prevalence among women aged 50 years or older in 2027 is higher than ZIMPHIA estimates. Because the model has no HIV–STI cofactor, these HIV discrepancies affect STI outcomes only through shared sexual behaviour and mortality.
 
 # 3 Outcomes
 
-Outcomes are summed over 2027–40 and scaled to the national population; per-year values are means over the period. For each scenario and parameter set, outcomes are averaged over five seeds, and we report the median and 95% uncertainty interval (2·5th–97·5th percentiles) across the 30 parameter sets.
+Outcomes are summed over 2027–40 and scaled to the national population; per-year values are means over the period. For each scenario and parameter set, outcomes are averaged over five seeds, and we report the median and 95% uncertainty interval (2·5th–97·5th percentiles) across the 50 parameter sets.
 
 *Infections averted* are the reduction in cumulative NG, CT, and TV infections relative to no partner notification under the same diagnostic strategy, with the same parameter set and seeds. For POC scenarios at other specificities, the reference is no partner notification under POC at 98% specificity.
 
@@ -219,7 +221,7 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 # 4 Additional results
 
-**Table S9: Reach sweep, 2027–40. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification; other columns are medians. Casual partners are reached half as often as stable partners, and every notified partner attends.**
+**Table S9: Reach sweep, 2027–40. Infections averted are median (95% UI) across 50 parameter sets, relative to no partner notification; other columns are medians. Casual partners are reached half as often as stable partners, and every notified partner attends.**
 
 | Diagnosis | Stable partners reached | Infections averted, % | Notifications by women per year | Unwarranted notifications by women per year | Unwarranted, % |
 |---|---|---|---|---|---|
@@ -242,7 +244,9 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 |  | 75% | 24·2 (21·2–26·9) | 181 300 | 18 100 | 9·9 |
 |  | 90% | 27·8 (24·7–31·0) | 209 200 | 22 200 | 10·5 |
 
-**Table S10: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 30 parameter sets.**
+![Figure S3: Benefit and harm of partner notification by the share of partners reached, 2027–40. (A) NG, CT, and TV infections averted relative to no partner notification, and (B) unwarranted notifications by women per year, against the share of current stable partners reached (casual partners are reached half as often), under syndromic management and point-of-care testing at 98% specificity. Lines show medians and shaded bands 95% UIs across 50 parameter sets; dotted lines mark 5% and 10% of infections averted.](../../figures/supplementary/figS3_pn_reach.pdf){width=100%}
+
+**Table S10: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 50 parameter sets.**
 
 | Diagnosis | Strategy | Notifications by men per year | Unwarranted notifications by men per year | Unwarranted, % |
 |---|---|---|---|---|
@@ -263,7 +267,7 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 Two parameters that were fixed in the calibration and bear on the balance of benefit and harm were varied one at a time, from 1985 and without recalibration, for no partner notification, current patient referral, and EPT, under SOC and POC (table S11). Care-seeking for non-STI discharge (0·30 per symptomatic episode) sets how many women without an STI present and are treated syndromically, and so the unwarranted share under SOC; it was set to 0·15 and 0·45. The concurrency of low-risk women and men (0·15 and 0·20) sets how many current partners an index case has to notify; it was halved and doubled. Because the model was not recalibrated, these variants also change STI prevalence and the aetiology of presenting discharge, which was a calibration target.
 
-**Table S11: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.**
+**Table S11: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 50 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.**
 
 | Diagnosis | Parameter | Strategy | Infections averted, % | Notifications by women per year | Unwarranted, % | Unwarranted per 100 infections averted |
 |---|---|---|---|---|---|---|

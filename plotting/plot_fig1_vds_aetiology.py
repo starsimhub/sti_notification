@@ -1,10 +1,10 @@
-"""Figure 2: aetiology of vaginal discharge among women presenting for care (upset plot). Writes figures/fig2_vds_aetiology.{png,pdf,svg}.
+"""Figure 1: aetiology of vaginal discharge among women presenting for care (upset plot). Writes figures/fig1_vds_aetiology.{png,pdf,svg}.
 
 Reuses the upset_panels function from plot_result1 so both figures stay
 in sync -- if the upset definition changes, both update together. Sized
 to sit alongside a PPV/NPV/FDR/FOR table on Slide 4.
 
-  PYTHONPATH=. conda run -n stinotif4 python plotting/plot_fig2_vds_aetiology.py
+  PYTHONPATH=. conda run -n stinotif4 python plotting/plot_fig1_vds_aetiology.py
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def main():
                 transform=ax_bar.transAxes, ha='right', va='top', fontsize=9.5, linespacing=1.3)
 
     FIGS.mkdir(exist_ok=True)
-    p = FIGS / 'fig2_vds_aetiology.png'
+    p = FIGS / 'fig1_vds_aetiology.png'
     fig.savefig(p, dpi=300)
     for ext in ('pdf', 'svg'):
         fig.savefig(p.with_suffix(f'.{ext}'))
