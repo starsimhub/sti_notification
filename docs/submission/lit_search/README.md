@@ -1,3 +1,8 @@
+# Literature searches
+
+1. Research in context panel (30 Nov 2026), below.
+2. Partner-notification strategies (1 Dec 2026), at the end: the evidence behind the scenarios in table 1.
+
 # Literature search for the Research in context panel
 
 Run on 30 Nov 2026 with `pubmed_search.py` (NCBI E-utilities). Publication dates
@@ -42,3 +47,27 @@ No record quantified how the false-positive share of partner notifications
 changes as prevalence among those tested falls. Lariat 2023, Mathews 2018,
 Bennin 2025 and Taleghani 2019 (PN harms and uptake) were known beforehand and
 did not match the search strings.
+
+# Partner-notification strategies
+
+The evidence for the strategies in table 1 is in `docs/pn_strategies_review.md`. It was gathered on
+30 Nov 2026 from PubMed and Europe PMC searches plus citation-chasing, and every PMID in it was
+retrieved and read. Those exploratory queries were not saved, so on 1 Dec 2026 the search was rerun as
+one reproducible query with `pn_strategy_search.py`. Publication dates were 1 Jan 1990 to 30 Nov 2026,
+with no language restriction. The 477 records are in `records_pn_strategies_2026-12-01.tsv`.
+
+Query: ("partner notification" OR "partner referral" OR "partner services" OR "expedited partner
+therapy" OR "patient-delivered partner therapy" OR "partner therapy" OR "partner treatment" OR "contact
+slip\*" OR "contact tracing") AND (gonorrhoea OR gonorrhea OR chlamydia OR trichomon\* OR syphilis OR
+"sexually transmitted" OR STI OR STIs OR STD OR "vaginal discharge" OR "urethral discharge") AND (Africa
+OR "sub-Saharan" OR one of 18 country names; see the script).
+
+Inclusion criterion: the study reports, for curable STIs in sub-Saharan Africa, partner-notification
+uptake (partners notified, attending, or treated, per index case or per partner), a comparison of
+strategies, or harms of notification.
+
+The query retrieves 43 of the 48 PMIDs cited in the review. The other five are outside its scope by
+design and were found by citation-chasing: two global systematic reviews (Trelle 2007, 17237298;
+Woodward 2024, 38754986), a trial in Bangladesh (Alam 2011, 20656725), and two HIV partner-services
+trials in Malawi (Rosenberg 2015, 26520928; Choko 2021, 34143996). The 477 records have not been
+screened in full. RMS should check whether any study missing from the review would change table 1.

@@ -56,7 +56,8 @@ from model import make_sim                                            # noqa
 from interventions import condom_counseling, CareSeekScaler, PNIntensitySwitch  # noqa
 from scenarios import (CARE_SEEKING, PN_INTENSITY, CONDOM_COUNSELLING,  # noqa
                        BASE_SPEC, SPEC_SWEEP, SPEC_SWEEP_CELLS,
-                       PN_STRATEGIES, PN_SPEC_SWEEP_STRATEGIES, TPP_SPECS, PN_TPP_STRATEGIES)
+                       PN_STRATEGIES, PN_SPEC_SWEEP_STRATEGIES, TPP_SPECS, PN_TPP_STRATEGIES,
+                       PN_SENS_STRATEGIES, PN_SENSITIVITY)
 
 OUT = REPO / 'results'          # small, committable aggregates (kavg CSV)
 RAW_OUT = REPO / 'raw_results'  # fat VM-only outputs (jsonl, full TS/snap parquets)
@@ -131,6 +132,19 @@ def build_pn_cells():
     return cells
 
 
+def build_pn_sens_cells():
+    """One-way sensitivity analysis (DESIGN=pn_sens): PN_SENS_STRATEGIES under SOC and POC (BASE_SPEC), with each
+    PN_SENSITIVITY parameter override applied from 1985."""
+    cells = []
+    for var, overrides in PN_SENSITIVITY.items():
+        for strat in PN_SENS_STRATEGIES:
+            cells.append(dict(label=f'SOC_pn-{strat}_x-{var}', poc=None, care='baseline', pn=strat, bp='none', spec=None,
+                              overrides=overrides))
+            cells.append(dict(label=f'POC_pn-{strat}_x-{var}', poc=True, care='baseline', pn=strat, bp='none',
+                              spec=BASE_SPEC, overrides=overrides))
+    return cells
+
+
 def build_cells():
     """SOC + POC 4x4x4 factorial at BASE_SPEC + specificity sweep (83 cells).
 
@@ -175,7 +189,7 @@ def build_sim(cell, seed, sim_pars):
                    poc_spec=None if cell['poc'] is None else TPP_SPECS.get(cell.get('spec_name'), cell['spec']),
                    care_seek_mult=1.0, p_mtnz_neg=P_MTNZ_NEG,
                    fetal_health=False, verbose=0)
-    set_pars_local(sim, sim_pars)
+    set_pars_local(sim, {**sim_pars, **cell.get('overrides', {})})  # Sensitivity overrides replace calibrated values
     extra_intvs = []
     csm = CARE_SEEKING[cell['care']]
     if csm != 1.0:
@@ -188,6 +202,8 @@ def build_sim(cell, seed, sim_pars):
             notify_previous=pn_int.get('notify_previous', 0.0),
             attend_previous=pn_int.get('attend_previous', 0.0),
             ept=pn_int.get('ept', False),
+            ept_clinic_rates=pn_int.get('ept_clinic_rates'),
+            ept_clinic_previous=pn_int.get('ept_clinic_previous', 0.0),
             start=INTV_YEAR))
     if cell['bp'] != 'none':
         bp = CONDOM_COUNSELLING[cell['bp']]
@@ -394,7 +410,8 @@ def main():
     if not DRAWS_CSV.exists():
         raise SystemExit(f'draws not found: {DRAWS_CSV} (set DRAWS env var)')
     draws = pd.read_csv(DRAWS_CSV)
-    cells = build_pn_cells() if os.environ.get('DESIGN') == 'pn' else build_cells()
+    design = os.environ.get('DESIGN')
+    cells = build_pn_cells() if design == 'pn' else build_pn_sens_cells() if design == 'pn_sens' else build_cells()
     if os.environ.get('CELLS'):  # regex on cell labels, to run a subset
         import re
         cells = [c for c in cells if re.fullmatch(os.environ['CELLS'], c['label'])]

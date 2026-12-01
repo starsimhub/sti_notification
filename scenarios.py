@@ -124,8 +124,11 @@ CARE_LEVELS = list(CARE_SEEKING)
 #   ept       expedited partner therapy (hypothetical in Zimbabwe): the index offers EPT to
 #             a partner with probability 0.75 (stable; Juma 2026 uptake [verify]) or 0.40
 #             (casual), who takes it with probability 0.90 (Omollo 2021): stable 0.68 and
-#             casual 0.36 reached, as in Nuwaha 2001 (74%, 34%); partners are treated
-#             with their index's regimen, without testing
+#             casual 0.36 reached, as in Nuwaha 2001 (74%, 34%); partners receive the
+#             oral part of their index's regimen (CT treatment, metronidazole), without
+#             testing. NG treatment (ceftriaxone) is injectable and cannot be given through
+#             EPT, so partners of an index treated for NG are also referred to the clinic,
+#             attending at the current patient-referral rates (past partners: 0.25)
 #   *_past    adds partnerships ended in the last 3 months: extrapolated (no data)
 _BASE_ATT = PN_INTENSITY['baseline']['attendance_rates']
 PN_STRATEGIES = {
@@ -136,10 +139,10 @@ PN_STRATEGIES = {
                      attendance_rates=_BASE_ATT),
     'ept':      dict(notify_rates={'stable': 0.75, 'casual': 0.40},
                      attendance_rates={'stable': {'f': 0.90, 'm': 0.90}, 'casual': {'f': 0.90, 'm': 0.90}},
-                     ept=True),
+                     ept=True, ept_clinic_rates=_BASE_ATT),
 }
 PN_STRATEGIES['current_past'] = dict(PN_STRATEGIES['current'], notify_previous=0.15, attend_previous=0.25)
-PN_STRATEGIES['ept_past'] = dict(PN_STRATEGIES['ept'], notify_previous=0.25, attend_previous=0.90)
+PN_STRATEGIES['ept_past'] = dict(PN_STRATEGIES['ept'], notify_previous=0.25, attend_previous=0.90, ept_clinic_previous=0.25)
 
 # Stylised reach sweep: a share r of current stable partners and r/2 of casual partners
 # are reached (notified and attend), for "how good does PN have to be?"
@@ -158,3 +161,17 @@ TPP_SPECS = {
     'tppopt': {'ng': [0.99, 0.99], 'ct': [0.999, 0.999], 'tv': [0.999, 0.999]},
 }
 PN_TPP_STRATEGIES = ('none', 'current', 'ept')
+
+
+# One-way sensitivity analysis (DESIGN=pn_sens): parameters fixed in the calibration, varied from 1985 without
+# recalibration, for these strategies under SOC and POC. Non-STI discharge drives the unwarranted share, and
+# concurrency the number of current partners an index case can notify.
+#   bv_lo / bv_hi      care-seeking for non-STI discharge 0.15 / 0.45 (base 0.30)
+#   conc_lo / conc_hi  concurrency of low-risk women and men x0.5 / x2 (base 0.15 and 0.20)
+PN_SENS_STRATEGIES = ('none', 'current', 'ept')
+PN_SENSITIVITY = {
+    'bv_lo':   {'bv.p_symp_care': 0.15},
+    'bv_hi':   {'bv.p_symp_care': 0.45},
+    'conc_lo': {'structuredsexual.f1_conc': 0.075, 'structuredsexual.m1_conc': 0.10},
+    'conc_hi': {'structuredsexual.f1_conc': 0.30, 'structuredsexual.m1_conc': 0.40},
+}

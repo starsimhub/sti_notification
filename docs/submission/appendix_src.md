@@ -78,11 +78,11 @@ From 2027 in POC scenarios, everyone seeking care with discharge, and every part
 
 ### Partner notification
 
-Any NG, CT, or metronidazole treatment makes the treated person an index case, except presumptive metronidazole after a negative POC test and treatment given through expedited partner therapy (EPT). Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex. Transactional partnerships are not notified. Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. A partner who attends and is treated becomes an index case in turn, but does not notify the index case who notified them within the previous 3 months. Before this exclusion was added, index cases could be notified back by their own partners; the exclusion reduced notifications by 8% and changed STI prevalence in 2015–25 by less than 0·02 percentage points. Under current patient referral, the probabilities reproduce patient referral as observed in Zimbabwe,{Lariat2023,Martin2025} and were used throughout the calibration.
+Any NG, CT, or metronidazole treatment makes the treated person an index case, except presumptive metronidazole after a negative POC test and treatment given through expedited partner therapy (EPT) alone. Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex. Transactional partnerships are not notified. Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. A partner who attends and is treated becomes an index case in turn, but does not notify the index case who notified them within the previous 3 months. Before this exclusion was added, index cases could be notified back by their own partners; the exclusion reduced notifications by 8% and changed STI prevalence in 2015–25 by less than 0·02 percentage points. Under current patient referral, the probabilities reproduce patient referral as observed in Zimbabwe,{Lariat2023,Martin2025} and were used throughout the calibration.
 
 ### Partner-notification strategies
 
-From 2027, every scenario switches to its partner-notification strategy (main text table 1), so that every scenario has the same history to 2026. Under EPT, an attending partner receives the index case's treatment (NG, CT, or metronidazole, as the index received) the following month, without testing. Strategies that include past partners also notify partners from partnerships that ended in the previous 3 months, with a single notification and attendance probability for all partnership types. In the reach sweep, current stable partners are notified with probability *r* and casual partners with probability *r*/2, and every notified partner attends.
+From 2027, every scenario switches to its partner-notification strategy (main text table 1), so that every scenario has the same history to 2026. Under EPT, an attending partner receives the oral part of the index case's treatment (CT treatment, metronidazole, or both, as the index received) the following month, without testing. NG treatment is injectable ceftriaxone, which cannot be given through EPT, so the partner of an index case treated for NG is also referred to the clinic. The partner attends with the probability for current patient referral (table 1 of the main text; 0·25 for partners from partnerships that have ended), and is then managed as any attending partner: syndromically under SOC, and with the POC test in POC scenarios. A partner who attends the clinic and is treated becomes an index case; a partner treated through EPT alone does not. Strategies that include past partners also notify partners from partnerships that ended in the previous 3 months, with a single notification and attendance probability for all partnership types. In the reach sweep, current stable partners are notified with probability *r* and casual partners with probability *r*/2, and every notified partner attends.
 
 # 2 Calibration
 
@@ -127,6 +127,12 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 @@TABLE_REACH@@
 
 @@TABLE_MEN@@
+
+## 4.1 Sensitivity analysis
+
+Two parameters that were fixed in the calibration and bear on the balance of benefit and harm were varied one at a time, from 1985 and without recalibration, for no partner notification, current patient referral, and EPT, under SOC and POC (table S10). Care-seeking for non-STI discharge (0·30 per symptomatic episode) sets how many women without an STI present and are treated syndromically, and so the unwarranted share under SOC; it was set to 0·15 and 0·45. The concurrency of low-risk women and men (0·15 and 0·20) sets how many current partners an index case has to notify; it was halved and doubled.
+
+@@TABLE_SENS@@
 
 \newpage
 

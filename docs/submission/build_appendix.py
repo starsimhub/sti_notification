@@ -223,6 +223,25 @@ def men_table():
                     'Table S9: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 30 parameter sets.')
 
 
+def sens_table():
+    t = pd.read_csv(REPO / 'results' / 'pn_sensitivity.csv')
+    t = t[t.pn != 'none']
+    labels = {'current': 'Patient referral (current)', 'ept': 'EPT'}
+    rows = []
+    for arm, title in (('SOC', 'Syndromic management'), ('POC', 'POC testing')):
+        first = True
+        for var in ('base', 'bv_lo', 'bv_hi', 'conc_lo', 'conc_hi'):
+            for pn, lab in labels.items():
+                r = t[(t.arm == arm) & (t.variant == var) & (t.pn == pn)].iloc[0]
+                rows.append([title if first else '', r.variant_label if pn == 'current' else '', lab,
+                             f"{d(r.averted_pct_med)} ({d(r.averted_pct_lo)}–{d(r.averted_pct_hi)})",
+                             thou(r.by_women_med), d(r.unwarranted_share_med), d(r.unwarranted_per_100_averted_med)])
+                first = False
+    return md_table(['Diagnosis', 'Parameter', 'Strategy', 'Infections averted, %', 'Notifications by women per year',
+                     'Unwarranted, %', 'Unwarranted per 100 infections averted'], rows,
+                    'Table S10: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.')
+
+
 HEADER = r"""
 \usepackage{fontspec}
 \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
@@ -242,7 +261,7 @@ def main():
     src = (HERE / 'appendix_src.md').read_text()
     src = re.sub(r'<!--.*?-->\n*', '', src, flags=re.S)
     tables = dict(NETWORK=NETWORK, HIV=HIV, STI=STI, SYNDROMIC=SYNDROMIC, PRIORS=priors_table(),
-                  TARGETS=targets_table(), VALIDATION=validation_table(), REACH=reach_table(), MEN=men_table())
+                  TARGETS=targets_table(), VALIDATION=validation_table(), REACH=reach_table(), MEN=men_table(), SENS=sens_table())
     for k, v in tables.items():
         src = src.replace(f'@@TABLE_{k}@@', v)
     order = {}

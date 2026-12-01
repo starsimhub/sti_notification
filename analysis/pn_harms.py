@@ -1,7 +1,7 @@
 """Benefits and harms of partner notification (PN) strategies under SOC and POC (DESIGN=pn runs).
 
-Reads results/scenarios_pn.kavg.csv (and results/scenarios_pn_tpp.kavg.csv, the WHO target-product-profile
-specificity cells, if present): seed-averaged per draw, outcomes summed over 2027-40 and scaled to the
+Reads results/scenarios_pn.kavg.csv (including the WHO target-product-profile specificity cells):
+seed-averaged per draw, outcomes summed over 2027-40 and scaled to the
 population. Uncertainty is the median and 95% uncertainty interval (2.5th-97.5th percentiles) across the
 calibrated parameter sets.
 
@@ -44,18 +44,18 @@ METRICS = ['averted_pct', 'averted_per_yr', 'by_women', 'unwarranted_by_women', 
            'unwarranted_per_100_averted', 'by_women_per_100_averted']
 
 
-def load():
-    frames = [pd.read_csv(RES / 'scenarios_pn.kavg.csv')]
-    if (RES / 'scenarios_pn_tpp.kavg.csv').exists():
-        frames.append(pd.read_csv(RES / 'scenarios_pn_tpp.kavg.csv'))
-    d = pd.concat(frames, ignore_index=True)
+def load(src=RES / 'scenarios_pn.kavg.csv', ref_keys=()):
+    """ Per-draw outcomes from a kavg CSV path or DataFrame; infections averted are relative to no PN in the same
+    arm (and the same ref_keys) """
+    d = src.copy() if isinstance(src, pd.DataFrame) else pd.read_csv(src)
     d['arm'] = np.where(d.cell.str.startswith('SOC'), 'SOC', 'POC')
     d['spec_label'] = np.where(d.arm == 'SOC', 'SOC', d.cell.str.extract(r'_s-([\w.]+)$')[0].fillna('0.98'))
     d['new_inf'] = d.ng_new_inf + d.ct_new_inf + d.tv_new_inf
     d['by_women'] = sum(d[f'pn_new_notified_by_{c}_m'] for c in CATS) / YEARS
     d['unwarranted_by_women'] = sum(d[f'pn_new_notified_by_{c}_m'] for c in UNWARRANTED) / YEARS
-    ref = d[(d.pn == 'none') & d.spec_label.isin(['SOC', '0.98'])].set_index(['arm', 'draw']).new_inf
-    r = ref.reindex(list(zip(d.arm, d.draw))).values
+    keys = ['arm', *ref_keys, 'draw']
+    ref = d[(d.pn == 'none') & d.spec_label.isin(['SOC', '0.98'])].set_index(keys).new_inf
+    r = ref.reindex(pd.MultiIndex.from_frame(d[keys])).values
     d['averted_per_yr'] = (r - d.new_inf.values) / YEARS
     d['averted_pct'] = 100 * (r - d.new_inf.values) / r
     pos = d.averted_per_yr.where(d.averted_per_yr > 0)

@@ -54,6 +54,8 @@ class PartnerNotification(ss.Intervention):
             p_attends_current=ss.bernoulli(p=0.5),
             p_notify_previous=ss.bernoulli(p=0.05),
             p_attends_previous=ss.bernoulli(p=0.01),
+            p_ept_clinic_current=ss.bernoulli(p=0.0),  # Under EPT, attendance at the clinic by a current partner of an index treated for NG
+            p_ept_clinic_previous=ss.bernoulli(p=0.0),  # The same, for a partner from a partnership that has ended
             current_network='structuredsexual',  # Prior partners are those it remembers (its memory=)
         )
         self.update_pars(pars=pars, **kwargs)
@@ -231,20 +233,32 @@ class PartnerNotification(ss.Intervention):
                     assigned_att = assigned_att | mine
         return
 
-    INDEX_TREATMENTS = ('ng_tx', 'ct_tx', 'metronidazole')
+    EPT_TREATMENTS = ('ct_tx', 'metronidazole')  # Oral regimens; NG treatment (ceftriaxone) is injectable
 
     def deliver_ept(self, idx_end, par_end):
-        """ Expedited partner therapy: each attending partner is queued for the treatments their index case
-        received this step, without testing. Treatment is given next step; recipients are not index cases. """
+        """ Expedited partner therapy: each attending partner is queued for the oral treatments their index case
+        received this step, without testing. NG treatment is injectable, so it is not given through EPT: a partner
+        of an index case treated for NG is also referred to the clinic, and attends with probability
+        p_ept_clinic_current (or p_ept_clinic_previous for a partnership that has ended). Treatment is given next
+        step. Partners treated through EPT alone are not index cases; partners who attend the clinic are. """
         intvs = self.sim.interventions
-        for name in self.INDEX_TREATMENTS:
+        for name in self.EPT_TREATMENTS:
             tx = intvs.get(name)
             if tx is None or callable(tx.eligibility):
                 continue
             got = np.isin(idx_end, (tx.ti_treated == self.ti).uids)
             if got.any():
                 tx.eligibility = tx.eligibility | ss.uids(np.unique(par_end[got]))
-        self.ti_ept[ss.uids(np.unique(par_end))] = self.ti
+        partners = ss.uids(np.unique(par_end))
+        clinic = ss.uids()
+        ng_tx = intvs.get('ng_tx')
+        if ng_tx is not None:
+            referred = ss.uids(np.unique(par_end[np.isin(idx_end, (ng_tx.ti_treated == self.ti).uids)]))
+            current = referred[np.isin(referred, np.fromiter(self.current_partner_edges, dtype=int))]
+            clinic = self.pars.p_ept_clinic_current.filter(current) | self.pars.p_ept_clinic_previous.filter(referred - current)
+            if len(clinic):
+                self.notify_attendees(clinic)
+        self.ti_ept[partners - clinic] = self.ti
         return
 
     def notify_attendees(self, uids):
