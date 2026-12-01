@@ -8,7 +8,7 @@ word counts. Citation keys in {braces} map to `REFS` in `build.py`.
 
 The appendix is `appendix_src.md`. Build it with `python docs/submission/build_appendix.py`, which writes
 `appendix.pdf` and needs pandoc, tectonic and poppler from the `pandoc` conda env.
-Tables S5–S9 are filled from the calibration and results files. The cover letter is
+Tables S6–S10 are filled from the calibration and results files. The cover letter is
 `cover_letter.md`, with a `.docx` built by pandoc.
 
 The literature searches, for Research in context and for the partner-notification strategies, are in `lit_search/`. The SAGER checklist is `sager_checklist.md`.
@@ -21,11 +21,11 @@ The journal wants editable vector files. Each script writes PNG, PDF and SVG to
 
 | Figure | File | Script |
 |---|---|---|
-| 1 | `fig1_algos.*` | `plotting/plot_fig1_algos.py` (probabilities read from `interventions.py`); the earlier PowerPoint version is `figures/archive/fig1_algos_ppt.png` |
-| 2 | `fig_slide4_etiology.*` | `plotting/plot_slide4_etiology.py`, reading `results/vds_etiology_presenters_ensemble.csv` from `diagnostics/vds_etiology_ensemble.py` |
-| 3 | `fig_pn_reach.*` | `analysis/pn_harms.py` |
-| 4 | `fig_pn_strategies.*` | `analysis/pn_harms.py` |
-| S1 | `supplementary/fig_calibration.*` | `plotting/plot_appendix_calibration.py` |
+| 1 | `fig1_vds_management.*` | `plotting/plot_fig1_vds_management.py` (probabilities read from `interventions.py`) |
+| 2 | `fig2_vds_aetiology.*` | `plotting/plot_fig2_vds_aetiology.py`, reading `results/vds_etiology_presenters_ensemble.csv` from `diagnostics/vds_etiology_ensemble.py` |
+| 3 | `fig3_pn_reach.*` | `analysis/pn_harms.py` |
+| 4 | `fig4_pn_strategies.*` | `analysis/pn_harms.py` |
+| S1 | `supplementary/figS1_calibration.*` | `plotting/plot_figS1_calibration.py` |
 
 Scenario runs (DESIGN=pn in `run_scenarios.py`, 42 cells including the WHO target-product-profile cells),
 with output in `results/scenarios_pn.kavg.csv`:
@@ -52,5 +52,5 @@ Other checks:
 - **Appendix placeholder:** the sources for the condom-use, ART and VMMC inputs (section 1.6).
 - **Cover letter placeholders:** the date, the email, whether the work has been presented or preprinted, and co-author approval. The letter is uploaded at the "Enter Comments" step.
 - **Presenter age range:** the VDS-aetiology target and Figure 2 count presenting women of all ages. Restricting to 15–49 lowers the share without NG/CT/TV from 52% to 47%. Check which matches the Zimbabwe STI Etiology Study's eligibility.
-- **HIV at older ages:** modelled HIV prevalence among women aged 50–64 in 2027 is about 52%, against roughly 13–25% in ZIMPHIA. It is in the appendix caveats, and the age figure (`figures/supplementary/fig_epi_overview.png`) is left out.
+- **HIV at older ages:** modelled HIV prevalence among women aged 50–64 in 2027 is about 52%, against roughly 13–25% in ZIMPHIA. It is in the appendix caveats, and the age figure (`figures/archive/v1/supplementary/fig_epi_overview.png`) is left out.
 - **Not needed at submission:** the signed forms are requested after peer review, and the Equitable Partnership Declaration at revision.

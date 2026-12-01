@@ -2,9 +2,9 @@
 
 Same data as experiments/13_2026-11-25_nonsti_vds/plot_ensemble.py, without the
 working title, the validation table (in the appendix text instead), and the
-unfitted CT 25-30 panel. Writes figures/supplementary/fig_calibration.{png,pdf,svg}.
+unfitted CT 25-30 panel. Writes figures/supplementary/figS1_calibration.{png,pdf,svg}.
 
-    conda run -n stinotif4 python plotting/plot_appendix_calibration.py
+    conda run -n stinotif4 python plotting/plot_figS1_calibration.py
 """
 import importlib.util
 import sys
@@ -53,7 +53,8 @@ PANELS = [
     ('TV new infections (thousands per year)', 'tv', 'new_infections', 1e-3, ['tv_new_inf_per_yr'], (sti, 'tv_new_infections')),
 ]
 
-plt.rcParams.update({'font.family': 'serif', 'font.serif': ['TeX Gyre Termes', 'Times New Roman', 'DejaVu Serif']})
+from style import set_style  # noqa: E402
+set_style(9)
 fig, axes = plt.subplots(3, 4, figsize=(16, 10), constrained_layout=True)
 for ax, (title, d, key, s, tgts, data) in zip(axes.flat, PANELS):
     wide = series(d, key) * s
@@ -77,7 +78,7 @@ axes.flat[0].plot([], [], color=STRONG, lw=1, label=f'Retained {len(keep)} sets 
 axes.flat[0].fill_between([], [], [], color=BAND, alpha=0.3, lw=0, label='Target band and window')
 axes.flat[0].plot([], [], 'o', color=INK, ms=2.5, label='Data')
 axes.flat[0].legend(fontsize=8, frameon=False, loc='lower center')
-out = REPO / 'figures' / 'supplementary' / 'fig_calibration'
+out = REPO / 'figures' / 'supplementary' / 'figS1_calibration'
 for ext in ('png', 'pdf', 'svg'):
-    fig.savefig(out.with_suffix(f'.{ext}'), dpi=200)
+    fig.savefig(out.with_suffix(f'.{ext}'))
 print('wrote', out.with_suffix('.png'))

@@ -28,6 +28,9 @@ EXP = REPO / 'experiments' / '13_2026-11-25_nonsti_vds' / 'outputs'
 REFS = dict(MAIN_REFS)
 REFS.update({
     'Grimm2020': ('Grimm V, Railsback SF, Vincenot CE, et al', 'The ODD protocol for describing agent-based and other simulation models: a second update to improve clarity, replication, and structural realism', 'J Artif Soc Soc Simul', 2020, 23, '7', '10.18564/jasss.4259'),
+    'Newman2015': ('Newman L, Rowley J, Vander Hoorn S, et al', 'Global estimates of the prevalence and incidence of four curable sexually transmitted infections in 2012 based on systematic review and global reporting', 'PLoS One', 2015, 10, 'e0143304', '10.1371/journal.pone.0143304'),
+    'Althaus2010': ('Althaus CL, Heijne JCM, Roellin A, Low N', 'Transmission dynamics of Chlamydia trachomatis affect the impact of screening programmes', 'Epidemics', 2010, 2, '123–31', '10.1016/j.epidem.2010.04.002'),
+    'Bowden2000': ('Bowden FJ, Garnett GP', 'Trichomonas vaginalis epidemiology: parameterising and analysing a model of treatment interventions', 'Sex Transm Infect', 2000, 76, '248–56', '10.1136/sti.76.4.248'),
     'Shapley1953': 'Shapley LS. A value for n-person games. In: Kuhn HW, Tucker AW, eds. Contributions to the theory of games, volume II. Princeton, NJ: Princeton University Press, 1953: 307–17.',
 })
 
@@ -54,22 +57,22 @@ def md_table(header, rows, caption):
 
 # ---------------------------------------------------------------- static tables
 NETWORK = md_table(['Parameter', 'Value'], [
-    ['Share of women in low, medium, and high risk groups', 'Low: calibrated (table S5); high: 0·10'],
+    ['Share of women in low, medium, and high risk groups', 'Low: calibrated (table S6); high: 0·10'],
     ['Share of men in low, medium, and high risk groups', 'Low: 0·55; high: 0·20'],
     ['Concurrency, medium-risk women and men', '0·15 and 0·20'],
-    ['Concurrency, high-risk women and men', '1·0 and calibrated (table S5)'],
+    ['Concurrency, high-risk women and men', '1·0 and calibrated (table S6)'],
     ['Age at sexual debut, women and men (years)', 'Lognormal, mean 20 (SD 3) and 21 (SD 3)'],
     ['Sex acts per partnership per year', 'Lognormal, mean 80 (SD 30)'],
     ['Stable partnership duration, adults', 'Low risk: lifelong; medium risk: mean 12 years (SD 3)'],
     ['Casual partnership duration', 'Lognormal, mean 1 year (SD 3)'],
     ['Share of women who engage in sex work; of men who are clients', '0·10; 0·20'],
-    ['Duration of sex work (years)', 'Calibrated (table S5)'],
+    ['Duration of sex work (years)', 'Calibrated (table S6)'],
     ['Partners remembered for notification after a partnership ends', '3 months'],
     ['Condom use', 'By partnership type and year, from Zimbabwean survey data'],
 ], 'Table S1: Sexual network parameters')
 
 HIV = md_table(['Parameter', 'Value'], [
-    ['Male-to-female transmission probability per act', 'Calibrated (table S5)'],
+    ['Male-to-female transmission probability per act', 'Calibrated (table S6)'],
     ['Female-to-male transmission, relative to male-to-female', '0·5'],
     ['Acute phase: duration; relative transmission', 'Lognormal, mean 1·7 months (SD 1); 5·3'],
     ['Latent phase: duration', 'Lognormal, mean 10 years (SD 3)'],
@@ -77,31 +80,39 @@ HIV = md_table(['Parameter', 'Value'], [
     ['Condom efficacy', '0·95'],
     ['Efficacy of VMMC against acquisition', '0·6'],
     ['Efficacy of suppressive ART against transmission', '0·99, from 6 months after starting'],
-    ['Mortality multiplier', 'Calibrated (table S5)'],
+    ['Mortality multiplier', 'Calibrated (table S6)'],
     ['HIV testing probability, 1990 to 2020 (then to 2040)', 'Female sex workers 0 to 0·75 (0·85); CD4 <200 cells per μL 0 to 0·85 (0·95); others 0 to 0·50 (0·60)'],
     ['Numbers on ART and of VMMCs', 'National programme data'],
-    ['Initial prevalence', 'By age and sex from data, times a calibrated multiplier (table S5)'],
+    ['Initial prevalence', 'By age and sex from data, times a calibrated multiplier (table S6)'],
 ], 'Table S2: HIV parameters')
 
 STI = md_table(['Parameter', 'NG', 'CT', 'TV'], [
     ['Male-to-female transmission probability per act', 'Calibrated', 'Calibrated', 'Calibrated'],
     ['Female-to-male, relative to male-to-female', '0·5', '0·5', '0·5'],
     ['Condom efficacy', '0·7', '0·8', '0·8'],
-    ['Probability of symptoms, women; men', '0·13; 0·65', '0·30; 0·54', '0·60; 0·50'],
-    ['Probability that symptomatic people seek care, women; men', '0·49; 0·83', '0·49; 0·83', '0·49; 0·27'],
-    ['Time from symptoms to seeking care, women; men', '2 months (SD 1); 1 week (SD 2)', 'As NG', 'As NG'],
     ['Untreated duration, asymptomatic, women; men', 'Calibrated (both sexes)', '18; 12 months', '48 months; 26 weeks'],
     ['Untreated duration, symptomatic, women; men', '9; 6 months', '18; 12 months', '20; 18 weeks'],
     ['Share of untreated infections that persist', '0', '0', '0·9'],
     ['Treatment efficacy', '0·96', '0·9', '0·9 (metronidazole)'],
-], 'Table S3: Natural history of NG, CT, and TV')
+], 'Table S3: Transmission and natural history of NG, CT, and TV. Symptoms and care-seeking are in table S4.')
+
+CARE = md_table(['Parameter', 'Sex', 'NG', 'CT', 'TV', 'Source'], [
+    ['Probability that an infection becomes symptomatic', 'Women', '0·13', '0·30', '0·60',
+     'Estimated by calibration to Zimbabwe, in the scenario in which most women presenting with VDS receive NG and CT treatment (posterior means 0·13, 0·28, and 0·61; best 500 of 5000 parameter sets){Stuart2026}'],
+    ['', 'Men', '0·65', '0·54', '0·50', 'NG: Newman et al;{Newman2015} CT: Althaus et al;{Althaus2010} TV: Bowden and Garnett{Bowden2000}'],
+    ['Probability that a person with symptoms seeks care', 'Women', '0·49', '0·49', '0·49',
+     'Estimated by calibration, as above (posterior mean 0·48);{Stuart2026} in line with 66% (range 38–86%) of women with STI symptoms seeking care across 28 countries in sub-Saharan Africa{Seidu2023}'],
+    ['', 'Men', '0·83', '0·83', '0·27', 'STIsim defaults [source to confirm]'],
+    ['Time from symptoms to seeking care, mean (SD)', 'Women', '2 months (1 month)', 'As NG', 'As NG', 'STIsim default [source to confirm]'],
+    ['', 'Men', '1 week (2 weeks)', 'As NG', 'As NG', 'STIsim default [source to confirm]'],
+], 'Table S4: Symptoms and care-seeking for NG, CT, and TV. Values are fixed in this analysis. Non-STI discharge: 50% of episodes are symptomatic and 30% of symptomatic women seek care (varied from 15% to 45% in the sensitivity analysis, table S11).')
 
 SYNDROMIC = md_table(['Treatment', 'Women with cervical infection', 'Women without cervical infection', 'Men'], [
     ['NG and CT treatment plus metronidazole', '50%', '40%', '10%'],
     ['NG and CT treatment only', '20%', '10%', '80%'],
     ['Metronidazole only', '15%', '25%', '0'],
     ['No treatment', '15%', '25%', '10%'],
-], 'Table S4: Treatment under syndromic management, by presence of cervical infection (NG or CT)')
+], 'Table S5: Treatment under syndromic management, by presence of cervical infection (NG or CT)')
 
 # ---------------------------------------------------------------- calibration tables
 PRIOR_ROWS = [  # column in draws_used.csv, label, low, high, log scale
@@ -130,7 +141,7 @@ def priors_table():
         rows.append([label, f'{sig(lo)}–{sig(hi)}', 'Log-uniform' if log else 'Uniform',
                      f'{sig(v.median())} ({sig(v.min())}–{sig(v.max())})'])
     return md_table(['Parameter', 'Prior range', 'Prior', 'Retained, median (range)'], rows,
-                    'Table S5: Calibrated parameters')
+                    'Table S6: Calibrated parameters')
 
 
 TARGET_INFO = {  # target: (label, window, source)
@@ -163,7 +174,7 @@ def targets_table():
         rows.append([label, win, band, src, d(t.at[k, 'weight'], 1),
                      d(tol, 1) if pd.notna(tol) else 'Not used'])
     return md_table(['Target', 'Window', 'Band', 'Source', 'Weight', 'Acceptance tolerance (band-widths)'], rows,
-                    'Table S6: Calibration targets')
+                    'Table S7: Calibration targets')
 
 
 def validation_table():
@@ -176,7 +187,7 @@ def validation_table():
         ['NG or CT among women presenting with VDS, 2014–16', f"{pct(ens.at['ngct', 'median'])}% ({pct(ens.at['ngct', 'lo'])}–{pct(ens.at['ngct', 'hi'])})", 'About 33%', 'Zimbabwe STI Etiology Study{Chirenje2018}'],
     ]
     return md_table(['Measure (not fitted)', 'Model, median (range)', 'Data', 'Source'], rows,
-                    'Table S7: Validation against data not used in calibration')
+                    'Table S8: Validation against data not used in calibration')
 
 
 # ---------------------------------------------------------------- results tables
@@ -202,7 +213,7 @@ def reach_table():
                          thou(r.by_women_med), thou(r.unwarranted_by_women_med), d(r.unwarranted_share_med)])
     return md_table(['Diagnosis', 'Stable partners reached', 'Infections averted, %', 'Notifications by women per year',
                      'Unwarranted notifications by women per year', 'Unwarranted, %'], rows,
-                    'Table S8: Reach sweep, 2027–40. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification; other columns are medians. Casual partners are reached half as often as stable partners, and every notified partner attends.')
+                    'Table S9: Reach sweep, 2027–40. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification; other columns are medians. Casual partners are reached half as often as stable partners, and every notified partner attends.')
 
 
 def men_table():
@@ -220,7 +231,7 @@ def men_table():
             rows.append([title if i == 0 else '', lab, ui3(g.by_men, thou), ui3(g.unw_men, thou), ui3(g.share_men, d)])
     return md_table(['Diagnosis', 'Strategy', 'Notifications by men per year', 'Unwarranted notifications by men per year',
                      'Unwarranted, %'], rows,
-                    'Table S9: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 30 parameter sets.')
+                    'Table S10: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 30 parameter sets.')
 
 
 def sens_table():
@@ -239,7 +250,7 @@ def sens_table():
                 first = False
     return md_table(['Diagnosis', 'Parameter', 'Strategy', 'Infections averted, %', 'Notifications by women per year',
                      'Unwarranted, %', 'Unwarranted per 100 infections averted'], rows,
-                    'Table S10: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.')
+                    'Table S11: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.')
 
 
 HEADER = r"""
@@ -260,7 +271,7 @@ HEADER = r"""
 def main():
     src = (HERE / 'appendix_src.md').read_text()
     src = re.sub(r'<!--.*?-->\n*', '', src, flags=re.S)
-    tables = dict(NETWORK=NETWORK, HIV=HIV, STI=STI, SYNDROMIC=SYNDROMIC, PRIORS=priors_table(),
+    tables = dict(NETWORK=NETWORK, HIV=HIV, STI=STI, CARE=CARE, SYNDROMIC=SYNDROMIC, PRIORS=priors_table(),
                   TARGETS=targets_table(), VALIDATION=validation_table(), REACH=reach_table(), MEN=men_table(), SENS=sens_table())
     for k, v in tables.items():
         src = src.replace(f'@@TABLE_{k}@@', v)

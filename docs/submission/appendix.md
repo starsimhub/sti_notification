@@ -50,16 +50,16 @@ Women and men are assigned at sexual debut to one of three risk groups, which de
 
 | Parameter | Value |
 |---|---|
-| Share of women in low, medium, and high risk groups | Low: calibrated (table S5); high: 0·10 |
+| Share of women in low, medium, and high risk groups | Low: calibrated (table S6); high: 0·10 |
 | Share of men in low, medium, and high risk groups | Low: 0·55; high: 0·20 |
 | Concurrency, medium-risk women and men | 0·15 and 0·20 |
-| Concurrency, high-risk women and men | 1·0 and calibrated (table S5) |
+| Concurrency, high-risk women and men | 1·0 and calibrated (table S6) |
 | Age at sexual debut, women and men (years) | Lognormal, mean 20 (SD 3) and 21 (SD 3) |
 | Sex acts per partnership per year | Lognormal, mean 80 (SD 30) |
 | Stable partnership duration, adults | Low risk: lifelong; medium risk: mean 12 years (SD 3) |
 | Casual partnership duration | Lognormal, mean 1 year (SD 3) |
 | Share of women who engage in sex work; of men who are clients | 0·10; 0·20 |
-| Duration of sex work (years) | Calibrated (table S5) |
+| Duration of sex work (years) | Calibrated (table S6) |
 | Partners remembered for notification after a partnership ends | 3 months |
 | Condom use | By partnership type and year, from Zimbabwean survey data |
 
@@ -71,7 +71,7 @@ HIV progresses through acute, latent, and late (falling CD4) phases, with transm
 
 | Parameter | Value |
 |---|---|
-| Male-to-female transmission probability per act | Calibrated (table S5) |
+| Male-to-female transmission probability per act | Calibrated (table S6) |
 | Female-to-male transmission, relative to male-to-female | 0·5 |
 | Acute phase: duration; relative transmission | Lognormal, mean 1·7 months (SD 1); 5·3 |
 | Latent phase: duration | Lognormal, mean 10 years (SD 3) |
@@ -79,39 +79,49 @@ HIV progresses through acute, latent, and late (falling CD4) phases, with transm
 | Condom efficacy | 0·95 |
 | Efficacy of VMMC against acquisition | 0·6 |
 | Efficacy of suppressive ART against transmission | 0·99, from 6 months after starting |
-| Mortality multiplier | Calibrated (table S5) |
+| Mortality multiplier | Calibrated (table S6) |
 | HIV testing probability, 1990 to 2020 (then to 2040) | Female sex workers 0 to 0·75 (0·85); CD4 <200 cells per μL 0 to 0·85 (0·95); others 0 to 0·50 (0·60) |
 | Numbers on ART and of VMMCs | National programme data |
-| Initial prevalence | By age and sex from data, times a calibrated multiplier (table S5) |
+| Initial prevalence | By age and sex from data, times a calibrated multiplier (table S6) |
 
 ### NG, CT, and TV
 
 Each infection is transmitted per sex act, with female-to-male transmission half of male-to-female, and is reduced by condoms (table S3). A share of infections become symptomatic; a share of symptomatic people seek care after a delay; and untreated infections clear after a duration that depends on whether they are symptomatic. 90% of untreated TV infections persist. The untreated duration of asymptomatic NG is calibrated. Treatment cures with probability 0·96 for NG (scaled by each infection's relative treatability, which is 1 in this analysis) and 0·9 for CT, and metronidazole cures TV and non-STI discharge with probability 0·9.
 
-**Table S3: Natural history of NG, CT, and TV**
+**Table S3: Transmission and natural history of NG, CT, and TV. Symptoms and care-seeking are in table S4.**
 
 | Parameter | NG | CT | TV |
 |---|---|---|---|
 | Male-to-female transmission probability per act | Calibrated | Calibrated | Calibrated |
 | Female-to-male, relative to male-to-female | 0·5 | 0·5 | 0·5 |
 | Condom efficacy | 0·7 | 0·8 | 0·8 |
-| Probability of symptoms, women; men | 0·13; 0·65 | 0·30; 0·54 | 0·60; 0·50 |
-| Probability that symptomatic people seek care, women; men | 0·49; 0·83 | 0·49; 0·83 | 0·49; 0·27 |
-| Time from symptoms to seeking care, women; men | 2 months (SD 1); 1 week (SD 2) | As NG | As NG |
 | Untreated duration, asymptomatic, women; men | Calibrated (both sexes) | 18; 12 months | 48 months; 26 weeks |
 | Untreated duration, symptomatic, women; men | 9; 6 months | 18; 12 months | 20; 18 weeks |
 | Share of untreated infections that persist | 0 | 0 | 0·9 |
 | Treatment efficacy | 0·96 | 0·9 | 0·9 (metronidazole) |
 
+Symptoms and care-seeking (table S4) were not recalibrated here. For women, they are the values estimated in our previous analysis of syndromic management in Zimbabwe, in the scenario in which most women presenting with VDS receive NG and CT treatment.^6^
+
+**Table S4: Symptoms and care-seeking for NG, CT, and TV. Values are fixed in this analysis. Non-STI discharge: 50% of episodes are symptomatic and 30% of symptomatic women seek care (varied from 15% to 45% in the sensitivity analysis, table S11).**
+
+| Parameter | Sex | NG | CT | TV | Source |
+|---|---|---|---|---|---|
+| Probability that an infection becomes symptomatic | Women | 0·13 | 0·30 | 0·60 | Estimated by calibration to Zimbabwe, in the scenario in which most women presenting with VDS receive NG and CT treatment (posterior means 0·13, 0·28, and 0·61; best 500 of 5000 parameter sets)^6^ |
+|  | Men | 0·65 | 0·54 | 0·50 | NG: Newman et al;^7^ CT: Althaus et al;^8^ TV: Bowden and Garnett^9^ |
+| Probability that a person with symptoms seeks care | Women | 0·49 | 0·49 | 0·49 | Estimated by calibration, as above (posterior mean 0·48);^6^ in line with 66% (range 38–86%) of women with STI symptoms seeking care across 28 countries in sub-Saharan Africa^10^ |
+|  | Men | 0·83 | 0·83 | 0·27 | STIsim defaults [source to confirm] |
+| Time from symptoms to seeking care, mean (SD) | Women | 2 months (1 month) | As NG | As NG | STIsim default [source to confirm] |
+|  | Men | 1 week (2 weeks) | As NG | As NG | STIsim default [source to confirm] |
+
 ### Non-STI discharge
 
-Half of women are prone to non-STI discharge, drawn at birth. Each month, prone women over 15 years without a current episode develop one with probability 0·45; 50% of episodes become symptomatic 1–8 weeks after onset, and 30% of symptomatic women seek care after a mean of 4 weeks. Every episode clears, 1–18 weeks after symptoms (or onset, if asymptomatic), so episodes recur. This condition stands for bacterial vaginosis, candidiasis, and idiopathic discharge together. Its clearance was set so that women present once per episode, which brings the share of women presenting with VDS who have no NG, CT, or TV close to that in the Zimbabwe STI Etiology Study.^6^
+Half of women are prone to non-STI discharge, drawn at birth. Each month, prone women over 15 years without a current episode develop one with probability 0·45; 50% of episodes become symptomatic 1–8 weeks after onset, and 30% of symptomatic women seek care after a mean of 4 weeks. Every episode clears, 1–18 weeks after symptoms (or onset, if asymptomatic), so episodes recur. This condition stands for bacterial vaginosis, candidiasis, and idiopathic discharge together. Its clearance was set so that women present once per episode, which brings the share of women presenting with VDS who have no NG, CT, or TV close to that in the Zimbabwe STI Etiology Study.^11^
 
 ### Care and treatment under standard of care
 
-Women seeking care with vaginal discharge, and men with urethral discharge, are managed with the Zimbabwean syndromic algorithm (main text figure 1A). Treatment depends on whether a woman has a cervical infection (NG or CT), which risk assessment and speculum examination detect imperfectly (table S4).^7^ Metronidazole treats TV and non-STI discharge.
+Women seeking care with vaginal discharge, and men with urethral discharge, are managed with the Zimbabwean syndromic algorithm (main text figure 1A). Treatment depends on whether a woman has a cervical infection (NG or CT), which risk assessment and speculum examination detect imperfectly (table S5).^6^ Metronidazole treats TV and non-STI discharge.
 
-**Table S4: Treatment under syndromic management, by presence of cervical infection (NG or CT)**
+**Table S5: Treatment under syndromic management, by presence of cervical infection (NG or CT)**
 
 | Treatment | Women with cervical infection | Women without cervical infection | Men |
 |---|---|---|---|
@@ -122,11 +132,11 @@ Women seeking care with vaginal discharge, and men with urethral discharge, are 
 
 ### POC testing
 
-From 2027 in POC scenarios, everyone seeking care with discharge, and every partner attending through partner notification, is tested for NG, CT, and TV, with 95% sensitivity and 98% specificity per pathogen, independently across pathogens. Specificity was varied from 95% to 99·5%, and also set to the WHO minimal (NG 90%, CT 98%, TV 99%) and optimal (NG >98%, modelled as 99%; CT and TV 100%, modelled as 99·9%) specificities.^8^ People are treated for each infection they test positive for. Women who test negative for all three receive presumptive metronidazole with probability 0·8 (main text figure 1B); this treatment does not make them index cases.
+From 2027 in POC scenarios, everyone seeking care with discharge, and every partner attending through partner notification, is tested for NG, CT, and TV, with 95% sensitivity and 98% specificity per pathogen, independently across pathogens. Specificity was varied from 95% to 99·5%, and also set to the WHO minimal (NG 90%, CT 98%, TV 99%) and optimal (NG >98%, modelled as 99%; CT and TV 100%, modelled as 99·9%) specificities.^12^ People are treated for each infection they test positive for. Women who test negative for all three receive presumptive metronidazole with probability 0·8 (main text figure 1B); this treatment does not make them index cases.
 
 ### Partner notification
 
-Any NG, CT, or metronidazole treatment makes the treated person an index case, except presumptive metronidazole after a negative POC test and treatment given through expedited partner therapy (EPT) alone. Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex. Transactional partnerships are not notified. Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. A partner who attends and is treated becomes an index case in turn, but does not notify the index case who notified them within the previous 3 months. Before this exclusion was added, index cases could be notified back by their own partners; the exclusion reduced notifications by 8% and changed STI prevalence in 2015–25 by less than 0·02 percentage points. Under current patient referral, the probabilities reproduce patient referral as observed in Zimbabwe,^9,10^ and were used throughout the calibration.
+Any NG, CT, or metronidazole treatment makes the treated person an index case, except presumptive metronidazole after a negative POC test and treatment given through expedited partner therapy (EPT) alone. Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex. Transactional partnerships are not notified. Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. A partner who attends and is treated becomes an index case in turn, but does not notify the index case who notified them within the previous 3 months. Before this exclusion was added, index cases could be notified back by their own partners; the exclusion reduced notifications by 8% and changed STI prevalence in 2015–25 by less than 0·02 percentage points. Under current patient referral, the probabilities reproduce patient referral as observed in Zimbabwe,^13,14^ and were used throughout the calibration.
 
 ### Partner-notification strategies
 
@@ -136,9 +146,9 @@ From 2027, every scenario switches to its partner-notification strategy (main te
 
 ## 2.1 Parameters and targets
 
-We calibrated ten parameters (table S5) against 16 targets (table S6). Each target has a band, from the data source's uncertainty or a stated relative tolerance. The goodness of fit of a simulation is the weighted mean of its distance from each target band, in band-widths (zero inside the band).
+We calibrated ten parameters (table S6) against 16 targets (table S7). Each target has a band, from the data source's uncertainty or a stated relative tolerance. The goodness of fit of a simulation is the weighted mean of its distance from each target band, in band-widths (zero inside the band).
 
-**Table S5: Calibrated parameters**
+**Table S6: Calibrated parameters**
 
 | Parameter | Prior range | Prior | Retained, median (range) |
 |---|---|---|---|
@@ -153,7 +163,7 @@ We calibrated ten parameters (table S5) against 16 targets (table S6). Each targ
 | Concurrency of high-risk men | 2·00–8·00 | Uniform | 4·55 (2·55–7·03) |
 | Mean duration of sex work (years) | 2·00–15·0 | Uniform | 6·57 (2·34–13·8) |
 
-**Table S6: Calibration targets**
+**Table S7: Calibration targets**
 
 | Target | Window | Band | Source | Weight | Acceptance tolerance (band-widths) |
 |---|---|---|---|---|---|
@@ -166,10 +176,10 @@ We calibrated ten parameters (table S5) against 16 targets (table S6). Each targ
 | HIV deaths per year | 2010–21 | 21 800–36 300 | UNAIDS^4^ | 1·0 | 0·5 |
 | NG prevalence, adults | 2015–25 | 1·0–2·5% | IHME^5^ | 2·0 | 0·5 |
 | TV prevalence, adults | 2015–25 | 7·0–14·0% | IHME^5^ | 2·0 | 0·5 |
-| NG prevalence, women 18–24 years | 2021–22 | 2·2–4·6% | STICH^11^ | 2·0 | 0·5 |
-| CT prevalence, women 18–24 years | 2021–22 | 13·7–18·5% | STICH^11^ | 2·0 | 0·5 |
-| TV prevalence, women 18–24 years | 2021–22 | 7·6–11·5% | STICH^11^ | 2·0 | 0·5 |
-| Women presenting with VDS without NG, CT, or TV | 2014–16 | 50·6–64·4% | Zimbabwe STI Etiology Study^6^ | 2·0 | 0·5 |
+| NG prevalence, women 18–24 years | 2021–22 | 2·2–4·6% | STICH^15^ | 2·0 | 0·5 |
+| CT prevalence, women 18–24 years | 2021–22 | 13·7–18·5% | STICH^15^ | 2·0 | 0·5 |
+| TV prevalence, women 18–24 years | 2021–22 | 7·6–11·5% | STICH^15^ | 2·0 | 0·5 |
+| Women presenting with VDS without NG, CT, or TV | 2014–16 | 50·6–64·4% | Zimbabwe STI Etiology Study^11^ | 2·0 | 0·5 |
 | NG new infections per year | 2015–25 | 200 000–450 000 | IHME^5^ | 0·5 | 1·0 |
 | CT new infections per year | 2015–25 | 200 000–450 000 | IHME^5^ | 0·5 | Not used |
 | TV new infections per year | 2015–25 | 700 000–1 600 000 | IHME^5^ | 0·5 | Not used |
@@ -178,18 +188,18 @@ We calibrated ten parameters (table S5) against 16 targets (table S6). Each targ
 
 Each disease's targets depended almost entirely on its own parameters: in an earlier calibration of the same model structure, each disease's prevalence was explained by its own parameters with R² of 0·94–1·00, and the network parameters added at most 0·02. A single Latin hypercube sample therefore rarely meets every disease's targets at once. We screened 500 Latin hypercube samples with one seed each, and formed a pool for each disease of the samples in which that disease was sustained and met its targets (for HIV, prevalence and deaths; for NG, prevalence and incidence; for CT and TV, prevalence). HIV samples also carried the network parameters. We then formed 200 candidate parameter sets by drawing one sample from each pool, and ran each with five seeds.
 
-A parameter set was accepted if every infection was sustained (incidence above zero and female prevalence of at least 0·1% in 2025–30) in at least four of five seeds, and if every prevalence target, both HIV mortality targets, and the VDS-aetiology target lay within half a band-width of its band; NG incidence had to lie within one band-width. Of the 200 sets, 66 were accepted, and we retained the 30 with the lowest goodness-of-fit score. Table S5 gives the retained values, and figure S1 the fit.
+A parameter set was accepted if every infection was sustained (incidence above zero and female prevalence of at least 0·1% in 2025–30) in at least four of five seeds, and if every prevalence target, both HIV mortality targets, and the VDS-aetiology target lay within half a band-width of its band; NG incidence had to lie within one band-width. Of the 200 sets, 66 were accepted, and we retained the 30 with the lowest goodness-of-fit score. Table S6 gives the retained values, and figure S1 the fit.
 
-![Calibration fit. Lines show the 30 retained parameter sets (each the mean of five seeds), the grey band the 5–95% range across all 200 candidate sets, shaded boxes the target bands over their windows, and points the data. HIV data are UNAIDS estimates; NG, CT, and TV adult data are IHME estimates; young-women targets are from the STICH population survey.](../../figures/supplementary/fig_calibration.pdf){width=100%}
+![Calibration fit. Lines show the 30 retained parameter sets (each the mean of five seeds), the grey band the 5–95% range across all 200 candidate sets, shaded boxes the target bands over their windows, and points the data. HIV data are UNAIDS estimates; NG, CT, and TV adult data are IHME estimates; young-women targets are from the STICH population survey.](../../figures/supplementary/figS1_calibration.pdf){width=100%}
 
 ## 2.3 Validation
 
-**Table S7: Validation against data not used in calibration**
+**Table S8: Validation against data not used in calibration**
 
 | Measure (not fitted) | Model, median (range) | Data | Source |
 |---|---|---|---|
-| NG, CT, or TV among women aged 18–24 years, 2021–22 | 22% (17–27) | 25% | STICH^11^ |
-| NG or CT among women presenting with VDS, 2014–16 | 37% (29–44) | About 33% | Zimbabwe STI Etiology Study^6^ |
+| NG, CT, or TV among women aged 18–24 years, 2021–22 | 22% (17–27) | 25% | STICH^15^ |
+| NG or CT among women presenting with VDS, 2014–16 | 37% (29–44) | About 33% | Zimbabwe STI Etiology Study^11^ |
 
 ## 2.4 Caveats
 
@@ -209,7 +219,7 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 # 4 Additional results
 
-**Table S8: Reach sweep, 2027–40. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification; other columns are medians. Casual partners are reached half as often as stable partners, and every notified partner attends.**
+**Table S9: Reach sweep, 2027–40. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification; other columns are medians. Casual partners are reached half as often as stable partners, and every notified partner attends.**
 
 | Diagnosis | Stable partners reached | Infections averted, % | Notifications by women per year | Unwarranted notifications by women per year | Unwarranted, % |
 |---|---|---|---|---|---|
@@ -232,7 +242,7 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 |  | 75% | 24·2 (21·2–26·9) | 181 300 | 18 100 | 9·9 |
 |  | 90% | 27·8 (24·7–31·0) | 209 200 | 22 200 | 10·5 |
 
-**Table S9: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 30 parameter sets.**
+**Table S10: Notifications by men (female partners notified by male index cases), 2027–40. Median (95% UI) across 30 parameter sets.**
 
 | Diagnosis | Strategy | Notifications by men per year | Unwarranted notifications by men per year | Unwarranted, % |
 |---|---|---|---|---|
@@ -251,9 +261,9 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 ## 4.1 Sensitivity analysis
 
-Two parameters that were fixed in the calibration and bear on the balance of benefit and harm were varied one at a time, from 1985 and without recalibration, for no partner notification, current patient referral, and EPT, under SOC and POC (table S10). Care-seeking for non-STI discharge (0·30 per symptomatic episode) sets how many women without an STI present and are treated syndromically, and so the unwarranted share under SOC; it was set to 0·15 and 0·45. The concurrency of low-risk women and men (0·15 and 0·20) sets how many current partners an index case has to notify; it was halved and doubled. Because the model was not recalibrated, these variants also change STI prevalence and the aetiology of presenting discharge, which was a calibration target.
+Two parameters that were fixed in the calibration and bear on the balance of benefit and harm were varied one at a time, from 1985 and without recalibration, for no partner notification, current patient referral, and EPT, under SOC and POC (table S11). Care-seeking for non-STI discharge (0·30 per symptomatic episode) sets how many women without an STI present and are treated syndromically, and so the unwarranted share under SOC; it was set to 0·15 and 0·45. The concurrency of low-risk women and men (0·15 and 0·20) sets how many current partners an index case has to notify; it was halved and doubled. Because the model was not recalibrated, these variants also change STI prevalence and the aetiology of presenting discharge, which was a calibration target.
 
-**Table S10: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.**
+**Table S11: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.**
 
 | Diagnosis | Parameter | Strategy | Infections averted, % | Notifications by women per year | Unwarranted, % | Unwarranted per 100 infections averted |
 |---|---|---|---|---|---|---|
@@ -287,9 +297,13 @@ Two parameters that were fixed in the calibration and bear on the balance of ben
 3. UN Department of Economic and Social Affairs, Population Division. World population prospects 2022. New York: United Nations, 2022.
 4. UNAIDS. AIDSinfo: Zimbabwe HIV estimates. <https://aidsinfo.unaids.org> (accessed [date]).
 5. Institute for Health Metrics and Evaluation. GBD results tool. <https://vizhub.healthdata.org/gbd-results/> (accessed [date]).
-6. Chirenje ZM, Dhibi N, Handsfield HH, et al. The etiology of vaginal discharge syndrome in Zimbabwe: results from the Zimbabwe STI Etiology Study. *Sex Transm Dis* 2018; **45:** 422–28.
-7. Stuart RM, Newman LM, Manguro G, et al. Reduction in overtreatment of gonorrhoea and chlamydia through point-of-care testing compared with syndromic management for vaginal discharge: a modelling study for Zimbabwe. *Sex Transm Infect* 2026; **102 (suppl 2):** s62–68.
-8. WHO. Point-of-care tests for sexually transmitted infections: target product profiles. Geneva: World Health Organization, 2023.
-9. Lariat J, Chikwari CD, Dauya E, et al. "It's not safe for me and what would it achieve?" Acceptability of patient-referral partner notification for sexually transmitted infections to young people, a mixed methods study from Zimbabwe. *Sex Reprod Health Matters* 2023; **31:** 2220188.
-10. Martin K, Mackworth-Young CRS, Nyamwanza R, et al. Financial incentives to improve uptake of partner treatment for sexually transmitted infections in antenatal care: a cluster randomised trial in Zimbabwe. *Lancet Glob Health* 2025; **13:** e2097–110.
-11. Dziva Chikwari C, Dauya E, Simms V, et al. Effect of a community-based intervention for sexually transmitted infections on population-level prevalence among youth in Zimbabwe (STICH): a cluster-randomised trial. *Lancet Glob Health* 2025; **13:** e134–45.
+6. Stuart RM, Newman LM, Manguro G, et al. Reduction in overtreatment of gonorrhoea and chlamydia through point-of-care testing compared with syndromic management for vaginal discharge: a modelling study for Zimbabwe. *Sex Transm Infect* 2026; **102 (suppl 2):** s62–68.
+7. Newman L, Rowley J, Vander Hoorn S, et al. Global estimates of the prevalence and incidence of four curable sexually transmitted infections in 2012 based on systematic review and global reporting. *PLoS One* 2015; **10:** e0143304.
+8. Althaus CL, Heijne JCM, Roellin A, Low N. Transmission dynamics of Chlamydia trachomatis affect the impact of screening programmes. *Epidemics* 2010; **2:** 123–31.
+9. Bowden FJ, Garnett GP. Trichomonas vaginalis epidemiology: parameterising and analysing a model of treatment interventions. *Sex Transm Infect* 2000; **76:** 248–56.
+10. Seidu AA, Aboagye RG, Okyere J, Adu C, Aboagye-Mensah R, Ahinkorah BO. Towards the prevention of sexually transmitted infections (STIs): healthcare-seeking behaviour of women with STIs or STI symptoms in sub-Saharan Africa. *Sex Transm Infect* 2023; **99:** 296–302.
+11. Chirenje ZM, Dhibi N, Handsfield HH, et al. The etiology of vaginal discharge syndrome in Zimbabwe: results from the Zimbabwe STI Etiology Study. *Sex Transm Dis* 2018; **45:** 422–28.
+12. WHO. Point-of-care tests for sexually transmitted infections: target product profiles. Geneva: World Health Organization, 2023.
+13. Lariat J, Chikwari CD, Dauya E, et al. "It's not safe for me and what would it achieve?" Acceptability of patient-referral partner notification for sexually transmitted infections to young people, a mixed methods study from Zimbabwe. *Sex Reprod Health Matters* 2023; **31:** 2220188.
+14. Martin K, Mackworth-Young CRS, Nyamwanza R, et al. Financial incentives to improve uptake of partner treatment for sexually transmitted infections in antenatal care: a cluster randomised trial in Zimbabwe. *Lancet Glob Health* 2025; **13:** e2097–110.
+15. Dziva Chikwari C, Dauya E, Simms V, et al. Effect of a community-based intervention for sexually transmitted infections on population-level prevalence among youth in Zimbabwe (STICH): a cluster-randomised trial. *Lancet Glob Health* 2025; **13:** e134–45.

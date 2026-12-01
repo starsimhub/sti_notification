@@ -88,6 +88,7 @@ def results_tokens(text):
     st = pd.read_csv(RES / 'pn_strategies.csv')
     sp = pd.read_csv(RES / 'pn_specificity.csv', dtype={'spec_label': str})
     th = pd.read_csv(RES / 'pn_thresholds.csv')
+    se = pd.read_csv(RES / 'pn_sensitivity.csv')
 
     def value(row, metric, style):
         med = num(row[f'{metric}_med'], metric)
@@ -108,6 +109,12 @@ def results_tokens(text):
             _, arm, target, field = parts
             r = th[(th.arm == arm) & (th.target == int(target))].iloc[0]
             return num(r[field], 'reach' if field == 'reach' else 'unwarranted')
+        if parts[0] == 'sens':  # [[sens:variant:arm:strategy:metric(:style)]], from the sensitivity analysis
+            _, var, arm, pn, metric, *style = parts
+            r = se[(se.variant == var) & (se.arm == arm) & (se.pn == pn)]
+            if not len(r):
+                sys.exit(f'No result for token {m.group(0)}')
+            return value(r.iloc[0], metric, style[0] if style else None)
         if parts[0] == 'spec':
             _, lab, pn, metric, *style = parts
             r = sp[(sp.spec_label == lab) & (sp.pn == pn)]

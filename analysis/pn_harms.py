@@ -14,8 +14,8 @@ Definitions (index categories from pn.py):
 Writes:
   results/pn_strategies.csv, results/pn_specificity.csv, results/pn_thresholds.csv
   results/headlines_pn.md     every number quoted in the manuscript, formatted
-  figures/fig_pn_reach.{png,pdf,svg}       benefit and harm against reach
-  figures/fig_pn_strategies.{png,pdf,svg}  named strategies: infections averted vs unwarranted notifications
+  figures/fig3_pn_reach.{png,pdf,svg}       benefit and harm against reach
+  figures/fig4_pn_strategies.{png,pdf,svg}  named strategies: infections averted vs unwarranted notifications
 
     python analysis/pn_harms.py
 """
@@ -25,6 +25,9 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'plotting'))
+from style import set_style  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 RES, FIG = REPO / 'results', REPO / 'figures'
@@ -37,11 +40,12 @@ LABEL = {'none': 'No PN', 'current': 'Patient referral (current)', 'ipsaz': 'Pat
          'ept_past': 'EPT + past partners'}
 COLORS = {'SOC': '#6f6f6f', 'POC': '#d9661f'}
 LABEL_OFFSET = {  # (dx, dy, ha) in points, so the labels of nearby strategies don't overlap
-    'SOC': {'current': (4, -12, 'left'), 'enhanced': (8, -3, 'left'), 'current_past': (6, 5, 'left')},
+    'SOC': {'current': (4, -12, 'left'), 'enhanced': (17, -4, 'left'), 'current_past': (6, 5, 'left')},
     'POC': {'current': (-6, -10, 'right'), 'enhanced': (6, -11, 'left'), 'current_past': (2, 8, 'left')},
 }
 METRICS = ['averted_pct', 'averted_per_yr', 'by_women', 'unwarranted_by_women', 'unwarranted_share',
-           'unwarranted_per_100_averted', 'by_women_per_100_averted']
+           'unwarranted_per_100_averted', 'by_women_per_100_averted',
+           'ng_averted_pct', 'ct_averted_pct', 'tv_averted_pct', 'unwarranted_share_men']
 
 
 def load(src=RES / 'scenarios_pn.kavg.csv', ref_keys=()):
@@ -58,6 +62,12 @@ def load(src=RES / 'scenarios_pn.kavg.csv', ref_keys=()):
     r = ref.reindex(pd.MultiIndex.from_frame(d[keys])).values
     d['averted_per_yr'] = (r - d.new_inf.values) / YEARS
     d['averted_pct'] = 100 * (r - d.new_inf.values) / r
+    for dis in ('ng', 'ct', 'tv'):  # Infections averted by pathogen
+        rd = d[(d.pn == 'none') & d.spec_label.isin(['SOC', '0.98'])].set_index(keys)[f'{dis}_new_inf']
+        rd = rd.reindex(pd.MultiIndex.from_frame(d[keys])).values
+        d[f'{dis}_averted_pct'] = 100 * (rd - d[f'{dis}_new_inf'].values) / rd
+    by_men = sum(d[f'pn_new_notified_by_{c}_f'] for c in CATS)  # Female partners notified by male index cases
+    d['unwarranted_share_men'] = 100 * sum(d[f'pn_new_notified_by_{c}_f'] for c in UNWARRANTED) / by_men
     pos = d.averted_per_yr.where(d.averted_per_yr > 0)
     d['unwarranted_share'] = 100 * d.unwarranted_by_women / d.by_women
     d['unwarranted_per_100_averted'] = 100 * d.unwarranted_by_women / pos
@@ -144,7 +154,7 @@ def main():
     (RES / 'headlines_pn.md').write_text('\n'.join(L) + '\n')
     print('\n'.join(L))
 
-    plt.rcParams.update({'font.size': 9})
+    set_style(9)
     # Figure: benefit and harm against reach
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), constrained_layout=True)
     for arm in ('SOC', 'POC'):
@@ -159,13 +169,12 @@ def main():
     axes[1].set_ylabel('Unwarranted notifications by women\n(thousands per year)')
     for ax, lab in zip(axes, 'AB'):
         ax.set_xlabel('Share of current stable partners reached')
-        ax.spines[['top', 'right']].set_visible(False)
         ax.set_xlim(0, 0.9)
         ax.set_ylim(bottom=0)
-        ax.set_title(lab, loc='left', fontweight='bold')
+        ax.set_title(lab, loc='left', fontsize=13)
     axes[0].legend(frameon=False, loc='upper left')
     for ext in ('png', 'pdf', 'svg'):
-        fig.savefig(FIG / f'fig_pn_reach.{ext}', dpi=200)
+        fig.savefig(FIG / f'fig3_pn_reach.{ext}')
 
     # Figure: named strategies, benefit vs harm
     fig, ax = plt.subplots(figsize=(6.5, 4.2), constrained_layout=True)
@@ -183,14 +192,13 @@ def main():
                         xytext=(dx, dy), textcoords='offset points', color=COLORS[arm], ha=ha)
     ax.set_xlabel('Infections averted vs no PN, 2027–40 (%)')
     ax.set_ylabel('Unwarranted notifications by women\n(thousands per year, log scale)')
-    ax.spines[['top', 'right']].set_visible(False)
     ax.set_xlim(left=0)
     ax.set_yscale('log')
     ax.set_ylim(2, 400)
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:g}'))
     ax.legend(frameon=False, loc='lower right')
     for ext in ('png', 'pdf', 'svg'):
-        fig.savefig(FIG / f'fig_pn_strategies.{ext}', dpi=200)
+        fig.savefig(FIG / f'fig4_pn_strategies.{ext}')
     print('wrote figures')
 
 

@@ -62,13 +62,17 @@ Each infection is transmitted per sex act, with female-to-male transmission half
 
 @@TABLE_STI@@
 
+Symptoms and care-seeking (table S4) were not recalibrated here. For women, they are the values estimated in our previous analysis of syndromic management in Zimbabwe, in the scenario in which most women presenting with VDS receive NG and CT treatment.{Stuart2026}
+
+@@TABLE_CARE@@
+
 ### Non-STI discharge
 
 Half of women are prone to non-STI discharge, drawn at birth. Each month, prone women over 15 years without a current episode develop one with probability 0·45; 50% of episodes become symptomatic 1–8 weeks after onset, and 30% of symptomatic women seek care after a mean of 4 weeks. Every episode clears, 1–18 weeks after symptoms (or onset, if asymptomatic), so episodes recur. This condition stands for bacterial vaginosis, candidiasis, and idiopathic discharge together. Its clearance was set so that women present once per episode, which brings the share of women presenting with VDS who have no NG, CT, or TV close to that in the Zimbabwe STI Etiology Study.{Chirenje2018}
 
 ### Care and treatment under standard of care
 
-Women seeking care with vaginal discharge, and men with urethral discharge, are managed with the Zimbabwean syndromic algorithm (main text figure 1A). Treatment depends on whether a woman has a cervical infection (NG or CT), which risk assessment and speculum examination detect imperfectly (table S4).{Stuart2026} Metronidazole treats TV and non-STI discharge.
+Women seeking care with vaginal discharge, and men with urethral discharge, are managed with the Zimbabwean syndromic algorithm (main text figure 1A). Treatment depends on whether a woman has a cervical infection (NG or CT), which risk assessment and speculum examination detect imperfectly (table S5).{Stuart2026} Metronidazole treats TV and non-STI discharge.
 
 @@TABLE_SYNDROMIC@@
 
@@ -88,7 +92,7 @@ From 2027, every scenario switches to its partner-notification strategy (main te
 
 ## 2.1 Parameters and targets
 
-We calibrated ten parameters (table S5) against 16 targets (table S6). Each target has a band, from the data source's uncertainty or a stated relative tolerance. The goodness of fit of a simulation is the weighted mean of its distance from each target band, in band-widths (zero inside the band).
+We calibrated ten parameters (table S6) against 16 targets (table S7). Each target has a band, from the data source's uncertainty or a stated relative tolerance. The goodness of fit of a simulation is the weighted mean of its distance from each target band, in band-widths (zero inside the band).
 
 @@TABLE_PRIORS@@
 
@@ -98,9 +102,9 @@ We calibrated ten parameters (table S5) against 16 targets (table S6). Each targ
 
 Each disease's targets depended almost entirely on its own parameters: in an earlier calibration of the same model structure, each disease's prevalence was explained by its own parameters with R² of 0·94–1·00, and the network parameters added at most 0·02. A single Latin hypercube sample therefore rarely meets every disease's targets at once. We screened 500 Latin hypercube samples with one seed each, and formed a pool for each disease of the samples in which that disease was sustained and met its targets (for HIV, prevalence and deaths; for NG, prevalence and incidence; for CT and TV, prevalence). HIV samples also carried the network parameters. We then formed 200 candidate parameter sets by drawing one sample from each pool, and ran each with five seeds.
 
-A parameter set was accepted if every infection was sustained (incidence above zero and female prevalence of at least 0·1% in 2025–30) in at least four of five seeds, and if every prevalence target, both HIV mortality targets, and the VDS-aetiology target lay within half a band-width of its band; NG incidence had to lie within one band-width. Of the 200 sets, 66 were accepted, and we retained the 30 with the lowest goodness-of-fit score. Table S5 gives the retained values, and figure S1 the fit.
+A parameter set was accepted if every infection was sustained (incidence above zero and female prevalence of at least 0·1% in 2025–30) in at least four of five seeds, and if every prevalence target, both HIV mortality targets, and the VDS-aetiology target lay within half a band-width of its band; NG incidence had to lie within one band-width. Of the 200 sets, 66 were accepted, and we retained the 30 with the lowest goodness-of-fit score. Table S6 gives the retained values, and figure S1 the fit.
 
-![Calibration fit. Lines show the 30 retained parameter sets (each the mean of five seeds), the grey band the 5–95% range across all 200 candidate sets, shaded boxes the target bands over their windows, and points the data. HIV data are UNAIDS estimates; NG, CT, and TV adult data are IHME estimates; young-women targets are from the STICH population survey.](../../figures/supplementary/fig_calibration.pdf){width=100%}
+![Calibration fit. Lines show the 30 retained parameter sets (each the mean of five seeds), the grey band the 5–95% range across all 200 candidate sets, shaded boxes the target bands over their windows, and points the data. HIV data are UNAIDS estimates; NG, CT, and TV adult data are IHME estimates; young-women targets are from the STICH population survey.](../../figures/supplementary/figS1_calibration.pdf){width=100%}
 
 ## 2.3 Validation
 
@@ -130,7 +134,7 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 ## 4.1 Sensitivity analysis
 
-Two parameters that were fixed in the calibration and bear on the balance of benefit and harm were varied one at a time, from 1985 and without recalibration, for no partner notification, current patient referral, and EPT, under SOC and POC (table S10). Care-seeking for non-STI discharge (0·30 per symptomatic episode) sets how many women without an STI present and are treated syndromically, and so the unwarranted share under SOC; it was set to 0·15 and 0·45. The concurrency of low-risk women and men (0·15 and 0·20) sets how many current partners an index case has to notify; it was halved and doubled. Because the model was not recalibrated, these variants also change STI prevalence and the aetiology of presenting discharge, which was a calibration target.
+Two parameters that were fixed in the calibration and bear on the balance of benefit and harm were varied one at a time, from 1985 and without recalibration, for no partner notification, current patient referral, and EPT, under SOC and POC (table S11). Care-seeking for non-STI discharge (0·30 per symptomatic episode) sets how many women without an STI present and are treated syndromically, and so the unwarranted share under SOC; it was set to 0·15 and 0·45. The concurrency of low-risk women and men (0·15 and 0·20) sets how many current partners an index case has to notify; it was halved and doubled. Because the model was not recalibrated, these variants also change STI prevalence and the aetiology of presenting discharge, which was a calibration target.
 
 @@TABLE_SENS@@
 

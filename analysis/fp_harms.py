@@ -45,7 +45,7 @@ import matplotlib.pyplot as plt
 
 REPO = Path(__file__).resolve().parent.parent
 RES = REPO / 'results'
-FIG = REPO / 'figures'
+FIG = REPO / 'figures' / 'archive' / 'v1'  # Superseded analysis (care-seeking and counselling factorial)
 
 import sys
 sys.path.insert(0, str(REPO))

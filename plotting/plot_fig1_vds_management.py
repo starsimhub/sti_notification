@@ -3,9 +3,9 @@ management (A) and with a point-of-care (POC) test for NG, CT, and TV (B).
 
 The treatment probabilities in panel A are read from interventions.SYNDROMIC_TX_MIX_CERV / _NONCERV
 (women's column), and the presumptive-BV probability in panel B is run_scenarios.P_MTNZ_NEG's value used
-for the paper (0.8). Writes figures/fig1_algos.{png,pdf,svg}.
+for the paper (0.8). Writes figures/fig1_vds_management.{png,pdf,svg}.
 
-    PYTHONPATH=. python plotting/plot_fig1_algos.py
+    PYTHONPATH=. python plotting/plot_fig1_vds_management.py
 """
 from pathlib import Path
 import matplotlib
@@ -13,6 +13,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from interventions import SYNDROMIC_TX_MIX_CERV, SYNDROMIC_TX_MIX_NONCERV
+from style import set_style
 
 P_MTNZ_NEG = 0.8  # As in the paper's scenario runs (docs/submission/README.md)
 OUT = Path(__file__).resolve().parents[1] / 'figures'
@@ -25,7 +26,8 @@ WITHOUT = '#fbe0e3'   # Women without
 LABELS = dict(all3='Treat for NG/CT\n+ BV/TV', ngct='Treat for NG/CT\nonly', mtnz='Treat for BV/TV\nonly',
               none='No treatment')
 
-plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10, 'svg.fonttype': 'none', 'pdf.fonttype': 42})
+set_style(11)
+plt.rcParams['axes.grid'] = False
 
 
 def box(ax, x, y, w, h, text, fc='white', ec=INK, tc=INK, lw=1.2, size=10, weight='normal'):
@@ -49,7 +51,7 @@ for ax, ylim in ((axA, (0, 10)), (axB, (0, 5))):
 fig.add_artist(plt.Line2D([0.01, 0.99], [0.345, 0.345], color='#c8693a', lw=1))
 
 # --- A: syndromic management ---------------------------------------------------------
-axA.text(0.15, 9.6, 'A', fontsize=20, weight='bold', va='top')
+axA.text(0.15, 9.6, 'A', fontsize=22, va='top')
 box(axA, 1.3, 5.0, 2.2, 1.0, 'Syndromic\nmanagement', fc=DARK, ec=DARK, tc='white', size=11)
 w_with = box(axA, 4.3, 8.3, 3.0, 0.9, 'Women with NG or CT\n(cervical infection)', fc=WITH, ec=WITH)
 w_without = box(axA, 4.3, 1.7, 3.0, 0.9, 'Women without NG or CT\n(no cervical infection)', fc=WITHOUT, ec=WITHOUT)
@@ -67,7 +69,7 @@ for y, (k, p, fc) in zip(ys, mixes):
     axA.text(14.0, y, f'{p:.0%}', va='center', fontsize=11)
 
 # --- B: POC test ---------------------------------------------------------------------
-axB.text(0.15, 4.85, 'B', fontsize=20, weight='bold', va='top')
+axB.text(0.15, 4.85, 'B', fontsize=22, va='top')
 box(axB, 1.3, 2.3, 2.2, 1.2, 'POC test for\nNG, CT,\nand TV', fc=DARK, ec=DARK, tc='white', size=11)
 pres = box(axB, 4.3, 2.3, 1.8, 1.0, 'Presents\nwith VDS')
 test = box(axB, 7.2, 2.3, 2.6, 1.3, 'Speculum\nexamination and\nPOC test')
@@ -86,5 +88,5 @@ axB.text(15.1, 1.45, f'Yes  {P_MTNZ_NEG:.0%}', va='center', fontsize=11)
 axB.text(15.1, 0.55, f'No   {1 - P_MTNZ_NEG:.0%}', va='center', fontsize=11)
 
 for ext in ('png', 'pdf', 'svg'):
-    fig.savefig(OUT / f'fig1_algos.{ext}', dpi=300 if ext == 'png' else None, bbox_inches='tight')
-print('wrote', OUT / 'fig1_algos.{png,pdf,svg}')
+    fig.savefig(OUT / f'fig1_vds_management.{ext}')
+print('wrote', OUT / 'fig1_vds_management.{png,pdf,svg}')
