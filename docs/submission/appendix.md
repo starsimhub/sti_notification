@@ -126,11 +126,11 @@ From 2027 in POC scenarios, everyone seeking care with discharge, and every part
 
 ### Partner notification
 
-Any NG, CT, or metronidazole treatment makes the treated person an index case, except presumptive metronidazole after a negative POC test and treatment given through expedited partner therapy (EPT). Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex. Transactional partnerships are not notified. Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. A partner who attends and is treated becomes an index case in turn, but does not notify the index case who notified them within the previous 3 months. Before this exclusion was added, index cases could be notified back by their own partners; the exclusion reduced notifications by 8% and changed STI prevalence in 2015–25 by less than 0·02 percentage points. Under current patient referral, the probabilities reproduce patient referral as observed in Zimbabwe,^9,10^ and were used throughout the calibration.
+Any NG, CT, or metronidazole treatment makes the treated person an index case, except presumptive metronidazole after a negative POC test and treatment given through expedited partner therapy (EPT) alone. Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex. Transactional partnerships are not notified. Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. A partner who attends and is treated becomes an index case in turn, but does not notify the index case who notified them within the previous 3 months. Before this exclusion was added, index cases could be notified back by their own partners; the exclusion reduced notifications by 8% and changed STI prevalence in 2015–25 by less than 0·02 percentage points. Under current patient referral, the probabilities reproduce patient referral as observed in Zimbabwe,^9,10^ and were used throughout the calibration.
 
 ### Partner-notification strategies
 
-From 2027, every scenario switches to its partner-notification strategy (main text table 1), so that every scenario has the same history to 2026. Under EPT, an attending partner receives the index case's treatment (NG, CT, or metronidazole, as the index received) the following month, without testing. Strategies that include past partners also notify partners from partnerships that ended in the previous 3 months, with a single notification and attendance probability for all partnership types. In the reach sweep, current stable partners are notified with probability *r* and casual partners with probability *r*/2, and every notified partner attends.
+From 2027, every scenario switches to its partner-notification strategy (main text table 1), so that every scenario has the same history to 2026. Under EPT, an attending partner receives the oral part of the index case's treatment (CT treatment, metronidazole, or both, as the index received) the following month, without testing. NG treatment is injectable ceftriaxone, which cannot be given through EPT, so the partner of an index case treated for NG is also referred to the clinic. The partner attends with the probability for current patient referral (table 1 of the main text; 0·25 for partners from partnerships that have ended), and is then managed as any attending partner: syndromically under SOC, and with the POC test in POC scenarios. A partner who attends the clinic and is treated becomes an index case; a partner treated through EPT alone does not. Strategies that include past partners also notify partners from partnerships that ended in the previous 3 months, with a single notification and attendance probability for all partnership types. In the reach sweep, current stable partners are notified with probability *r* and casual partners with probability *r*/2, and every notified partner attends.
 
 # 2 Calibration
 
@@ -240,14 +240,43 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 |  | Enhanced counselling | 177 400 (132 400–218 300) | 23 600 (16 000–32 800) | 13·1 (9·1–21·9) |
 |  | Patient referral, IPSAZ-like | 303 100 (226 900–375 400) | 44 400 (31 600–61 000) | 14·3 (9·9–23·4) |
 |  | Patient referral + past partners | 246 900 (185 900–302 500) | 26 600 (18 600–38 000) | 10·5 (7·1–18·4) |
-|  | EPT | 402 000 (297 000–497 500) | 69 700 (45 800–93 100) | 16·5 (11·5–27·1) |
-|  | EPT + past partners | 532 000 (393 900–668 600) | 84 400 (54 800–115 800) | 15·1 (10·1–25·3) |
+|  | EPT | 411 800 (312 600–515 000) | 66 100 (46 800–90 500) | 15·3 (11·0–25·5) |
+|  | EPT + past partners | 583 700 (444 600–744 200) | 88 400 (62 400–122 900) | 14·7 (10·1–24·8) |
 | POC testing | Patient referral (current) | 122 300 (90 400–154 000) | 298 (195–438) | 0·3 (0·2–0·4) |
 |  | Enhanced counselling | 169 500 (124 500–212 700) | 478 (285–584) | 0·3 (0·2–0·4) |
 |  | Patient referral, IPSAZ-like | 279 700 (204 300–350 600) | 1100 (813–1500) | 0·4 (0·3–0·5) |
 |  | Patient referral + past partners | 237 200 (178 200–300 000) | 920 (717–1200) | 0·4 (0·3–0·6) |
-|  | EPT | 375 800 (272 300–478 000) | 478 (357–707) | 0·1 (0·1–0·2) |
-|  | EPT + past partners | 510 800 (371 500–642 500) | 640 (465–958) | 0·1 (0·1–0·2) |
+|  | EPT | 383 100 (279 600–487 300) | 945 (607–1600) | 0·3 (0·2–0·3) |
+|  | EPT + past partners | 528 100 (386 300–680 300) | 5100 (1600–10 400) | 1·0 (0·3–2·2) |
+
+## 4.1 Sensitivity analysis
+
+Two parameters that were fixed in the calibration and bear on the balance of benefit and harm were varied one at a time, from 1985 and without recalibration, for no partner notification, current patient referral, and EPT, under SOC and POC (table S10). Care-seeking for non-STI discharge (0·30 per symptomatic episode) sets how many women without an STI present and are treated syndromically, and so the unwarranted share under SOC; it was set to 0·15 and 0·45. The concurrency of low-risk women and men (0·15 and 0·20) sets how many current partners an index case has to notify; it was halved and doubled. Because the model was not recalibrated, these variants also change STI prevalence and the aetiology of presenting discharge, which was a calibration target.
+
+**Table S10: One-way sensitivity analysis, 2027–40. Each parameter was changed from 1985 without recalibration. Infections averted are median (95% UI) across 30 parameter sets, relative to no partner notification under the same parameter values; other columns are medians.**
+
+| Diagnosis | Parameter | Strategy | Infections averted, % | Notifications by women per year | Unwarranted, % | Unwarranted per 100 infections averted |
+|---|---|---|---|---|---|---|
+| Syndromic management | Base case | Patient referral (current) | 2·2 (1·6–2·8) | 98 100 | 56·7 | 66·2 |
+|  |  | EPT | 11·4 (9·1–14·3) | 372 700 | 59·6 | 49·0 |
+|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 2·1 (1·6–2·8) | 61 500 | 44·0 | 31·9 |
+|  |  | EPT | 11·0 (9·1–13·2) | 237 400 | 46·1 | 24·2 |
+|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 2·3 (1·6–3·0) | 136 200 | 64·1 | 98·7 |
+|  |  | EPT | 11·9 (9·9–15·1) | 510 500 | 67·0 | 71·3 |
+|  | Concurrency of low-risk adults ×0·5 | Patient referral (current) | 2·3 (1·4–2·9) | 95 000 | 59·2 | 65·9 |
+|  |  | EPT | 11·5 (9·2–13·4) | 354 800 | 62·3 | 49·7 |
+|  | Concurrency of low-risk adults ×2 | Patient referral (current) | 2·3 (1·7–2·8) | 106 600 | 52·5 | 55·8 |
+|  |  | EPT | 12·4 (9·6–14·8) | 417 400 | 54·6 | 43·1 |
+| POC testing | Base case | Patient referral (current) | 5·1 (4·1–5·7) | 55 400 | 7·7 | 2·3 |
+|  |  | EPT | 17·7 (15·6–19·6) | 187 600 | 9·3 | 2·6 |
+|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 4·9 (4·0–5·5) | 44 800 | 4·6 | 1·0 |
+|  |  | EPT | 17·5 (15·0–18·9) | 152 000 | 5·7 | 1·2 |
+|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 5·0 (4·2–6·1) | 64 700 | 10·3 | 3·6 |
+|  |  | EPT | 18·4 (15·5–20·2) | 214 200 | 12·7 | 4·0 |
+|  | Concurrency of low-risk adults ×0·5 | Patient referral (current) | 4·8 (3·9–5·7) | 51 600 | 8·3 | 2·4 |
+|  |  | EPT | 17·4 (15·0–19·5) | 170 000 | 10·1 | 2·6 |
+|  | Concurrency of low-risk adults ×2 | Patient referral (current) | 5·1 (4·3–6·3) | 68 300 | 6·5 | 2·0 |
+|  |  | EPT | 18·5 (15·3–20·1) | 219 000 | 8·3 | 2·4 |
 
 \newpage
 
