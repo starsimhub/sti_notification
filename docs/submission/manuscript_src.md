@@ -78,7 +78,7 @@ RMS, LMN, GM, and DWR are employees of the Gates Foundation and contributed to s
 
 # Results
 
-Among women presenting with vaginal discharge syndrome over 2014–16, our calibrated model estimates that 52% (range 47–58) had none of NG, CT, or TV, compared with about 57% in the Zimbabwe STI Etiology Study, and 37% (29–44) had NG or CT, compared with about 33% (figure 1).{Chirenje2018}
+Among women presenting with vaginal discharge syndrome over 2014–16, our calibrated model estimates that 52% (range 49–56) had none of NG, CT, or TV, compared with about 57% in the Zimbabwe STI Etiology Study, and 38% (33–42) had NG or CT, compared with about 33% (figure 1).{Chirenje2018}
 
 Under SOC, most infections in women were never treated (figure 2A). Of every 100 new NG infections in women over 2027–40, [[casc:ng:symptomatic]] became symptomatic and [[casc:ng:sought_care]] led the woman to seek care for those symptoms; [[casc:ng:treated]] were treated, [[casc:ng:cured_other_discharge]] of them in women who sought care for another cause of discharge and [[casc:ng:cured_pn]] in women notified as partners. Of every 100 CT and TV infections, [[casc:ct:treated]] and [[casc:tv:treated]] were treated, of which [[casc:ct:cured_pn]] and [[casc:tv:cured_pn]] followed notification.
 

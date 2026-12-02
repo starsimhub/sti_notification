@@ -201,7 +201,7 @@ A parameter set was accepted if every infection was sustained (incidence above z
 | Measure (not fitted) | Model, median (range) | Data | Source |
 |---|---|---|---|
 | NG, CT, or TV among women aged 18–24 years, 2021–22 | 22% (19–25) | 25% | STICH^15^ |
-| NG or CT among women presenting with VDS, 2014–16 | 37% (29–44) | About 33% | Zimbabwe STI Etiology Study^11^ |
+| NG or CT among women presenting with VDS, 2014–16 | 38% (33–42) | About 33% | Zimbabwe STI Etiology Study^11^ |
 
 ## 2.4 Caveats
 
@@ -225,24 +225,24 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 | Diagnosis | Stable partners reached | Infections averted, % | Notifications by women per year | Unwarranted notifications by women per year | Unwarranted, % |
 |---|---|---|---|---|---|
-| Syndromic management | 0% | 0·0 (0·0–0·0) | 572 | 317 | 55·2 |
-|  | 5% | 0·9 (0·3–1·3) | 25 000 | 14 500 | 57·0 |
-|  | 10% | 1·7 (1·1–2·3) | 49 500 | 28 300 | 57·1 |
-|  | 20% | 3·3 (2·5–4·3) | 98 100 | 56 600 | 57·0 |
-|  | 30% | 5·0 (3·8–6·3) | 147 700 | 85 700 | 57·6 |
-|  | 45% | 7·7 (5·7–9·4) | 222 700 | 131 800 | 58·1 |
-|  | 60% | 10·0 (7·9–12·4) | 297 300 | 178 500 | 59·1 |
-|  | 75% | 12·6 (9·7–15·1) | 371 900 | 226 400 | 59·8 |
-|  | 90% | 15·0 (11·5–18·0) | 444 900 | 276 100 | 60·9 |
-| POC testing | 0% | 0·0 (0·0–0·0) | 367 | 12 | 4·6 |
-|  | 5% | 1·9 (1·4–2·5) | 14 200 | 1100 | 7·1 |
-|  | 10% | 3·8 (3·0–4·4) | 28 200 | 2200 | 7·4 |
-|  | 20% | 7·5 (6·1–8·5) | 54 700 | 4400 | 7·8 |
-|  | 30% | 10·9 (9·0–12·1) | 80 800 | 6700 | 8·1 |
-|  | 45% | 15·7 (13·2–17·8) | 118 600 | 10 500 | 8·6 |
-|  | 60% | 20·0 (17·2–22·6) | 152 400 | 14 200 | 9·3 |
-|  | 75% | 24·2 (21·2–26·9) | 181 300 | 18 100 | 9·9 |
-|  | 90% | 27·8 (24·7–31·0) | 209 200 | 22 200 | 10·5 |
+| Syndromic management | 0% | 0·0 (0·0–0·0) | 516 | 298 | 58·3 |
+|  | 5% | 0·8 (0·6–1·1) | 24 300 | 13 900 | 57·5 |
+|  | 10% | 1·6 (1·3–2·1) | 48 400 | 27 900 | 57·4 |
+|  | 20% | 3·3 (2·5–4·0) | 96 500 | 56 300 | 57·7 |
+|  | 30% | 5·0 (4·0–6·1) | 146 200 | 85 100 | 58·0 |
+|  | 45% | 7·6 (6·1–9·0) | 220 100 | 129 700 | 59·1 |
+|  | 60% | 10·1 (8·1–11·9) | 294 000 | 175 300 | 60·2 |
+|  | 75% | 12·6 (10·4–14·7) | 367 000 | 222 400 | 60·8 |
+|  | 90% | 15·0 (12·6–17·6) | 438 000 | 270 500 | 61·8 |
+| POC testing | 0% | 0·0 (0·0–0·0) | 286 | 25 | 7·0 |
+|  | 5% | 1·9 (1·5–2·4) | 14 100 | 1100 | 7·8 |
+|  | 10% | 3·9 (3·0–4·4) | 27 600 | 2100 | 7·7 |
+|  | 20% | 7·4 (6·3–8·7) | 53 700 | 4300 | 8·0 |
+|  | 30% | 11·0 (9·4–12·4) | 79 300 | 6600 | 8·3 |
+|  | 45% | 15·7 (14·0–17·9) | 115 000 | 10 000 | 8·9 |
+|  | 60% | 20·4 (18·0–22·7) | 145 000 | 13 900 | 9·5 |
+|  | 75% | 24·5 (21·8–27·0) | 174 000 | 17 700 | 10·0 |
+|  | 90% | 28·4 (25·5–31·4) | 198 900 | 21 500 | 10·7 |
 
 ![Figure S3: Benefit and harm of partner notification by the share of partners reached, 2027–40. (A) NG, CT, and TV infections averted relative to no partner notification, and (B) unwarranted notifications by women per year, against the share of current stable partners reached (casual partners are reached half as often), under syndromic management and point-of-care testing at 98% specificity. Lines show medians and shaded bands 95% UIs across 50 parameter sets; dotted lines mark 5% and 10% of infections averted.](../../figures/supplementary/figS3_pn_reach.pdf){width=100%}
 
@@ -250,18 +250,18 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 | Diagnosis | Strategy | Notifications by men per year | Unwarranted notifications by men per year | Unwarranted, % |
 |---|---|---|---|---|
-| Syndromic management | Patient referral (current) | 126 900 (94 400–155 800) | 17 000 (11 800–24 300) | 13·4 (9·3–22·4) |
-|  | Enhanced counselling | 177 400 (132 400–218 300) | 23 600 (16 000–32 800) | 13·1 (9·1–21·9) |
-|  | Patient referral, IPSAZ-like | 303 100 (226 900–375 400) | 44 400 (31 600–61 000) | 14·3 (9·9–23·4) |
-|  | Patient referral + past partners | 246 900 (185 900–302 500) | 26 600 (18 600–38 000) | 10·5 (7·1–18·4) |
-|  | EPT | 411 800 (312 600–515 000) | 66 100 (46 800–90 500) | 15·3 (11·0–25·5) |
-|  | EPT + past partners | 583 700 (444 600–744 200) | 88 400 (62 400–122 900) | 14·7 (10·1–24·8) |
-| POC testing | Patient referral (current) | 122 300 (90 400–154 000) | 298 (195–438) | 0·3 (0·2–0·4) |
-|  | Enhanced counselling | 169 500 (124 500–212 700) | 478 (285–584) | 0·3 (0·2–0·4) |
-|  | Patient referral, IPSAZ-like | 279 700 (204 300–350 600) | 1100 (813–1500) | 0·4 (0·3–0·5) |
-|  | Patient referral + past partners | 237 200 (178 200–300 000) | 920 (717–1200) | 0·4 (0·3–0·6) |
-|  | EPT | 383 100 (279 600–487 300) | 945 (607–1600) | 0·3 (0·2–0·3) |
-|  | EPT + past partners | 528 100 (386 300–680 300) | 5100 (1600–10 400) | 1·0 (0·3–2·2) |
+| Syndromic management | Patient referral (current) | 127 200 (111 700–137 100) | 16 200 (14 200–21 600) | 13·4 (10·3–17·1) |
+|  | Enhanced counselling | 178 300 (155 700–191 600) | 22 400 (19 400–29 700) | 13·2 (10·2–17·0) |
+|  | Patient referral, IPSAZ-like | 306 600 (266 400–329 500) | 41 600 (36 500–55 500) | 14·3 (11·3–18·6) |
+|  | Patient referral + past partners | 244 800 (209 800–270 400) | 25 500 (21 200–34 100) | 10·7 (8·3–14·3) |
+|  | EPT | 419 100 (362 900–460 300) | 62 700 (54 000–83 200) | 15·5 (12·2–20·3) |
+|  | EPT + past partners | 589 500 (519 700–652 400) | 84 100 (72 300–111 600) | 14·7 (11·7–19·5) |
+| POC testing | Patient referral (current) | 124 200 (106 200–134 700) | 273 (177–385) | 0·2 (0·1–0·3) |
+|  | Enhanced counselling | 172 300 (146 100–185 300) | 423 (289–591) | 0·2 (0·2–0·3) |
+|  | Patient referral, IPSAZ-like | 284 800 (243 600–308 000) | 1100 (829–1400) | 0·4 (0·3–0·5) |
+|  | Patient referral + past partners | 237 500 (207 200–264 000) | 858 (662–1100) | 0·4 (0·3–0·5) |
+|  | EPT | 386 800 (328 000–424 500) | 945 (696–1300) | 0·2 (0·2–0·3) |
+|  | EPT + past partners | 537 500 (461 700–594 100) | 5600 (3200–11 000) | 1·0 (0·6–2·2) |
 
 ## 4.1 Sensitivity analysis
 
@@ -271,26 +271,26 @@ Two parameters that were fixed in the calibration and bear on the balance of ben
 
 | Diagnosis | Parameter | Strategy | Infections averted, % | Notifications by women per year | Unwarranted, % | Unwarranted per 100 infections averted |
 |---|---|---|---|---|---|---|
-| Syndromic management | Base case | Patient referral (current) | 2·2 (1·6–2·8) | 98 100 | 56·7 | 66·2 |
-|  |  | EPT | 11·4 (9·1–14·3) | 372 700 | 59·6 | 49·0 |
-|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 2·1 (1·6–2·8) | 61 500 | 44·0 | 31·9 |
-|  |  | EPT | 11·0 (9·1–13·2) | 237 400 | 46·1 | 24·2 |
-|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 2·3 (1·6–3·0) | 136 200 | 64·1 | 98·7 |
-|  |  | EPT | 11·9 (9·9–15·1) | 510 500 | 67·0 | 71·3 |
-|  | Concurrency of low-risk adults ×0·5 | Patient referral (current) | 2·3 (1·4–2·9) | 95 000 | 59·2 | 65·9 |
-|  |  | EPT | 11·5 (9·2–13·4) | 354 800 | 62·3 | 49·7 |
-|  | Concurrency of low-risk adults ×2 | Patient referral (current) | 2·3 (1·7–2·8) | 106 600 | 52·5 | 55·8 |
-|  |  | EPT | 12·4 (9·6–14·8) | 417 400 | 54·6 | 43·1 |
-| POC testing | Base case | Patient referral (current) | 5·1 (4·1–5·7) | 55 400 | 7·7 | 2·3 |
-|  |  | EPT | 17·7 (15·6–19·6) | 187 600 | 9·3 | 2·6 |
-|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 4·9 (4·0–5·5) | 44 800 | 4·6 | 1·0 |
-|  |  | EPT | 17·5 (15·0–18·9) | 152 000 | 5·7 | 1·2 |
-|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 5·0 (4·2–6·1) | 64 700 | 10·3 | 3·6 |
-|  |  | EPT | 18·4 (15·5–20·2) | 214 200 | 12·7 | 4·0 |
-|  | Concurrency of low-risk adults ×0·5 | Patient referral (current) | 4·8 (3·9–5·7) | 51 600 | 8·3 | 2·4 |
-|  |  | EPT | 17·4 (15·0–19·5) | 170 000 | 10·1 | 2·6 |
-|  | Concurrency of low-risk adults ×2 | Patient referral (current) | 5·1 (4·3–6·3) | 68 300 | 6·5 | 2·0 |
-|  |  | EPT | 18·5 (15·3–20·1) | 219 000 | 8·3 | 2·4 |
+| Syndromic management | Base case | Patient referral (current) | 2·1 (1·6–2·7) | 96 700 | 57·4 | 65·6 |
+|  |  | EPT | 11·5 (10·0–13·2) | 368 300 | 60·4 | 45·8 |
+|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 2·1 (1·6–2·6) | 60 100 | 44·7 | 29·6 |
+|  |  | EPT | 10·8 (9·3–12·7) | 234 200 | 47·0 | 23·5 |
+|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 2·3 (1·7–2·8) | 134 100 | 64·4 | 92·9 |
+|  |  | EPT | 12·3 (10·8–14·1) | 505 300 | 67·8 | 67·5 |
+|  | Concurrency of low-risk adults ×0·5 | Patient referral (current) | 2·1 (1·5–2·6) | 93 900 | 59·7 | 66·6 |
+|  |  | EPT | 11·4 (9·8–13·0) | 351 400 | 62·6 | 48·2 |
+|  | Concurrency of low-risk adults ×2 | Patient referral (current) | 2·2 (1·6–2·9) | 105 000 | 53·4 | 56·0 |
+|  |  | EPT | 12·3 (10·4–14·7) | 409 400 | 56·3 | 42·1 |
+| POC testing | Base case | Patient referral (current) | 4·9 (4·3–5·9) | 55 200 | 7·7 | 2·2 |
+|  |  | EPT | 17·9 (16·2–19·9) | 179 200 | 9·6 | 2·5 |
+|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 5·0 (4·0–5·7) | 44 100 | 4·6 | 1·0 |
+|  |  | EPT | 17·5 (15·9–19·0) | 145 800 | 5·8 | 1·2 |
+|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 5·1 (4·3–6·0) | 64 800 | 10·2 | 3·4 |
+|  |  | EPT | 18·5 (16·8–20·5) | 208 500 | 12·7 | 3·8 |
+|  | Concurrency of low-risk adults ×0·5 | Patient referral (current) | 5·0 (3·9–5·8) | 51 200 | 8·2 | 2·3 |
+|  |  | EPT | 17·7 (16·1–19·5) | 168 100 | 10·1 | 2·6 |
+|  | Concurrency of low-risk adults ×2 | Patient referral (current) | 5·2 (4·1–6·3) | 65 600 | 6·8 | 2·0 |
+|  |  | EPT | 18·4 (16·4–20·5) | 210 800 | 8·5 | 2·3 |
 
 \newpage
 

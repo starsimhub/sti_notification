@@ -70,7 +70,8 @@ def notifications(ax):
             ax.bar(x, vals[c], bottom=bottom, width=0.58, color=colour, edgecolor='white', linewidth=1.2,
                    label=name if x == 0 else None)
             bottom += vals[c]
-        share = 100 * (vals['fp_ngct'] + vals['fp_mtnz']) / bottom
+        per_set = {c: g[f'pn_new_notified_by_{c}_m'] for c in CATS}
+        share = 100 * ((per_set['fp_ngct'] + per_set['fp_mtnz']) / sum(per_set.values())).median()
         ax.text(x, bottom * 1.02, f'{share:.0f}% no STI', ha='center', va='bottom', fontsize=9)
     ax.set_xticks(range(len(ARMS)), ARMS.values())
     ax.set_ylabel('Notifications by women (thousands per year)')
