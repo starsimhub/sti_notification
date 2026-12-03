@@ -37,17 +37,18 @@ def main():
     fig = pl.figure(figsize=(5.88, 4.25))
     gs = GridSpec(2, 2, figure=fig,
                   width_ratios=[1.05, 5], height_ratios=[3.6, 1.6],
-                  left=0.07, right=0.985, top=0.94, bottom=0.11,
+                  left=0.07, right=0.985, top=0.98, bottom=0.11,
                   hspace=0.06, wspace=0.32)
     ax_bar = fig.add_subplot(gs[0, 1])
     ax_mat = fig.add_subplot(gs[1, 1], sharex=ax_bar)
     ax_set = fig.add_subplot(gs[1, 0], sharey=ax_mat)
 
-    upset_panels(ax_bar, ax_mat, ax_set, marg, combo, vds_prev, fs=11)
-    ax_bar.set_title('Women presenting with vaginal discharge, 2014–16', fontsize=12, pad=6)
+    err = {c: (ens.at[c, 'lo'], ens.at[c, 'hi']) for c in COMBOS}
+    upset_panels(ax_bar, ax_mat, ax_set, marg, combo, vds_prev, fs=11, err=err,
+                 names={'bv': 'Non-STI\ncause'}, set_label='Share carrying (%)')
     # Comparison with the Zimbabwe STI Etiology Study (Chirenje 2018): calibration target and validation
     rng = lambda k: f"{ens.at[k, 'median']:.0%} ({ens.at[k, 'lo']:.0%}–{ens.at[k, 'hi']:.0%})"
-    ax_bar.text(0.98, 0.95, 'Model (range across parameter sets) vs\nZimbabwe STI Etiology Study\n\n'
+    ax_bar.text(0.98, 0.95, 'Model vs Zimbabwe STI Etiology Study\n\n'
                 f"No NG, CT, or TV:  {rng('no_ngcttv')} vs ~57%\n"
                 f"NG or CT:  {rng('ngct')} vs ~33%",
                 transform=ax_bar.transAxes, ha='right', va='top', fontsize=9.5, linespacing=1.3)

@@ -178,7 +178,7 @@ Data are median (95% UI) across 50 parameter sets. Specificity applies to each o
 
 **Figure 1: Aetiology of vaginal discharge among women presenting for care, 2014–16**
 
-Vertical bars show the median share of women presenting with VDS who carry each combination of infections (marked by the dots below), across the 50 calibrated parameter sets (five seeds each). Horizontal bars show the share carrying each infection. The inset compares the model with the Zimbabwe STI Etiology Study, which was a calibration target (no NG, CT, or TV) and a validation (NG or CT). Non-STI=bacterial vaginosis, candidiasis, or idiopathic discharge. NG=*Neisseria gonorrhoeae*. CT=*Chlamydia trachomatis*. TV=*Trichomonas vaginalis*. VDS=vaginal discharge syndrome.
+Vertical bars show the median share of women presenting with VDS who carry each combination of infections (marked by the dots below), across the 50 calibrated parameter sets (five seeds each), with whiskers showing the range across parameter sets; unlabelled combinations each account for less than 2%. Horizontal bars show the share carrying each infection. The inset compares the model (median and range) with the Zimbabwe STI Etiology Study, which was a calibration target (no NG, CT, or TV) and a validation (NG or CT). Non-STI cause=bacterial vaginosis, candidiasis, or idiopathic discharge. NG=*Neisseria gonorrhoeae*. CT=*Chlamydia trachomatis*. TV=*Trichomonas vaginalis*. VDS=vaginal discharge syndrome.
 
 **Figure 2: Treatment of women's infections, and the notifications women made, under syndromic management, 2027–40**
 

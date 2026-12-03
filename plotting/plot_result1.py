@@ -96,8 +96,10 @@ def specificity_panel(ax, tot_d, ov_d, fs=10):
     ax.spines[['top', 'right']].set_visible(False)
 
 
-def upset_panels(ax_bar, ax_mat, ax_set, marg, combo, vds_prev, fs=10):
-    """Upset plot drawn into three provided axes."""
+def upset_panels(ax_bar, ax_mat, ax_set, marg, combo, vds_prev, fs=10, err=None, names=None, set_label='carriage (%)'):
+    """Upset plot drawn into three provided axes. err: optional {combo: (lo, hi)} drawn as whiskers;
+    names: optional row labels overriding VDS_NAMES."""
+    names = {**VDS_NAMES, **(names or {})}
     rows = sorted(VDS_PATHS, key=lambda p: marg[p])
     cols = [c for c in sorted(COMBOS, key=lambda c: combo[c], reverse=True) if combo[c] > 0]
     n = len(cols)
@@ -105,12 +107,19 @@ def upset_panels(ax_bar, ax_mat, ax_set, marg, combo, vds_prev, fs=10):
     vals = [combo[c] * 100 for c in cols]
 
     ax_bar.bar(x, vals, color='#4a90d9', width=0.55)
-    for xi, v in zip(x, vals):
+    tops = vals
+    if err is not None:
+        lo = [err[c][0] * 100 for c in cols]
+        hi = [err[c][1] * 100 for c in cols]
+        ax_bar.errorbar(x, vals, yerr=[[v - l for v, l in zip(vals, lo)], [h - v for v, h in zip(vals, hi)]],
+                        fmt='none', ecolor=DARK, elinewidth=0.8, capsize=2)
+        tops = hi
+    for xi, v, t in zip(x, vals, tops):
         if v >= 2:
-            ax_bar.text(xi, v + max(vals) * 0.05, f'{v:.0f}',
+            ax_bar.text(xi, t + max(vals) * 0.04, f'{v:.0f}',
                         ha='center', fontsize=fs - 3, color=DARK)
     ax_bar.set_ylabel('% of women presenting with VDS', fontsize=fs - 1)
-    ax_bar.set_ylim(0, max(vals) * 1.18)
+    ax_bar.set_ylim(0, max(tops) * 1.18)
     ax_bar.spines[['top', 'right']].set_visible(False)
     ax_bar.tick_params(labelbottom=False, labelsize=fs - 2)
 
@@ -123,7 +132,7 @@ def upset_panels(ax_bar, ax_mat, ax_set, marg, combo, vds_prev, fs=10):
         if len(idx) > 1:
             ax_mat.plot([j, j], [idx[0], idx[-1]], color=DARK, lw=1.5, zorder=1)
     ax_mat.set_yticks(range(len(rows)))
-    ax_mat.set_yticklabels([VDS_NAMES[p] for p in rows], fontsize=fs)
+    ax_mat.set_yticklabels([names[p] for p in rows], fontsize=fs)
     ax_mat.set_ylim(-0.6, len(rows) - 0.4)
     ax_mat.set_xlim(-0.6, n - 0.4)
     ax_mat.tick_params(labelbottom=False, length=0)
@@ -134,7 +143,7 @@ def upset_panels(ax_bar, ax_mat, ax_set, marg, combo, vds_prev, fs=10):
         ax_set.text(marg[p] * 100 + 3, i, f'{marg[p]:.0%}', va='center',
                     ha='right', fontsize=fs - 2.5, color=DARK)
     ax_set.invert_xaxis()
-    ax_set.set_xlabel('carriage (%)', fontsize=fs - 1)
+    ax_set.set_xlabel(set_label, fontsize=fs - 1)
     ax_set.tick_params(labelleft=False, length=0, labelsize=fs - 2)
     ax_set.spines[['top', 'right', 'left']].set_visible(False)
     ax_set.set_xlim(max(marg.values()) * 100 * 1.80, 0)
