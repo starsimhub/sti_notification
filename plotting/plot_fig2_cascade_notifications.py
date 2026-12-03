@@ -32,9 +32,9 @@ ARMS = {'SOC': 'Syndromic\nmanagement', 'POC': 'Point-of-care\ntesting'}
 
 PATHOGENS = {'ng': 'Gonorrhoea', 'ct': 'Chlamydia', 'tv': 'Trichomoniasis'}
 ROUTES = {  # route to a successful treatment: label, colour
-    'cured_own': ('Sought care for its symptoms', '#2b6f6b'),
-    'cured_other_discharge': ('Sought care for another cause of discharge', '#8cc3bc'),
-    'cured_pn': ('Notified as a partner', '#e0a526'),
+    'cured_own': ('Discharge from this infection', '#2b6f6b'),
+    'cured_other_discharge': ('Discharge from a coinfection', '#8cc3bc'),
+    'cured_pn': ('Partner notification', '#e0a526'),
 }
 STEP_COLOUR = '#a7afb8'
 
@@ -52,7 +52,7 @@ def cascade(axes):
             left += c[(p, r)]
         for yy, v in zip(y, (c[(p, 'symptomatic')], c[(p, 'sought_care')], left)):
             ax.text(v + 1, yy, f'{v:.0f}', va='center', fontsize=9)
-        ax.set_yticks(y, ['Symptomatic', 'Sought care', 'Treated'])
+        ax.set_yticks(y, ['Symptomatic', 'Led to presentation', 'Treated'])
         ax.set_xlim(0, 100)
         ax.set_title(name, loc='left', fontsize=10)
         ax.grid(axis='y', visible=False)
@@ -87,7 +87,7 @@ def main():
     axes = left.subplots(3, 1, sharex=True)
     cascade(axes)
     left.suptitle('A', x=0.02, ha='left', fontsize=13)
-    left.legend(*axes[0].get_legend_handles_labels(), loc='outside lower center', ncol=1, title='Treated after the woman',
+    left.legend(*axes[0].get_legend_handles_labels(), loc='outside lower center', ncol=1, title='How the infection came to be treated',
                 title_fontsize=9)
     ax = right.subplots()
     notifications(ax)

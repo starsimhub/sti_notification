@@ -91,6 +91,7 @@ def results_tokens(text):
     th = pd.read_csv(RES / 'pn_thresholds.csv')
     se = pd.read_csv(RES / 'pn_sensitivity.csv')
     ca = pd.read_csv(RES / 'care_cascade.csv')
+    co = pd.read_csv(RES / 'coinfection.csv', index_col=0)
 
     def value(row, metric, style):
         med = num(row[f'{metric}_med'], metric)
@@ -117,6 +118,9 @@ def results_tokens(text):
             if not len(r):
                 sys.exit(f'No result for token {m.group(0)}')
             return f"{r.iloc[0]['median']:.0f}"
+        if parts[0] == 'coinf':  # [[coinf:infection:column]], % of women 15-49 with it (diagnostics/coinfection.py)
+            _, inf, col = parts
+            return f'{100 * co.at[inf, col]:.0f}%'
         if parts[0] == 'sens':  # [[sens:variant:arm:strategy:metric(:style)]], from the sensitivity analysis
             _, var, arm, pn, metric, *style = parts
             r = se[(se.variant == var) & (se.arm == arm) & (se.pn == pn)]
