@@ -1,0 +1,12 @@
+# Exp 17 settings (exp 14's, read from environment defaults in run.py and retain.py; recorded here)
+machinery: experiments/10_2026-11-25_v4_calibration/run.py   # priors, scoring, acceptance; targets patched by targets.py
+model: model.py with the option 1 network (exp 15)
+targets_changed:
+  ct_prev: {band: [0.02, 0.08], weight: 2.0, accept_tol: 0.0}   # new, whole-population CT
+  ct_prev_f_18_24_stich: {weight: 1.0, accept_tol: null}        # was weight 2, accept_tol 0.5
+  ct_pool_rule: ct_prev                                          # was ct_prev_f_18_24_stich
+screen: {n_draws: 3000, lhs_seed: 47, seeds: 1, stop: 2026}
+combine: {n_combos: 2000, combo_seed: 14, seeds: 5, stop: 2030}
+retain: {share: 0.025, n: 50, score: weighted mean band distance excluding ct_new_inf_per_yr}
+n_agents: 10000
+workers: 150
