@@ -86,3 +86,7 @@ scratch/
 *.jsonl
 *.parquet
 experiments/*/outputs/screen/
+
+# Internal review material (kept outside the public repo)
+docs/POC STI dx*
+docs/submission/response_to_coauthors*

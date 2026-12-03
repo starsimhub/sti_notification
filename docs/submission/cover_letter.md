@@ -22,7 +22,7 @@ We believe the paper suits *The Lancet Global Health*. It addresses a question o
 
 This work extends our previous modelling study of overtreatment under syndromic management in Zimbabwe (Stuart and colleagues, *Sex Transm Infect* 2026). That paper quantified unnecessary treatment under point-of-care testing. The present paper addresses a different question, the benefits and harms of partner notification, with a recalibrated model and partner-notification strategies drawn from regional trials. [Confirm whether any results have been presented at a conference or posted as a preprint.]
 
-The manuscript is not under consideration elsewhere, and all authors have approved the submitted version. [Confirm with co-authors.] Four authors (RMS, LMN, GM, and DWR) are employed by the Gates Foundation, which funded the study; the declaration of interests and role of the funding source are given in the manuscript. The model and analysis code are openly available.
+The manuscript is not under consideration elsewhere, and all authors have approved the submitted version. Four authors (RMS, LMN, GM, and DWR) are employed by the Gates Foundation, which funded the study; the declaration of interests and role of the funding source are given in the manuscript. The model and analysis code are openly available.
 
 Thank you for considering our manuscript.
 
