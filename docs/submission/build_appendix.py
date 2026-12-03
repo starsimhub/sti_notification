@@ -23,7 +23,7 @@ from build import REFS as MAIN_REFS, fmt, superscript  # noqa: E402
 
 BIN = Path.home() / 'miniconda/envs/pandoc/bin'
 PANDOC = shutil.which('pandoc') or str(BIN / 'pandoc')
-EXP = REPO / 'experiments' / '14_2026-12-01_larger_mix_and_match' / 'outputs'
+EXP = REPO / 'experiments' / '17_2026-12-02_ct_adult_band' / 'outputs'
 
 REFS = dict(MAIN_REFS)
 REFS.update({
@@ -31,6 +31,7 @@ REFS.update({
     'Newman2015': ('Newman L, Rowley J, Vander Hoorn S, et al', 'Global estimates of the prevalence and incidence of four curable sexually transmitted infections in 2012 based on systematic review and global reporting', 'PLoS One', 2015, 10, 'e0143304', '10.1371/journal.pone.0143304'),
     'Althaus2010': ('Althaus CL, Heijne JCM, Roellin A, Low N', 'Transmission dynamics of Chlamydia trachomatis affect the impact of screening programmes', 'Epidemics', 2010, 2, '123–31', '10.1016/j.epidem.2010.04.002'),
     'Bowden2000': ('Bowden FJ, Garnett GP', 'Trichomonas vaginalis epidemiology: parameterising and analysing a model of treatment interventions', 'Sex Transm Infect', 2000, 76, '248–56', '10.1136/sti.76.4.248'),
+    'ZDHS2015': 'Zimbabwe National Statistics Agency, ICF International. Zimbabwe Demographic and Health Survey 2015: final report. Rockville, MD: ZIMSTAT and ICF International, 2016.',
     'Shapley1953': 'Shapley LS. A value for n-person games. In: Kuhn HW, Tucker AW, eds. Contributions to the theory of games, volume II. Princeton, NJ: Princeton University Press, 1953: 307–17.',
 })
 
@@ -61,9 +62,9 @@ NETWORK = md_table(['Parameter', 'Value'], [
     ['Share of men in low, medium, and high risk groups', 'Low: 0·55; high: 0·20'],
     ['Concurrency, medium-risk women and men', '0·15 and 0·20'],
     ['Concurrency, high-risk women and men', '1·0 and calibrated (table S6)'],
-    ['Age at sexual debut, women and men (years)', 'Lognormal, mean 20 (SD 3) and 21 (SD 3)'],
+    ['Age at sexual debut, women and men (years)', 'Lognormal, mean 19·1 (SD 3·3) and 21·0 (SD 4·0), fitted to the Zimbabwe DHS 2015{ZDHS2015}'],
     ['Sex acts per partnership per year', 'Lognormal, mean 80 (SD 30)'],
-    ['Stable partnership duration, adults', 'Low risk: lifelong; medium risk: mean 12 years (SD 3)'],
+    ['Stable partnership duration, by the woman\'s age when it forms (years)', 'Low risk: under 20, mean 2 (SD 1); 20–24, mean 4 (SD 2); 25 or older, lifelong. Medium risk: mean 8 (SD 2), 10 (SD 3), and 12 (SD 3)'],
     ['Casual partnership duration', 'Lognormal, mean 1 year (SD 3)'],
     ['Share of women who engage in sex work; of men who are clients', '0·10; 0·20'],
     ['Duration of sex work (years)', 'Calibrated (table S6)'],
@@ -153,6 +154,7 @@ TARGET_INFO = {  # target: (label, window, source)
     'hiv_deaths_2000s': ('HIV deaths per year', '2000–09', 'UNAIDS{UNAIDS}'),
     'hiv_deaths_2010s': ('HIV deaths per year', '2010–21', 'UNAIDS{UNAIDS}'),
     'ng_prev': ('NG prevalence, adults', '2015–25', 'IHME{IHME}'),
+    'ct_prev': ('CT prevalence, adults', '2015–25', 'IHME{IHME} (band widened)'),
     'tv_prev': ('TV prevalence, adults', '2015–25', 'IHME{IHME}'),
     'ng_prev_f_18_24_stich': ('NG prevalence, women 18–24 years', '2021–22', 'STICH{DzivaChikwari2025}'),
     'ct_prev_f_18_24_stich': ('CT prevalence, women 18–24 years', '2021–22', 'STICH{DzivaChikwari2025}'),
