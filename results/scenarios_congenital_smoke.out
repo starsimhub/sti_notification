@@ -1,0 +1,12 @@
+[scenarios] 5 cells x 5 draws x 5 seeds = 125 sims | n_agents=10000 | draws=draws_used.csv | SMOKE
+  [20/125] 302s eta=1585s ok=20 err=0
+  [40/125] 558s eta=1185s ok=40 err=0
+  [60/125] 811s eta=878s ok=60 err=0
+  [80/125] 957s eta=538s ok=80 err=0
+  [100/125] 1170s eta=292s ok=100 err=0
+  [120/125] 1404s eta=58s ok=120 err=0
+  [125/125] 1521s eta=0s ok=125 err=0
+[scenarios] done in 1521s. ok=125 err=0 -> /home/robyn/sti_notification/results/scenarios_smoke.jsonl
+  K-avg scalars -> scenarios_smoke.kavg.csv: 25 rows
+  K-avg ts -> scenarios_smoke_timeseries.parquet: 42000 rows (from 210000 per-sim rows)
+  K-avg snap -> scenarios_smoke_snapshots.parquet: 12800 rows (from 64000 per-sim rows)
