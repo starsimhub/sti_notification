@@ -78,7 +78,7 @@ RMS, LMN, GM, and DWR are employees of the Gates Foundation and contributed to s
 
 # Results
 
-Among women presenting with vaginal discharge syndrome over 2014–16, our calibrated model estimates that 52% (range 49–56) had none of NG, CT, or TV, compared with about 57% in the Zimbabwe STI Etiology Study, and 38% (33–42) had NG or CT, compared with about 33% (figure 1).{Chirenje2018}
+Among women presenting with vaginal discharge syndrome over 2014–16, our calibrated model estimates that 51% (range 49–56) had none of NG, CT, or TV, compared with about 57% in the Zimbabwe STI Etiology Study, and 38% (33–42) had NG or CT, compared with about 33% (figure 1).{Chirenje2018}
 
 Under SOC, most infections in women were never treated (figure 2A). Of every 100 new NG infections in women over 2027–40, [[casc:ng:symptomatic]] became symptomatic and [[casc:ng:sought_care]] led the woman to seek care for those symptoms; [[casc:ng:treated]] were treated, [[casc:ng:cured_other_discharge]] of them in women who sought care for another cause of discharge and [[casc:ng:cured_pn]] in women notified as partners. Of every 100 CT and TV infections, [[casc:ct:treated]] and [[casc:tv:treated]] were treated, of which [[casc:ct:cured_pn]] and [[casc:tv:cured_pn]] followed notification.
 
@@ -118,7 +118,7 @@ Under syndromic management, partner notification for curable STIs does little go
 
 ## Contributors
 
-[To complete. State each author's contributions, and name the authors who accessed and verified the underlying data, as LGH requires; for example, "RMS and DWR accessed and verified the data."] All authors had full access to all the data in the study and had final responsibility for the decision to submit for publication.
+MM, LMN, GM, and DWR conceived the study. RMS conducted the modelling. CDC, MM, DWR, and RPHP accessed and verified the underlying data. RMS drafted the manuscript, and all authors reviewed and edited the text. All authors had full access to all the data in the study and had final responsibility for the decision to submit for publication.
 
 ## Declaration of interests
 
@@ -178,7 +178,7 @@ Data are median (95% UI) across 50 parameter sets. Specificity applies to each o
 
 **Figure 1: Aetiology of vaginal discharge among women presenting for care, 2014–16**
 
-Vertical bars show the median share of women presenting with VDS who carry each combination of infections (marked by the dots below), across the 50 calibrated parameter sets (five seeds each); the 5% of presentations in which no infection was present at the time of presentation are not shown. Horizontal bars show the share carrying each infection. The inset compares the model with the Zimbabwe STI Etiology Study, which was a calibration target (no NG, CT, or TV) and a validation (NG or CT). Non-STI=bacterial vaginosis, candidiasis, or idiopathic discharge. NG=*Neisseria gonorrhoeae*. CT=*Chlamydia trachomatis*. TV=*Trichomonas vaginalis*. VDS=vaginal discharge syndrome.
+Vertical bars show the median share of women presenting with VDS who carry each combination of infections (marked by the dots below), across the 50 calibrated parameter sets (five seeds each). Horizontal bars show the share carrying each infection. The inset compares the model with the Zimbabwe STI Etiology Study, which was a calibration target (no NG, CT, or TV) and a validation (NG or CT). Non-STI=bacterial vaginosis, candidiasis, or idiopathic discharge. NG=*Neisseria gonorrhoeae*. CT=*Chlamydia trachomatis*. TV=*Trichomonas vaginalis*. VDS=vaginal discharge syndrome.
 
 **Figure 2: Treatment of women's infections, and the notifications women made, under syndromic management, 2027–40**
 

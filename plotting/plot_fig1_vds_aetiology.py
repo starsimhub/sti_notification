@@ -17,7 +17,7 @@ from matplotlib.gridspec import GridSpec
 from plot_result1 import upset_panels, VDS_PATHS, COMBOS, FONT
 
 REPO = Path(__file__).resolve().parent.parent
-VDS_CSV = REPO / 'results' / 'vds_etiology_presenters_ensemble.csv'  # women presenting with discharge, 2014-16, 30 draws x 5 seeds (diagnostics/vds_etiology_ensemble.py)
+VDS_CSV = REPO / 'results' / 'vds_etiology_presenters_ensemble.csv'  # women presenting with discharge, 2014-16, 50 parameter sets x 5 seeds (diagnostics/vds_etiology_ensemble.py)
 FIGS = REPO / 'figures'
 
 
@@ -33,7 +33,7 @@ def main():
 
     # 4.25 x 5.88 inches -- portrait. Bars on top (larger), matrix + set on
     # bottom. Bar row taller than matrix row for readability of the tall
-    # first bar (~62% BV-only).
+    # first bar (~51% non-STI only).
     fig = pl.figure(figsize=(5.88, 4.25))
     gs = GridSpec(2, 2, figure=fig,
                   width_ratios=[1.05, 5], height_ratios=[3.6, 1.6],

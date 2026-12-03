@@ -43,7 +43,7 @@ def run_one(task):
         res = sim.results[d]
         for step, key in STEPS.items():
             out[f'{d}_{step}'] = float(np.sum(np.asarray(res[key].values)[m]))
-        for r in CureRoutes.ROUTES:
+        for r in CureRoutes.ROUTES + ('other_discharge_symp',):
             out[f'{d}_cured_{r}'] = float(np.sum(np.asarray(sim.results.cure_routes[f'{r}_{d}_f'].values)[m]))
     return out
 
@@ -57,7 +57,7 @@ def main():
     per_draw = df.groupby('draw').sum(numeric_only=True)
     out = []
     for d in ('ng', 'ct', 'tv'):
-        for step in list(STEPS) + [f'cured_{r}' for r in CureRoutes.ROUTES]:
+        for step in list(STEPS) + [f'cured_{r}' for r in CureRoutes.ROUTES + ('other_discharge_symp',)]:
             v = 100 * per_draw[f'{d}_{step}'] / per_draw[f'{d}_infected']
             out.append(dict(disease=d, step=step, median=v.median(), lo=v.min(), hi=v.max()))
     pd.DataFrame(out).to_csv(OUT, index=False)

@@ -296,7 +296,9 @@ class VDSPresenters(ss.Analyzer):
     Each step, among women in ``age_range`` who sought care for discharge in the
     step (the ``seek_care`` events of NG/CT/TV/BV), records the count, per-pathogen
     carriage (marginals, which sum to >1 under coinfection), and the 15
-    mutually-exclusive combinations plus ``none`` (no NG/CT/TV/BV). This is the
+    mutually-exclusive combinations plus ``none`` (no NG/CT/TV/BV). A woman
+    counts as carrying the infection whose ``seek_care`` event brought her, even
+    if it cleared later in the same step. This is the
     population an etiology study at clinics samples, unlike ``VDSEtiology``, which
     counts every woman with symptoms whether or not she presents. Runs as an
     analyzer, at the end of the step, so it sees the step's seek_care events and
@@ -334,7 +336,8 @@ class VDSPresenters(ss.Analyzer):
         self.results['n_pres'][ti] = len(f)
         if not len(f):
             return
-        inf = {p: np.asarray(dis[p].infected[f], bool) for p in self.MARGINALS}
+        # A woman carries the infection whose symptoms brought her to care, even if it cleared later in the same step
+        inf = {p: np.asarray(dis[p].infected[f], bool) | np.isin(f, dis[p].seek_care.uids) for p in self.MARGINALS}
         for p in self.MARGINALS:
             self.results[f'marg_{p}'][ti] = int(inf[p].sum())
         for c in self.COMBOS:
@@ -420,6 +423,7 @@ class PresenterEtiology(ss.Intervention):
         self._record(sim.people.uid.isin(seekers), 'care')
         self.seekers = seekers  # Kept for CureRoutes, which classifies this step's treatments
         self.seekers_by = {p: dis[p].seek_care.uids for p in self.PATHOGENS}
+        self.symptomatic_by = {p: (dis[p].symptomatic | dis[p].pid).uids for p in self.PATHOGENS}  # For CureRoutes
         self.pn_attendees = ss.uids()
         pn = sim.interventions.get(self.pn_name)
         if pn is not None and ti > 0:
@@ -437,7 +441,8 @@ class CureRoutes(ss.Analyzer):
       * ``own``: she sought care for symptoms of this infection
       * ``other_discharge``: she sought care for another cause of discharge (another STI or non-STI discharge)
       * ``other``: none of these (for example, treated through expedited partner therapy)
-    Results ``{route}_{p}_f``, counts per step, scaled to the population like the disease results.
+    Results ``{route}_{p}_f``, counts per step, scaled to the population like the disease results, plus
+    ``other_discharge_symp_{p}_f``, the ``other_discharge`` cures in which this infection was itself symptomatic.
     """
     ROUTES = ('pn', 'own', 'other_discharge', 'other')
     TX = {'ng': 'ng_tx', 'ct': 'ct_tx', 'tv': 'metronidazole'}
@@ -449,7 +454,7 @@ class CureRoutes(ss.Analyzer):
     def init_results(self):
         super().init_results()
         self.define_results(*[ss.Result(f'{r}_{p}_f', dtype=int, kind='flow', auto_plot=False)
-                              for r in self.ROUTES for p in self.TX])
+                              for r in self.ROUTES + ('other_discharge_symp',) for p in self.TX])
         return
 
     def step(self):
@@ -471,4 +476,5 @@ class CureRoutes(ss.Analyzer):
             other = succ - pn - own - other_dis
             for r, u in zip(self.ROUTES, (pn, own, other_dis, other)):
                 self.results[f'{r}_{p}_f'][ti] = len(u)
+            self.results[f'other_discharge_symp_{p}_f'][ti] = len(other_dis & pe.symptomatic_by[p])
         return
