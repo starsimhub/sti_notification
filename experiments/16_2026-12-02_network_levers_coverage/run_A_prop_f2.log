@@ -1,0 +1,37 @@
+variant A_prop_f2 {"structuredsexual.prop_f2": 0.02}
+exp 10 — v4 calibration | N_DRAWS=200 K=1 N_AGENTS=10000 STOP=2026 | 10 priors: ['hiv.beta_m2f', 'hiv.rel_init_prev', 'ng.beta_m2f', 'ct.beta_m2f', 'tv.beta_m2f', 'structuredsexual.prop_f0', 'structuredsexual.m2_conc', 'structuredsexual.dur_sw', 'ng.dur_asymp2clear', 'hiv.rel_death']
+  200 sims on 120 workers
+    [20/200] 48s
+    [40/200] 57s
+    [60/200] 69s
+    [80/200] 72s
+    [100/200] 74s
+    [120/200] 76s
+    [140/200] 95s
+    [160/200] 102s
+    [180/200] 112s
+    [200/200] 115s
+  200/200 sims ok
+  acceptable draws: 0/200; keeping 0
+ draw_idx  retention_rank  acceptable  min_seeds_sustained      mae
+        0             198       False                    1 5.391263
+        1              59       False                    1 1.961815
+        2             196       False                    1 4.989793
+        3             182       False                    1 4.353262
+        4              72       False                    1 2.155714
+        5             160       False                    1 3.620323
+        6             120       False                    0 2.876935
+        7             165       False                    0 3.731720
+        8              75       False                    1 2.181421
+        9             168       False                    1 3.862538
+       10              37       False                    1 1.676581
+       11             156       False                    1 3.498516
+       12              64       False                    0 2.025481
+       13              54       False                    0 1.910444
+       14              35       False                    1 1.657471
+
+  Validation (median over draws | data):
+    promise_any_sti_pregnant       0.526 | 0.270
+    promise_symp_share_pregnant    0.201 | 0.100
+    stich_any_sti_f_18_24          0.400 | 0.250
+    ngct_share_vds_f               0.467 | 0.330

@@ -1,0 +1,79 @@
+== exp11 old network (n=200)
+  CT prevalence_f_15_20       0.001 / 0.022 / 0.092
+  CT prevalence_f_20_25       0.005 / 0.176 / 0.480
+  CT ct_prev_f_18_24_stich    0.001 / 0.131 / 0.368
+  CT prevalence_f_25_30       0.013 / 0.281 / 0.617
+  CT prevalence               0.003 / 0.079 / 0.201
+  CT ratio 18-24/25-30        0.176 / 0.498 / 0.616
+  STICH CT in band: 15 | their CT prevalence 0.080 / 0.092 / 0.107 | their f25-30 0.281 / 0.329 / 0.375
+  ng_prev                      0.000 / 0.043 / 0.158
+  tv_prev                      0.000 / 0.114 / 0.276
+  ng_prev_f_18_24_stich        0.000 / 0.085 / 0.302
+  tv_prev_f_18_24_stich        0.000 / 0.092 / 0.376
+  hiv_prev_15_49               0.053 / 0.214 / 0.287
+  hiv_prev_2000s               0.058 / 0.154 / 0.189
+  hiv_prev_2010s               0.049 / 0.150 / 0.194
+== exp15 option 1 (n=200)
+  CT prevalence_f_15_20       0.000 / 0.038 / 0.164
+  CT prevalence_f_20_25       0.004 / 0.207 / 0.590
+  CT ct_prev_f_18_24_stich    0.001 / 0.156 / 0.462
+  CT prevalence_f_25_30       0.008 / 0.323 / 0.741
+  CT prevalence               0.002 / 0.091 / 0.245
+  CT ratio 18-24/25-30        0.213 / 0.524 / 0.650
+  STICH CT in band: 18 | their CT prevalence 0.079 / 0.091 / 0.112 | their f25-30 0.286 / 0.323 / 0.394
+  ng_prev                      0.000 / 0.047 / 0.188
+  tv_prev                      0.000 / 0.099 / 0.289
+  ng_prev_f_18_24_stich        0.000 / 0.095 / 0.385
+  tv_prev_f_18_24_stich        0.000 / 0.097 / 0.489
+  nonsti_share_vds_f           0.221 / 0.360 / 0.712
+  hiv_prev_15_49               0.088 / 0.314 / 0.405
+  hiv_prev_2000s               0.079 / 0.216 / 0.264
+  hiv_prev_2010s               0.071 / 0.212 / 0.265
+== exp16 A_prop_f2 (n=200)
+  CT prevalence_f_15_20       0.001 / 0.036 / 0.154
+  CT prevalence_f_20_25       0.006 / 0.207 / 0.561
+  CT ct_prev_f_18_24_stich    0.003 / 0.160 / 0.440
+  CT prevalence_f_25_30       0.014 / 0.313 / 0.720
+  CT prevalence               0.003 / 0.089 / 0.234
+  CT ratio 18-24/25-30        0.237 / 0.525 / 0.636
+  STICH CT in band: 18 | their CT prevalence 0.079 / 0.094 / 0.104 | their f25-30 0.280 / 0.325 / 0.366
+  ng_prev                      0.000 / 0.044 / 0.179
+  tv_prev                      0.000 / 0.101 / 0.283
+  ng_prev_f_18_24_stich        0.000 / 0.095 / 0.367
+  tv_prev_f_18_24_stich        0.000 / 0.106 / 0.457
+  nonsti_share_vds_f           0.228 / 0.379 / 0.718
+  hiv_prev_15_49               0.081 / 0.308 / 0.391
+  hiv_prev_2000s               0.075 / 0.211 / 0.259
+  hiv_prev_2010s               0.070 / 0.208 / 0.258
+== exp16 B_young_gaps (n=200)
+  CT prevalence_f_15_20       0.000 / 0.028 / 0.166
+  CT prevalence_f_20_25       0.004 / 0.174 / 0.571
+  CT ct_prev_f_18_24_stich    0.001 / 0.132 / 0.442
+  CT prevalence_f_25_30       0.007 / 0.272 / 0.703
+  CT prevalence               0.002 / 0.084 / 0.243
+  CT ratio 18-24/25-30        0.096 / 0.514 / 0.658
+  STICH CT in band: 14 | their CT prevalence 0.088 / 0.100 / 0.120 | their f25-30 0.267 / 0.321 / 0.385
+  ng_prev                      0.000 / 0.043 / 0.188
+  tv_prev                      0.000 / 0.094 / 0.293
+  ng_prev_f_18_24_stich        0.000 / 0.075 / 0.358
+  tv_prev_f_18_24_stich        0.000 / 0.065 / 0.470
+  nonsti_share_vds_f           0.230 / 0.383 / 0.749
+  hiv_prev_15_49               0.066 / 0.284 / 0.383
+  hiv_prev_2000s               0.064 / 0.195 / 0.252
+  hiv_prev_2010s               0.057 / 0.192 / 0.248
+== exp16 C_both (n=200)
+  CT prevalence_f_15_20       0.000 / 0.026 / 0.158
+  CT prevalence_f_20_25       0.002 / 0.159 / 0.553
+  CT ct_prev_f_18_24_stich    0.000 / 0.121 / 0.438
+  CT prevalence_f_25_30       0.007 / 0.251 / 0.682
+  CT prevalence               0.002 / 0.080 / 0.235
+  CT ratio 18-24/25-30        0.125 / 0.504 / 0.676
+  STICH CT in band: 17 | their CT prevalence 0.081 / 0.096 / 0.119 | their f25-30 0.252 / 0.309 / 0.372
+  ng_prev                      0.000 / 0.038 / 0.177
+  tv_prev                      0.000 / 0.088 / 0.286
+  ng_prev_f_18_24_stich        0.000 / 0.069 / 0.341
+  tv_prev_f_18_24_stich        0.000 / 0.071 / 0.458
+  nonsti_share_vds_f           0.245 / 0.409 / 0.750
+  hiv_prev_15_49               0.060 / 0.275 / 0.372
+  hiv_prev_2000s               0.063 / 0.186 / 0.244
+  hiv_prev_2010s               0.056 / 0.187 / 0.243

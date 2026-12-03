@@ -1,0 +1,37 @@
+variant B_young_gaps {"structuredsexual.age_diff_pars": {"teens": [[3, 2], [3, 2], [3, 1]], "young": [[4, 3], [4, 3], [4, 2]], "adult": [[8, 3], [7, 3], [5, 2]]}}
+exp 10 — v4 calibration | N_DRAWS=200 K=1 N_AGENTS=10000 STOP=2026 | 10 priors: ['hiv.beta_m2f', 'hiv.rel_init_prev', 'ng.beta_m2f', 'ct.beta_m2f', 'tv.beta_m2f', 'structuredsexual.prop_f0', 'structuredsexual.m2_conc', 'structuredsexual.dur_sw', 'ng.dur_asymp2clear', 'hiv.rel_death']
+  200 sims on 120 workers
+    [20/200] 48s
+    [40/200] 61s
+    [60/200] 69s
+    [80/200] 72s
+    [100/200] 74s
+    [120/200] 76s
+    [140/200] 95s
+    [160/200] 106s
+    [180/200] 111s
+    [200/200] 115s
+  200/200 sims ok
+  acceptable draws: 0/200; keeping 0
+ draw_idx  retention_rank  acceptable  min_seeds_sustained      mae
+        0             198       False                    1 5.352056
+        1              42       False                    1 1.602380
+        2             196       False                    1 5.105940
+        3             189       False                    1 4.636459
+        4              58       False                    1 1.769513
+        5             154       False                    1 3.358546
+        6             123       False                    0 2.778020
+        7             158       False                    0 3.466230
+        8              81       False                    1 2.136114
+        9             173       False                    1 3.914170
+       10              62       False                    1 1.798528
+       11             144       False                    1 3.254849
+       12              72       False                    0 1.983498
+       13              52       False                    0 1.711553
+       14              31       False                    1 1.438085
+
+  Validation (median over draws | data):
+    promise_any_sti_pregnant       0.505 | 0.270
+    promise_symp_share_pregnant    0.205 | 0.100
+    stich_any_sti_f_18_24          0.390 | 0.250
+    ngct_share_vds_f               0.452 | 0.330
