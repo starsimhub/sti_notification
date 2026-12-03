@@ -167,7 +167,7 @@ PN_TPP_STRATEGIES = ('none', 'current', 'ept')
 # recalibration, for these strategies under SOC and POC. Non-STI discharge drives the unwarranted share, and
 # concurrency the number of current partners an index case can notify.
 #   bv_lo / bv_hi      care-seeking for non-STI discharge 0.15 / 0.45 (base 0.30)
-#   conc_lo / conc_hi  concurrency of low-risk women and men x0.5 / x2 (base 0.15 and 0.20)
+#   conc_lo / conc_hi  concurrency of medium-risk women and men x0.5 / x2 (base 0.15 and 0.20)
 PN_SENS_STRATEGIES = ('none', 'current', 'ept')
 PN_SENSITIVITY = {
     'bv_lo':   {'bv.p_symp_care': 0.15},

@@ -10,8 +10,8 @@ import pandas as pd
 from pn_harms import RES, load, summarise
 
 VARIANTS = {'base': 'Base case', 'bv_lo': 'Care-seeking for non-STI discharge 0·15 (base 0·30)',
-            'bv_hi': 'Care-seeking for non-STI discharge 0·45', 'conc_lo': 'Concurrency of low-risk adults ×0·5',
-            'conc_hi': 'Concurrency of low-risk adults ×2'}
+            'bv_hi': 'Care-seeking for non-STI discharge 0·45', 'conc_lo': 'Concurrency of medium-risk adults ×0·5',
+            'conc_hi': 'Concurrency of medium-risk adults ×2'}
 
 
 def main():
