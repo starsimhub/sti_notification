@@ -25,7 +25,7 @@ CATS = {  # index category (pn.py): label, colour
     'ngct': ('NG or CT', '#1f4e79'),
     'tv': ('TV, without NG or CT', '#6fa8dc'),
     'fp_ngct': ('No STI; treated for NG or CT', '#b5394b'),
-    'fp_mtnz': ('No STI; metronidazole only', '#f0a3ad'),
+    'fp_mtnz': ('No STI; treated for TV', '#f0a3ad'),
 }
 ARMS = {'SOC': 'Syndromic\nmanagement', 'POC': 'Point-of-care\ntesting'}
 

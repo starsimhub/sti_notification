@@ -138,7 +138,7 @@ From 2027 in POC scenarios, everyone seeking care with discharge, and every part
 
 ### Partner notification
 
-Any NG, CT, or metronidazole treatment makes the treated person an index case, except presumptive metronidazole after a negative POC test and treatment given through expedited partner therapy (EPT) alone. Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex. Transactional partnerships are not notified. Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. A partner who attends and is treated becomes an index case in turn, but does not notify the index case who notified them within the previous 3 months. Before this exclusion was added, index cases could be notified back by their own partners; the exclusion reduced notifications by 8% and changed mean STI prevalence in 2015–25 by less than 0·03 percentage points. Under current patient referral, the probabilities reproduce patient referral as observed in Zimbabwe,^14,15^ and were used throughout the calibration.
+Under SOC, NG or CT treatment makes the treated person an index case; women treated syndromically with metronidazole alone, for vaginitis, are not asked to notify partners. In POC scenarios from 2027, treatment for a positive NG, CT, or TV test makes the person an index case, but presumptive metronidazole after a negative test does not. Treatment given through expedited partner therapy (EPT) alone never does. Each current partner of an index case is notified with a probability that depends on the partnership type (stable or casual), and each notified partner attends with a probability that depends on the partnership type and the partner's sex. Transactional partnerships are not notified. Attending partners are managed syndromically under SOC (by sex, through the VDS or urethral discharge algorithm), and tested with the POC panel in POC scenarios. A partner who attends and is treated becomes an index case in turn, but does not notify the index case who notified them within the previous 3 months. Before this exclusion was added, index cases could be notified back by their own partners; the exclusion reduced notifications by 8% and changed mean STI prevalence in 2015–25 by less than 0·03 percentage points. Under current patient referral, the probabilities reproduce patient referral as observed in Zimbabwe,^14,15^ and were used throughout the calibration.
 
 ### Partner-notification strategies
 
@@ -214,7 +214,7 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 *Infections averted* are the reduction in cumulative NG, CT, and TV infections relative to no partner notification under the same diagnostic strategy, with the same parameter set and seeds. For POC scenarios at other specificities, the reference is no partner notification under POC at 98% specificity.
 
-*Index cases* are classified by their infections at the time of the treatment that triggered partner notification, using treatment outcomes recorded before treatment clears infection: (1) NG or CT present; (2) TV present, without NG or CT; (3) treated for NG or CT without NG, CT, or TV; and (4) treated with metronidazole only, without TV. Categories 3 and 4 are unwarranted index cases: under SOC, mostly women with non-STI discharge treated syndromically; under POC, false-positive tests.
+*Index cases* are classified by their infections at the time of the treatment that triggered partner notification, using treatment outcomes recorded before treatment clears infection: (1) NG or CT present; (2) TV present, without NG or CT; (3) treated for NG or CT without NG, CT, or TV; and (4) treated with metronidazole only, without TV. Categories 3 and 4 are unwarranted index cases: under SOC, mostly women with non-STI discharge treated syndromically for NG and CT; under POC, false-positive tests. Category 4 arises only under POC (a false-positive TV test), because metronidazole alone does not lead to notification under SOC.
 
 *Notifications* are counted by the category of the index case who notified the partner. A partner notified by index cases in more than one category in the same month is attributed to the first category in the order above. *Notifications by women* are male partners notified by female index cases. *Unwarranted notifications* are notifications by index cases in categories 3 and 4.
 
@@ -226,24 +226,24 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 | Diagnosis | Stable partners reached | Infections averted, % | Notifications by women per year | Unwarranted notifications by women per year | Unwarranted, % |
 |---|---|---|---|---|---|
-| Syndromic management | 0% | 0·0 (0·0–0·0) | 528 | 311 | 60·7 |
-|  | 5% | 1·1 (0·6–1·4) | 24 400 | 14 100 | 57·1 |
-|  | 10% | 2·2 (1·8–2·6) | 48 200 | 27 800 | 57·7 |
-|  | 20% | 4·3 (3·7–5·0) | 96 000 | 56 100 | 58·4 |
-|  | 30% | 6·7 (5·5–7·8) | 144 100 | 84 900 | 59·2 |
-|  | 45% | 9·9 (8·7–11·6) | 215 600 | 129 900 | 60·5 |
-|  | 60% | 13·2 (12·1–15·3) | 287 300 | 176 600 | 61·5 |
-|  | 75% | 16·9 (15·0–19·0) | 356 600 | 224 200 | 62·8 |
-|  | 90% | 19·8 (18·0–21·9) | 424 900 | 272 900 | 64·2 |
-| POC testing | 0% | 0·0 (0·0–0·0) | 323 | 12 | 5·4 |
-|  | 5% | 2·2 (1·7–2·8) | 13 800 | 1100 | 7·9 |
-|  | 10% | 4·5 (3·9–5·3) | 26 900 | 2200 | 8·1 |
-|  | 20% | 9·0 (7·8–10·1) | 51 400 | 4400 | 8·5 |
-|  | 30% | 13·1 (11·7–15·1) | 74 800 | 6800 | 9·0 |
-|  | 45% | 19·3 (17·3–21·8) | 105 400 | 10 400 | 9·8 |
-|  | 60% | 24·8 (22·5–28·1) | 131 700 | 14 300 | 10·8 |
-|  | 75% | 30·0 (27·3–34·0) | 154 100 | 18 300 | 11·8 |
-|  | 90% | 34·8 (31·9–38·3) | 173 700 | 22 300 | 12·9 |
+| Syndromic management | 0% | 0·0 (0·0–0·0) | 373 | 205 | 58·2 |
+|  | 5% | 1·0 (0·6–1·4) | 16 900 | 9000 | 53·0 |
+|  | 10% | 2·1 (1·7–2·5) | 33 500 | 17 900 | 53·2 |
+|  | 20% | 4·1 (3·4–4·8) | 66 700 | 35 900 | 54·0 |
+|  | 30% | 6·3 (5·2–7·2) | 100 000 | 54 400 | 54·5 |
+|  | 45% | 9·4 (8·2–10·8) | 149 200 | 83 200 | 55·7 |
+|  | 60% | 12·5 (11·1–14·2) | 198 500 | 112 300 | 56·8 |
+|  | 75% | 15·7 (14·1–17·8) | 246 400 | 142 400 | 58·2 |
+|  | 90% | 18·7 (16·9–21·0) | 293 200 | 173 800 | 59·5 |
+| POC testing | 0% | 0·0 (0·0–0·0) | 329 | 12 | 6·1 |
+|  | 5% | 2·3 (1·7–3·0) | 13 900 | 1100 | 7·8 |
+|  | 10% | 4·5 (4·0–5·4) | 26 900 | 2200 | 8·1 |
+|  | 20% | 9·0 (7·7–10·1) | 51 300 | 4300 | 8·5 |
+|  | 30% | 13·3 (11·7–15·1) | 74 300 | 6700 | 9·0 |
+|  | 45% | 19·5 (17·3–21·6) | 104 900 | 10 400 | 9·9 |
+|  | 60% | 25·0 (22·7–27·5) | 132 200 | 14 300 | 10·8 |
+|  | 75% | 30·1 (27·3–33·4) | 153 700 | 18 300 | 11·8 |
+|  | 90% | 34·8 (31·8–38·1) | 174 000 | 22 300 | 12·9 |
 
 ![Figure S3: Benefit and harm of partner notification by the share of partners reached, 2027–40. (A) NG, CT, and TV infections averted relative to no partner notification, and (B) unwarranted notifications by women per year, against the share of current stable partners reached (casual partners are reached half as often), under syndromic management and point-of-care testing at 98% specificity. Lines show medians and shaded bands 95% UIs across 50 parameter sets; dotted lines mark 5% and 10% of infections averted.](../../figures/supplementary/figS3_pn_reach.pdf){width=100%}
 
@@ -251,18 +251,18 @@ Outcomes are summed over 2027–40 and scaled to the national population; per-ye
 
 | Diagnosis | Strategy | Notifications by men per year | Unwarranted notifications by men per year | Unwarranted, % |
 |---|---|---|---|---|
-| Syndromic management | Patient referral (current) | 121 900 (101 100–148 000) | 25 100 (18 000–31 000) | 20·0 (15·8–26·3) |
-|  | Enhanced counselling | 170 600 (141 500–207 200) | 34 300 (24 900–42 800) | 19·9 (15·4–26·5) |
-|  | Patient referral, IPSAZ-like | 297 400 (248 400–357 900) | 66 300 (47 700–81 400) | 22·0 (16·9–28·8) |
-|  | Patient referral + past partners | 227 400 (184 500–274 800) | 38 100 (28 500–44 900) | 16·5 (12·8–21·7) |
-|  | EPT | 400 900 (330 100–475 500) | 94 900 (71 400–115 200) | 23·3 (18·4–30·9) |
-|  | EPT + past partners | 537 500 (433 300–637 700) | 123 000 (96 200–147 000) | 22·5 (18·3–30·1) |
-| POC testing | Patient referral (current) | 115 700 (96 100–139 800) | 317 (202–472) | 0·3 (0·2–0·4) |
-|  | Enhanced counselling | 159 300 (133 100–193 600) | 497 (356–666) | 0·3 (0·2–0·4) |
-|  | Patient referral, IPSAZ-like | 262 600 (214 400–316 600) | 1400 (1100–1800) | 0·6 (0·4–0·7) |
-|  | Patient referral + past partners | 213 300 (171 700–255 600) | 969 (699–1200) | 0·5 (0·3–0·6) |
-|  | EPT | 347 200 (279 600–417 400) | 1200 (775–1500) | 0·3 (0·2–0·4) |
-|  | EPT + past partners | 460 800 (358 700–557 800) | 6400 (3200–11 400) | 1·3 (0·8–2·6) |
+| Syndromic management | Patient referral (current) | 121 900 (100 400–147 500) | 25 000 (17 400–30 300) | 19·7 (15·3–25·8) |
+|  | Enhanced counselling | 170 900 (140 600–205 200) | 34 300 (24 100–41 700) | 19·7 (14·9–26·0) |
+|  | Patient referral, IPSAZ-like | 295 100 (244 500–354 500) | 63 800 (44 800–77 300) | 20·9 (15·8–27·6) |
+|  | Patient referral + past partners | 226 400 (183 200–272 400) | 36 900 (26 500–43 100) | 15·7 (12·1–21·2) |
+|  | EPT | 404 000 (332 500–482 300) | 95 900 (71 900–115 600) | 23·2 (18·2–30·7) |
+|  | EPT + past partners | 540 900 (436 900–641 900) | 124 400 (97 000–149 400) | 22·6 (18·0–30·2) |
+| POC testing | Patient referral (current) | 115 800 (95 400–142 000) | 317 (202–472) | 0·3 (0·2–0·4) |
+|  | Enhanced counselling | 159 200 (132 100–193 800) | 491 (354–634) | 0·3 (0·2–0·4) |
+|  | Patient referral, IPSAZ-like | 262 300 (215 100–317 300) | 1500 (1100–1800) | 0·5 (0·4–0·7) |
+|  | Patient referral + past partners | 213 100 (171 800–257 900) | 957 (710–1200) | 0·5 (0·4–0·6) |
+|  | EPT | 347 800 (278 100–418 500) | 1200 (769–1600) | 0·3 (0·2–0·4) |
+|  | EPT + past partners | 463 700 (358 900–562 000) | 6300 (3000–11 800) | 1·4 (0·8–2·6) |
 
 ## 4.1 Sensitivity analysis
 
@@ -272,26 +272,26 @@ Two parameters that were fixed in the calibration and bear on the balance of ben
 
 | Diagnosis | Parameter | Strategy | Infections averted, % | Notifications by women per year | Unwarranted, % | Unwarranted per 100 infections averted |
 |---|---|---|---|---|---|---|
-| Syndromic management | Base case | Patient referral (current) | 2·8 (2·2–3·3) | 96 200 | 57·8 | 54·6 |
-|  |  | EPT | 15·4 (13·7–17·0) | 359 300 | 62·2 | 38·6 |
-|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 2·6 (2·1–3·3) | 59 800 | 43·9 | 24·9 |
-|  |  | EPT | 14·1 (12·9–16·0) | 225 900 | 48·1 | 19·3 |
-|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 2·8 (2·4–3·5) | 132 600 | 65·1 | 84·2 |
-|  |  | EPT | 16·4 (14·7–18·1) | 494 200 | 70·3 | 58·1 |
-|  | Concurrency of medium-risk adults ×0·5 | Patient referral (current) | 2·7 (2·3–3·6) | 94 600 | 59·6 | 56·7 |
-|  |  | EPT | 15·1 (13·3–17·3) | 348 900 | 64·1 | 39·9 |
-|  | Concurrency of medium-risk adults ×2 | Patient referral (current) | 2·8 (2·2–3·6) | 103 400 | 54·7 | 49·3 |
-|  |  | EPT | 15·9 (14·5–17·7) | 394 900 | 59·4 | 34·8 |
-| POC testing | Base case | Patient referral (current) | 5·9 (5·0–6·8) | 52 900 | 8·2 | 2·1 |
-|  |  | EPT | 22·3 (20·1–25·4) | 167 600 | 10·6 | 2·3 |
-|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 5·9 (5·0–6·9) | 42 900 | 4·6 | 0·9 |
-|  |  | EPT | 21·8 (19·7–24·3) | 140 300 | 6·1 | 1·0 |
-|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 6·1 (5·2–6·9) | 60 200 | 11·2 | 3·4 |
-|  |  | EPT | 22·9 (20·9–26·5) | 189 400 | 14·5 | 3·6 |
-|  | Concurrency of medium-risk adults ×0·5 | Patient referral (current) | 5·7 (5·2–6·8) | 50 100 | 8·7 | 2·2 |
-|  |  | EPT | 22·1 (20·1–25·1) | 157 100 | 11·0 | 2·4 |
-|  | Concurrency of medium-risk adults ×2 | Patient referral (current) | 6·1 (5·4–7·3) | 60 800 | 7·4 | 1·9 |
-|  |  | EPT | 22·7 (21·0–25·4) | 190 500 | 9·7 | 2·2 |
+| Syndromic management | Base case | Patient referral (current) | 2·6 (2·2–3·2) | 66 700 | 53·3 | 35·5 |
+|  |  | EPT | 14·9 (13·4–16·6) | 250 800 | 58·4 | 25·4 |
+|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 2·5 (2·0–3·4) | 42 300 | 39·9 | 16·9 |
+|  |  | EPT | 13·8 (12·6–15·7) | 161 200 | 44·2 | 13·0 |
+|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 2·8 (2·3–3·5) | 91 200 | 60·9 | 54·0 |
+|  |  | EPT | 16·0 (14·4–17·8) | 341 300 | 66·3 | 38·4 |
+|  | Concurrency of medium-risk adults ×0·5 | Patient referral (current) | 2·6 (2·2–3·6) | 65 400 | 55·4 | 36·3 |
+|  |  | EPT | 14·9 (13·3–16·8) | 241 600 | 60·5 | 26·1 |
+|  | Concurrency of medium-risk adults ×2 | Patient referral (current) | 2·7 (2·1–3·4) | 71 700 | 50·3 | 32·0 |
+|  |  | EPT | 15·5 (14·2–17·8) | 280 700 | 55·0 | 23·8 |
+| POC testing | Base case | Patient referral (current) | 5·9 (5·1–6·8) | 52 800 | 8·2 | 2·1 |
+|  |  | EPT | 22·5 (20·1–25·2) | 167 200 | 10·5 | 2·3 |
+|  | Care-seeking for non-STI discharge 0·15 (base 0·30) | Patient referral (current) | 5·8 (4·8–6·7) | 42 900 | 4·5 | 0·9 |
+|  |  | EPT | 21·9 (19·6–24·4) | 140 300 | 6·1 | 1·0 |
+|  | Care-seeking for non-STI discharge 0·45 | Patient referral (current) | 6·1 (5·3–7·2) | 60 200 | 11·3 | 3·5 |
+|  |  | EPT | 22·7 (20·8–26·0) | 188 900 | 14·5 | 3·7 |
+|  | Concurrency of medium-risk adults ×0·5 | Patient referral (current) | 5·7 (5·0–7·1) | 49 900 | 8·7 | 2·2 |
+|  |  | EPT | 22·4 (20·1–25·3) | 157 400 | 11·0 | 2·4 |
+|  | Concurrency of medium-risk adults ×2 | Patient referral (current) | 6·0 (5·1–7·1) | 61 000 | 7·4 | 1·9 |
+|  |  | EPT | 22·7 (20·6–25·7) | 189 600 | 9·7 | 2·1 |
 
 \newpage
 
