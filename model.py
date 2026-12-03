@@ -90,6 +90,16 @@ def make_networks(dur_recall=ss.years(0.25)):
         fsw_shares=ss.bernoulli(p=0.10),
         client_shares=ss.bernoulli(p=0.20),
         sw_seeking_rate=ss.permonth(20),
+        # Sexual debut fitted to Zimbabwe DHS 2015: women 40% by 18, 66% by 20, 82% by 22; men 24% by 18, 44% by 20
+        debut_f=ss.lognormal(19.1, 3.3),
+        debut_m=ss.lognormal(21.0, 4.0),
+        # Low-risk stable partnerships formed before 25 are premarital and short; from 25 they are lifelong.
+        # Durations by the woman's age at formation and risk group (low, medium, high), as [mean, sd].
+        stable_dur_pars=dict(
+            teens=[[ss.years(2), ss.years(1)], [ss.years(8), ss.years(2)], [ss.months(1e-4), ss.months(1e-4)]],
+            young=[[ss.years(4), ss.years(2)], [ss.years(10), ss.years(3)], [ss.months(1e-4), ss.months(1e-4)]],
+            adult=[[ss.years(100), ss.years(1)], [ss.years(12), ss.years(3)], [ss.months(1e-4), ss.months(1e-4)]],
+        ),
     )
     return [sexual, ss.PrenatalNet()]
 
