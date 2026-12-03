@@ -1,4 +1,4 @@
-"""Figure 3: unwarranted share of women's notifications against NG/CT/TV prevalence among women presenting for care.
+"""Figure 4: unwarranted share of women's notifications against NG/CT/TV prevalence among women presenting for care.
 
 Curves: the share of female index cases with no STI implied by test accuracy alone, for a woman tested for NG, CT,
 and TV with independent errors (sensitivity 95% per pathogen):
@@ -8,9 +8,9 @@ and TV with independent errors (sensitivity 95% per pathogen):
 where p is the share of women tested who have any of NG, CT, or TV. Points: model results under POC testing with
 current patient referral, one per parameter set, at each specificity (results/scenarios_pn.kavg.csv) and for the
 sensitivity-analysis variants at 98% (results/scenarios_pn_sens.kavg.csv); prevalence is among women presenting for
-care, 2027-40. The SOC point is the median across parameter sets. Writes figures/fig3_specificity_prevalence.{png,pdf,svg}.
+care, 2027-40. The SOC point is the median across parameter sets. Writes figures/fig4_specificity_prevalence.{png,pdf,svg}.
 
-    PYTHONPATH=. conda run -n stinotif4 python plotting/plot_fig3_specificity_prevalence.py
+    PYTHONPATH=. conda run -n stinotif4 python plotting/plot_fig4_specificity_prevalence.py
 """
 import sys
 from pathlib import Path
@@ -78,7 +78,7 @@ def main():
     ax.set_xlim(0, 90)
     ax.set_ylim(0, 70)
     ax.legend(title='POC test specificity', loc='upper right', title_fontsize=9)
-    out = REPO / 'figures' / 'fig3_specificity_prevalence'
+    out = REPO / 'figures' / 'fig4_specificity_prevalence'
     for ext in ('png', 'pdf', 'svg'):
         fig.savefig(out.with_suffix(f'.{ext}'))
     print('wrote', out.with_suffix('.png'))

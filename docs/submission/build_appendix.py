@@ -168,14 +168,19 @@ TARGET_INFO = {  # target: (label, window, source)
 
 def targets_table():
     t = pd.read_csv(EXP / 'targets.csv').set_index('target')
+    used = pd.read_csv(EXP / 'draws_used.csv').draw_idx
+    m = pd.read_csv(EXP / 'per_draw_means.csv').set_index('draw_idx').loc[used]
     rows = []
     for k, (label, win, src) in TARGET_INFO.items():
         lo, hi = t.at[k, 'lo'], t.at[k, 'hi']
-        band = f'{pct(lo, 1)}–{pct(hi, 1)}%' if hi < 1 else f'{thou(lo)}–{thou(hi)}'
+        f = (lambda x: pct(x, 1)) if hi < 1 else thou
+        band = f'{f(lo)}–{f(hi)}%' if hi < 1 else f'{f(lo)}–{f(hi)}'
+        fit = f"{f(m[k].median())}{'%' if hi < 1 else ''} ({f(m[k].min())}–{f(m[k].max())})"
         tol = t.at[k, 'accept_tol']
-        rows.append([label, win, band, src, d(t.at[k, 'weight'], 1),
+        rows.append([label, win, band, fit, src, d(t.at[k, 'weight'], 1),
                      d(tol, 1) if pd.notna(tol) else 'Not used'])
-    return md_table(['Target', 'Window', 'Band', 'Source', 'Weight', 'Acceptance tolerance (band-widths)'], rows,
+    return md_table(['Target', 'Window', 'Band', 'Retained sets, median (range)', 'Source', 'Weight',
+                     'Acceptance tolerance (band-widths)'], rows,
                     'Table S7: Calibration targets')
 
 

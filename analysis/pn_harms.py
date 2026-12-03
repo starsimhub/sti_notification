@@ -14,7 +14,7 @@ Definitions (index categories from pn.py):
 Writes:
   results/pn_strategies.csv, results/pn_specificity.csv, results/pn_thresholds.csv
   results/headlines_pn.md     every number quoted in the manuscript, formatted
-  figures/fig4_pn_benefit_harm.{png,pdf,svg}  (A) benefit against reach, with the named strategies; (B) benefit vs harm
+  figures/fig3_pn_benefit_harm.{png,pdf,svg}  (A) benefit against reach, with the named strategies; (B) benefit vs harm
   figures/supplementary/figS3_pn_reach.{png,pdf,svg}  benefit and harm against reach
 
     python analysis/pn_harms.py
@@ -185,7 +185,7 @@ def main():
     for ext in ('png', 'pdf', 'svg'):
         fig.savefig(FIG / 'supplementary' / f'figS3_pn_reach.{ext}')
 
-    # Figure 4: (A) benefit against reach, with the named strategies at their reach; (B) benefit against harm
+    # Figure 3: (A) benefit against reach, with the named strategies at their reach; (B) benefit against harm
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), constrained_layout=True, width_ratios=[1, 1.25])
     ax = axes[0]
     for arm in ('SOC', 'POC'):
@@ -229,7 +229,7 @@ def main():
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:g}'))
     ax.set_title('B', loc='left', fontsize=13)
     for ext in ('png', 'pdf', 'svg'):
-        fig.savefig(FIG / f'fig4_pn_benefit_harm.{ext}')
+        fig.savefig(FIG / f'fig3_pn_benefit_harm.{ext}')
     print('wrote figures')
 
 

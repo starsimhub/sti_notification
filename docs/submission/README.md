@@ -23,8 +23,8 @@ The journal wants editable vector files. Each script writes PNG, PDF and SVG to
 |---|---|---|
 | 1 | `fig1_vds_aetiology.*` | `plotting/plot_fig1_vds_aetiology.py`, reading `results/vds_etiology_presenters_ensemble.csv` from `diagnostics/vds_etiology_ensemble.py` |
 | 2 | `fig2_cascade_notifications.*` | `plotting/plot_fig2_cascade_notifications.py`, reading `results/care_cascade.csv` from `diagnostics/care_cascade.py` |
-| 3 | `fig3_specificity_prevalence.*` | `plotting/plot_fig3_specificity_prevalence.py` |
-| 4 | `fig4_pn_benefit_harm.*` | `analysis/pn_harms.py` |
+| 3 | `fig3_pn_benefit_harm.*` | `analysis/pn_harms.py` |
+| 4 | `fig4_specificity_prevalence.*` | `plotting/plot_fig4_specificity_prevalence.py` |
 | S1 | `supplementary/figS1_vds_management.*` | `plotting/plot_figS1_vds_management.py` (probabilities read from `interventions.py`) |
 | S2 | `supplementary/figS2_calibration.*` | `plotting/plot_figS2_calibration.py` |
 | S3 | `supplementary/figS3_pn_reach.*` | `analysis/pn_harms.py` |

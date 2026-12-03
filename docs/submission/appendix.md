@@ -134,7 +134,7 @@ Women seeking care with vaginal discharge, and men with urethral discharge, are 
 
 ### POC testing
 
-From 2027 in POC scenarios, everyone seeking care with discharge, and every partner attending through partner notification, is tested for NG, CT, and TV, with 95% sensitivity and 98% specificity per pathogen, independently across pathogens. Specificity was varied from 95% to 99·5%, and also set to the WHO minimal (NG 90%, CT 98%, TV 99%) and optimal (NG >98%, modelled as 99%; CT and TV 100%, modelled as 99·9%) specificities.^13^ People are treated for each infection they test positive for. Women who test negative for all three receive presumptive metronidazole with probability 0·8 (main text figure 1B); this treatment does not make them index cases.
+From 2027 in POC scenarios, everyone seeking care with discharge, and every partner attending through partner notification, is tested for NG, CT, and TV, with 95% sensitivity and 98% specificity per pathogen, independently across pathogens. Specificity was varied from 95% to 99·5%, and also set to the WHO minimal (NG 90%, CT 98%, TV 99%) and optimal (NG >98%, modelled as 99%; CT and TV 100%, modelled as 99·9%) specificities.^13^ People are treated for each infection they test positive for. Women who test negative for all three receive presumptive metronidazole with probability 0·8 (figure S1B); this treatment does not make them index cases.
 
 ### Partner notification
 
@@ -167,33 +167,33 @@ We calibrated ten parameters (table S6) against 17 targets (table S7). Each targ
 
 **Table S7: Calibration targets**
 
-| Target | Window | Band | Source | Weight | Acceptance tolerance (band-widths) |
-|---|---|---|---|---|---|
-| HIV prevalence, 15–49 years | 2010–20 | 11·5–15·5% | UNAIDS^4^ | 1·0 | 0·5 |
-| HIV prevalence, all ages | 2000–09 | 9·7–13·1% | UNAIDS^4^ | 1·0 | 0·5 |
-| HIV prevalence, all ages | 2010–21 | 7·9–10·6% | UNAIDS^4^ | 1·0 | 0·5 |
-| HIV new infections per year | 2000–09 | 76 500–127 600 | UNAIDS^4^ | 0·5 | Not used |
-| HIV new infections per year | 2010–21 | 35 100–58 500 | UNAIDS^4^ | 0·5 | Not used |
-| HIV deaths per year | 2000–09 | 67 300–112 200 | UNAIDS^4^ | 1·0 | 0·5 |
-| HIV deaths per year | 2010–21 | 21 800–36 300 | UNAIDS^4^ | 1·0 | 0·5 |
-| NG prevalence, adults | 2015–25 | 1·0–2·5% | IHME^5^ | 2·0 | 0·5 |
-| CT prevalence, adults | 2015–25 | 2·0–8·0% | IHME^5^ (band widened) | 2·0 | 0·0 |
-| TV prevalence, adults | 2015–25 | 7·0–14·0% | IHME^5^ | 2·0 | 0·5 |
-| NG prevalence, women 18–24 years | 2021–22 | 2·2–4·6% | STICH^16^ | 2·0 | 0·5 |
-| CT prevalence, women 18–24 years | 2021–22 | 13·7–18·5% | STICH^16^ | 1·0 | Not used |
-| TV prevalence, women 18–24 years | 2021–22 | 7·6–11·5% | STICH^16^ | 2·0 | 0·5 |
-| Women presenting with VDS without NG, CT, or TV | 2014–16 | 50·6–64·4% | Zimbabwe STI Etiology Study^12^ | 2·0 | 0·5 |
-| NG new infections per year | 2015–25 | 200 000–450 000 | IHME^5^ | 0·5 | 1·0 |
-| CT new infections per year | 2015–25 | 200 000–450 000 | IHME^5^ | 0·5 | Not used |
-| TV new infections per year | 2015–25 | 700 000–1 600 000 | IHME^5^ | 0·5 | Not used |
+| Target | Window | Band | Retained sets, median (range) | Source | Weight | Acceptance tolerance (band-widths) |
+|---|---|---|---|---|---|---|
+| HIV prevalence, 15–49 years | 2010–20 | 11·5–15·5% | 14·0% (12·4–15·7) | UNAIDS^4^ | 1·0 | 0·5 |
+| HIV prevalence, all ages | 2000–09 | 9·7–13·1% | 11·5% (10·7–12·5) | UNAIDS^4^ | 1·0 | 0·5 |
+| HIV prevalence, all ages | 2010–21 | 7·9–10·6% | 10·9% (9·8–11·9) | UNAIDS^4^ | 1·0 | 0·5 |
+| HIV new infections per year | 2000–09 | 76 500–127 600 | 127 300 (115 400–141 900) | UNAIDS^4^ | 0·5 | Not used |
+| HIV new infections per year | 2010–21 | 35 100–58 500 | 51 400 (38 700–62 700) | UNAIDS^4^ | 0·5 | Not used |
+| HIV deaths per year | 2000–09 | 67 300–112 200 | 87 700 (74 900–100 200) | UNAIDS^4^ | 1·0 | 0·5 |
+| HIV deaths per year | 2010–21 | 21 800–36 300 | 19 200 (14 600–26 400) | UNAIDS^4^ | 1·0 | 0·5 |
+| NG prevalence, adults | 2015–25 | 1·0–2·5% | 1·2% (0·8–2·1) | IHME^5^ | 2·0 | 0·5 |
+| CT prevalence, adults | 2015–25 | 2·0–8·0% | 7·2% (5·6–8·0) | IHME^5^ (band widened) | 2·0 | 0·0 |
+| TV prevalence, adults | 2015–25 | 7·0–14·0% | 11·8% (9·4–13·9) | IHME^5^ | 2·0 | 0·5 |
+| NG prevalence, women 18–24 years | 2021–22 | 2·2–4·6% | 3·4% (1·7–5·1) | STICH^16^ | 2·0 | 0·5 |
+| CT prevalence, women 18–24 years | 2021–22 | 13·7–18·5% | 13·2% (10·8–15·1) | STICH^16^ | 1·0 | Not used |
+| TV prevalence, women 18–24 years | 2021–22 | 7·6–11·5% | 9·9% (7·0–12·3) | STICH^16^ | 2·0 | 0·5 |
+| Women presenting with VDS without NG, CT, or TV | 2014–16 | 50·6–64·4% | 53·0% (49·6–58·7) | Zimbabwe STI Etiology Study^12^ | 2·0 | 0·5 |
+| NG new infections per year | 2015–25 | 200 000–450 000 | 421 700 (177 300–654 300) | IHME^5^ | 0·5 | 1·0 |
+| CT new infections per year | 2015–25 | 200 000–450 000 | 1 182 900 (929 400–1 336 200) | IHME^5^ | 0·5 | Not used |
+| TV new infections per year | 2015–25 | 700 000–1 600 000 | 1 568 200 (1 163 900–1 929 500) | IHME^5^ | 0·5 | Not used |
 
 ## 2.2 Procedure
 
 Each disease's targets depended almost entirely on its own parameters: in an earlier calibration of the same model structure, each disease's prevalence was explained by its own parameters with R² of 0·94–1·00, and the network parameters added at most 0·02. A single Latin hypercube sample therefore rarely meets every disease's targets at once. We screened 3000 Latin hypercube samples with one seed each, and formed a pool for each disease of the samples in which that disease was sustained and met its targets (for HIV, prevalence and deaths; for NG, prevalence and incidence; for CT, adult prevalence; for TV, prevalence). HIV samples also carried the network parameters. The pools held 82 samples for HIV, 396 for NG, 709 for CT, and 337 for TV. We then formed 2000 candidate parameter sets by drawing one sample from each pool at random, and ran each with five seeds.
 
-A parameter set was accepted if every infection was sustained (incidence above zero and female prevalence of at least 0·1% in 2025–30) in at least four of five seeds, and if adult CT prevalence lay within its band, every other prevalence target except CT in young women, both HIV mortality targets, and the VDS-aetiology target lay within half a band-width of its band, and NG incidence lay within one band-width. Of the 2000 sets, 443 were accepted. We ranked the accepted sets by their goodness of fit to every target except CT incidence (section 2.4), and retained the best-fitting 50 (2·5% of the candidates). In these, every acceptance target lay within 0·49 band-widths of its band, NG incidence within 0·82, and CT prevalence in young women within 0·59 (below the band). Table S6 gives the retained values, and figure S2 the fit.
+A parameter set was accepted if every infection was sustained (incidence above zero and female prevalence of at least 0·1% in 2025–30) in at least four of five seeds, and if adult CT prevalence lay within its band, every other prevalence target except CT in young women, both HIV mortality targets, and the VDS-aetiology target lay within half a band-width of its band, and NG incidence lay within one band-width. Of the 2000 sets, 443 were accepted. We ranked the accepted sets by their goodness of fit to every target except CT incidence (section 2.4), and retained the best-fitting 50 (2·5% of the candidates). In these, every acceptance target lay within 0·49 band-widths of its band, NG incidence within 0·82, and CT prevalence in young women within 0·59 (below the band). Table S6 gives the retained parameter values, table S7 the fit to each target, and figure S2 the model by sex and age and the HIV fit.
 
-![Figure S2: Calibration fit. Lines show the 50 retained parameter sets (each the mean of five seeds), the grey band the 5–95% range across all 2000 candidate sets, shaded boxes the target bands over their windows, and points the data. HIV data are UNAIDS estimates; NG, CT, and TV adult data are IHME estimates; young-women targets are from the STICH population survey.](../../figures/supplementary/figS2_calibration.pdf){width=100%}
+![Figure S2: The calibrated model. (A–C) NG, CT, and TV prevalence and (D–F) incidence per 100 person-years at risk by sex and age, 2015–25; bars are medians and whiskers 5–95% ranges across the 50 retained parameter sets, each the mean of five seeds. (G–I) HIV prevalence, new infections, and deaths from 2000: lines show the 50 retained parameter sets, the grey band the 5–95% range across all 2000 candidate sets, shaded boxes the target bands over their windows, and points UNAIDS estimates. Table S7 gives the fit to every calibration target.](../../figures/supplementary/figS2_calibration.pdf){width=100%}
 
 ## 2.3 Validation
 
