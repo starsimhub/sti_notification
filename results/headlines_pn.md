@@ -4,42 +4,42 @@ Median (95% UI) across parameter sets; 2027–40; POC at 98% specificity unless 
 
 ## SOC
 
-- **No PN**: infections averted 0·0 (0·0–0·0)% (0 (0–0) per year); notifications by women 516 (376–643) per year, of which unwarranted 298 (192–433) (58·3 (45·4–77·0)%); unwarranted per 100 infections averted NA (NA–NA); notifications by women per 100 averted NA (NA–NA)
-- **Patient referral (current)**: infections averted 2·1 (1·6–2·7)% (86 100 (69 300–114 600) per year); notifications by women 96 700 (87 400–104 200) per year, of which unwarranted 55 900 (50 400–60 200) (57·4 (55·2–61·1)%); unwarranted per 100 infections averted 65·6 (48·4–76·9); notifications by women per 100 averted 112·5 (85·7–129·8)
-- **Enhanced counselling**: infections averted 3·0 (2·3–3·6)% (119 000 (95 600–147 000) per year); notifications by women 109 300 (101 800–117 500) per year, of which unwarranted 59 400 (54 400–63 900) (54·1 (51·9–57·7)%); unwarranted per 100 infections averted 49·4 (39·3–59·8); notifications by women per 100 averted 91·3 (74·3–111·6)
-- **Patient referral, IPSAZ-like**: infections averted 5·4 (4·3–6·3)% (216 700 (182 500–261 400) per year); notifications by women 244 500 (218 000–263 500) per year, of which unwarranted 142 300 (126 900–152 100) (58·4 (55·4–61·8)%); unwarranted per 100 infections averted 65·0 (54·7–75·8); notifications by women per 100 averted 112·5 (93·8–127·5)
-- **Patient referral + past partners**: infections averted 3·1 (2·6–3·9)% (128 300 (107 600–158 000) per year); notifications by women 191 700 (179 000–221 400) per year, of which unwarranted 68 300 (61 700–74 600) (36·1 (29·3–39·8)%); unwarranted per 100 infections averted 53·1 (44·1–65·9); notifications by women per 100 averted 152·3 (119·3–195·6)
-- **EPT**: infections averted 11·5 (10·0–13·2)% (471 200 (424 400–545 900) per year); notifications by women 368 300 (328 600–396 300) per year, of which unwarranted 222 200 (198 300–237 100) (60·4 (57·6–63·9)%); unwarranted per 100 infections averted 45·8 (41·4–54·0); notifications by women per 100 averted 76·0 (67·6–87·7)
-- **EPT + past partners**: infections averted 16·4 (14·3–19·0)% (670 600 (611 900–755 800) per year); notifications by women 566 800 (512 000–624 300) per year, of which unwarranted 254 400 (225 900–274 500) (45·1 (39·6–49·8)%); unwarranted per 100 infections averted 37·7 (34·1–43·4); notifications by women per 100 averted 85·2 (74·8–95·6)
+- **No PN**: infections averted 0·0 (0·0–0·0)% (0 (0–0) per year); notifications by women 528 (327–684) per year, of which unwarranted 311 (195–445) (60·7 (44·9–71·0)%); unwarranted per 100 infections averted NA (NA–NA); notifications by women per 100 averted NA (NA–NA)
+- **Patient referral (current)**: infections averted 2·8 (2·2–3·3)% (101 100 (81 200–136 400) per year); notifications by women 96 200 (87 200–102 100) per year, of which unwarranted 55 500 (50 700–60 500) (57·8 (53·4–63·1)%); unwarranted per 100 infections averted 54·6 (39·9–68·2); notifications by women per 100 averted 92·2 (71·4–116·8)
+- **Enhanced counselling**: infections averted 3·7 (3·1–4·4)% (139 400 (109 000–181 900) per year); notifications by women 109 200 (99 700–115 300) per year, of which unwarranted 60 800 (56 700–65 800) (55·5 (51·4–61·5)%); unwarranted per 100 infections averted 43·9 (34·0–56·9); notifications by women per 100 averted 77·4 (62·2–96·5)
+- **Patient referral, IPSAZ-like**: infections averted 6·8 (5·9–7·7)% (255 900 (200 100–302 100) per year); notifications by women 240 800 (216 900–257 300) per year, of which unwarranted 141 500 (129 200–151 800) (59·1 (54·9–64·7)%); unwarranted per 100 infections averted 55·2 (45·3–71·4); notifications by women per 100 averted 90·9 (80·2–110·4)
+- **Patient referral + past partners**: infections averted 4·1 (3·4–4·9)% (155 600 (125 400–194 400) per year); notifications by women 182 900 (165 600–205 600) per year, of which unwarranted 74 100 (69 300–80 100) (40·7 (36·8–46·1)%); unwarranted per 100 infections averted 47·5 (37·2–60·5); notifications by women per 100 averted 119·8 (94·5–148·3)
+- **EPT**: infections averted 15·4 (13·7–17·0)% (579 200 (484 500–694 900) per year); notifications by women 359 300 (322 100–387 400) per year, of which unwarranted 224 100 (203 500–238 000) (62·2 (58·5–68·1)%); unwarranted per 100 infections averted 38·6 (32·0–48·7); notifications by women per 100 averted 60·7 (52·7–72·3)
+- **EPT + past partners**: infections averted 21·9 (20·1–25·0)% (841 000 (708 700–911 400) per year); notifications by women 529 300 (478 200–586 900) per year, of which unwarranted 274 600 (252 100–289 200) (51·5 (47·9–57·5)%); unwarranted per 100 infections averted 32·8 (28·5–38·9); notifications by women per 100 averted 63·4 (55·8–73·0)
 
 ## POC
 
-- **No PN**: infections averted 0·0 (0·0–0·0)% (0 (0–0) per year); notifications by women 286 (164–485) per year, of which unwarranted 25 (0–50) (7·0 (0·0–16·5)%); unwarranted per 100 infections averted NA (NA–NA); notifications by women per 100 averted NA (NA–NA)
-- **Patient referral (current)**: infections averted 4·9 (4·3–5·9)% (192 500 (166 800–233 900) per year); notifications by women 55 200 (48 100–62 200) per year, of which unwarranted 4300 (3800–4900) (7·7 (6·7–9·5)%); unwarranted per 100 infections averted 2·2 (1·8–2·7); notifications by women per 100 averted 28·5 (22·8–31·8)
-- **Enhanced counselling**: infections averted 6·5 (5·7–7·8)% (256 800 (221 900–304 200) per year); notifications by women 66 600 (58 900–74 300) per year, of which unwarranted 4600 (4100–5300) (6·9 (5·8–8·5)%); unwarranted per 100 infections averted 1·8 (1·4–2·2); notifications by women per 100 averted 25·9 (21·2–29·2)
-- **Patient referral, IPSAZ-like**: infections averted 11·4 (10·0–12·9)% (442 100 (397 800–523 700) per year); notifications by women 132 300 (113 200–150 700) per year, of which unwarranted 10 900 (9700–12 000) (8·4 (7·1–9·9)%); unwarranted per 100 infections averted 2·5 (2·1–2·9); notifications by women per 100 averted 29·5 (25·3–34·0)
-- **Patient referral + past partners**: infections averted 6·7 (5·9–7·8)% (256 500 (235 600–310 500) per year); notifications by women 157 400 (140 800–197 100) per year, of which unwarranted 5200 (4500–5900) (3·3 (2·4–4·0)%); unwarranted per 100 infections averted 2·0 (1·6–2·4); notifications by women per 100 averted 60·7 (50·0–81·3)
-- **EPT**: infections averted 17·9 (16·2–19·9)% (698 600 (617 100–798 100) per year); notifications by women 179 200 (153 400–204 300) per year, of which unwarranted 17 400 (15 200–18 700) (9·6 (8·3–11·1)%); unwarranted per 100 infections averted 2·5 (2·2–3·0); notifications by women per 100 averted 25·7 (21·8–29·2)
-- **EPT + past partners**: infections averted 23·7 (21·7–25·6)% (928 200 (796 700–1 012 900) per year); notifications by women 325 800 (283 900–398 600) per year, of which unwarranted 21 700 (18 700–23 900) (6·5 (4·8–7·8)%); unwarranted per 100 infections averted 2·4 (2·0–2·8); notifications by women per 100 averted 35·3 (30·4–42·2)
+- **No PN**: infections averted 0·0 (0·0–0·0)% (0 (0–0) per year); notifications by women 323 (202–504) per year, of which unwarranted 12 (0–50) (5·4 (0·0–20·2)%); unwarranted per 100 infections averted NA (NA–NA); notifications by women per 100 averted NA (NA–NA)
+- **Patient referral (current)**: infections averted 5·9 (5·0–6·8)% (212 600 (152 700–248 700) per year); notifications by women 52 900 (44 700–60 000) per year, of which unwarranted 4300 (3700–4800) (8·2 (6·8–10·1)%); unwarranted per 100 infections averted 2·1 (1·7–2·8); notifications by women per 100 averted 24·9 (22·4–31·7)
+- **Enhanced counselling**: infections averted 8·0 (6·7–9·2)% (285 400 (203 700–340 500) per year); notifications by women 62 500 (52 100–71 200) per year, of which unwarranted 4700 (4100–5200) (7·6 (6·0–9·6)%); unwarranted per 100 infections averted 1·7 (1·3–2·3); notifications by women per 100 averted 22·2 (19·3–28·4)
+- **Patient referral, IPSAZ-like**: infections averted 13·9 (11·8–16·5)% (496 700 (364 000–586 700) per year); notifications by women 123 500 (103 900–140 300) per year, of which unwarranted 11 400 (10 000–12 200) (9·1 (7·5–11·3)%); unwarranted per 100 infections averted 2·3 (1·8–2·9); notifications by women per 100 averted 25·0 (21·6–31·5)
+- **Patient referral + past partners**: infections averted 8·2 (7·0–9·0)% (284 700 (230 600–344 900) per year); notifications by women 136 300 (116 000–161 900) per year, of which unwarranted 5800 (5100–6400) (4·2 (3·3–5·3)%); unwarranted per 100 infections averted 2·0 (1·6–2·7); notifications by women per 100 averted 47·7 (41·4–60·6)
+- **EPT**: infections averted 22·3 (20·1–25·4)% (780 800 (609 900–935 200) per year); notifications by women 167 600 (139 500–188 900) per year, of which unwarranted 17 800 (15 900–19 500) (10·6 (8·7–13·3)%); unwarranted per 100 infections averted 2·3 (1·8–2·8); notifications by women per 100 averted 21·3 (18·6–26·1)
+- **EPT + past partners**: infections averted 28·8 (25·9–31·8)% (1 020 400 (805 300–1 177 800) per year); notifications by women 282 300 (228 500–334 500) per year, of which unwarranted 23 600 (21 200–27 700) (8·5 (7·0–10·3)%); unwarranted per 100 infections averted 2·4 (1·9–2·9); notifications by women per 100 averted 28·2 (23·8–32·6)
 
 ## Reach of current stable partners needed (from the reach sweep, medians)
 
-- SOC, avert 5%: reach 0·30; unwarranted notifications by women 84 600 per year; all notifications by women 145 300 per year
-- SOC, avert 10%: reach 0·60; unwarranted notifications by women 173 900 per year; all notifications by women 291 800 per year
-- POC, avert 5%: reach 0·13; unwarranted notifications by women 2800 per year; all notifications by women 35 900 per year
-- POC, avert 10%: reach 0·27; unwarranted notifications by women 6000 per year; all notifications by women 72 100 per year
+- SOC, avert 5%: reach 0·23; unwarranted notifications by women 64 200 per year; all notifications by women 109 600 per year
+- SOC, avert 10%: reach 0·45; unwarranted notifications by women 130 900 per year; all notifications by women 217 200 per year
+- POC, avert 5%: reach 0·11; unwarranted notifications by women 2400 per year; all notifications by women 29 500 per year
+- POC, avert 10%: reach 0·23; unwarranted notifications by women 5000 per year; all notifications by women 57 300 per year
 
 ## POC specificity (current patient referral and EPT)
 
-- 0.98, Patient referral (current): unwarranted 4300 (3800–4900) per year (7·7 (6·7–9·5)%); infections averted 4·9 (4·3–5·9)%
-- 0.95, Patient referral (current): unwarranted 10 400 (9500–11 400) per year (16·8 (15·1–19·5)%); infections averted 4·9 (4·3–5·9)%
-- 0.99, Patient referral (current): unwarranted 2100 (1800–2500) per year (4·1 (3·3–5·4)%); infections averted 4·9 (4·3–5·9)%
-- 0.995, Patient referral (current): unwarranted 1100 (878–1300) per year (2·1 (1·7–2·8)%); infections averted 4·9 (4·3–5·9)%
-- tppmin, Patient referral (current): unwarranted 9200 (8100–10 200) per year (15·1 (13·5–18·1)%); infections averted 4·9 (4·3–5·9)%
-- tppopt, Patient referral (current): unwarranted 901 (664–1100) per year (1·7 (1·3–2·1)%); infections averted 4·9 (4·3–5·9)%
-- 0.98, EPT: unwarranted 17 400 (15 200–18 700) per year (9·6 (8·3–11·1)%); infections averted 17·9 (16·2–19·9)%
-- 0.95, EPT: unwarranted 41 400 (37 600–45 100) per year (20·1 (18·4–23·1)%); infections averted 18·1 (16·4–20·0)%
-- 0.99, EPT: unwarranted 8900 (7500–9700) per year (5·1 (4·5–6·0)%); infections averted 17·9 (16·1–19·8)%
-- 0.995, EPT: unwarranted 4600 (3800–5200) per year (2·7 (2·3–3·3)%); infections averted 17·9 (16·1–19·7)%
-- tppmin, EPT: unwarranted 37 200 (32 900–40 500) per year (18·3 (16·7–21·3)%); infections averted 18·0 (16·4–20·1)%
-- tppopt, EPT: unwarranted 3800 (3100–4500) per year (2·2 (1·8–2·8)%); infections averted 17·9 (16·1–19·7)%
+- 0.98, Patient referral (current): unwarranted 4300 (3700–4800) per year (8·2 (6·8–10·1)%); infections averted 5·9 (5·0–6·8)%
+- 0.95, Patient referral (current): unwarranted 10 300 (9300–11 400) per year (17·5 (15·3–21·0)%); infections averted 5·9 (5·0–6·8)%
+- 0.99, Patient referral (current): unwarranted 2200 (1900–2500) per year (4·4 (3·6–5·4)%); infections averted 5·9 (5·0–6·8)%
+- 0.995, Patient referral (current): unwarranted 1100 (898–1300) per year (2·2 (1·7–3·0)%); infections averted 5·9 (5·0–6·8)%
+- tppmin, Patient referral (current): unwarranted 9300 (8300–10 300) per year (16·2 (13·4–19·0)%); infections averted 5·9 (5·0–6·7)%
+- tppopt, Patient referral (current): unwarranted 882 (736–1100) per year (1·8 (1·5–2·3)%); infections averted 6·0 (5·0–6·8)%
+- 0.98, EPT: unwarranted 17 800 (15 900–19 500) per year (10·6 (8·7–13·3)%); infections averted 22·3 (20·1–25·4)%
+- 0.95, EPT: unwarranted 42 500 (39 000–46 000) per year (22·1 (19·1–26·9)%); infections averted 22·5 (20·3–25·6)%
+- 0.99, EPT: unwarranted 9100 (8200–9900) per year (5·8 (4·8–7·3)%); infections averted 22·2 (20·0–25·4)%
+- 0.995, EPT: unwarranted 4800 (4100–5400) per year (3·1 (2·5–4·0)%); infections averted 22·2 (19·9–25·3)%
+- tppmin, EPT: unwarranted 38 300 (35 000–41 500) per year (20·5 (17·3–24·7)%); infections averted 22·6 (20·4–25·6)%
+- tppopt, EPT: unwarranted 3900 (3300–4500) per year (2·5 (2·0–3·2)%); infections averted 22·2 (19·9–25·3)%
