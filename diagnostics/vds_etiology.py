@@ -36,7 +36,7 @@ from _pipeline import row_to_sim_pars, set_pars_local  # noqa
 from model import make_sim                                            # noqa
 from analyzers import VDSEtiology, VDSPresenters                      # noqa
 
-CALIB = REPO / 'experiments' / '14_2026-12-01_larger_mix_and_match' / 'outputs'
+CALIB = REPO / 'experiments' / '17_2026-12-02_ct_adult_band' / 'outputs'
 DRAWS = CALIB / 'draws_used.csv'
 FONT = str(REPO / 'assets' / 'LibertinusSans-Regular.otf')
 

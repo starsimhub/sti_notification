@@ -1,8 +1,7 @@
-"""Appendix figure S2: calibration fit of the retained parameter sets (experiment 14).
+"""Appendix figure S2: calibration fit of the retained parameter sets (experiment 17).
 
-Same data as experiments/14_2026-12-01_larger_mix_and_match/plot_ensemble.py, without the
-working title, the validation table (in the appendix text instead), and the
-unfitted CT 25-30 panel. Writes figures/supplementary/figS2_calibration.{png,pdf,svg}, and a copy in the experiment's figures/.
+One panel per calibration target group (experiment 17's targets: exp 10's, patched by the experiment's targets.py),
+with IHME CT prevalence (data/zimbabwe_ihme_ct_prevalence.csv, from stisim_vddx_zim) as the CT comparator. Writes figures/supplementary/figS2_calibration.{png,pdf,svg}, and a copy in the experiment's figures/.
 
     conda run -n stinotif4 python plotting/plot_figS2_calibration.py
 """
@@ -17,10 +16,13 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
-EXP = REPO / 'experiments' / '14_2026-12-01_larger_mix_and_match'
+EXP = REPO / 'experiments' / '17_2026-12-02_ct_adult_band'
 spec = importlib.util.spec_from_file_location('exp10', REPO / 'experiments' / '10_2026-11-25_v4_calibration' / 'run.py')
 exp10 = sys.modules['exp10'] = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(exp10)
+sys.path.insert(0, str(EXP))
+import targets as t17  # noqa: E402
+t17.patch_exp10(exp10)
 T = exp10.TARGETS
 
 ts = pd.read_parquet(EXP / 'outputs' / 'timeseries.parquet')
@@ -28,6 +30,7 @@ m = pd.read_csv(EXP / 'outputs' / 'priors.csv').merge(pd.read_csv(EXP / 'outputs
 keep = pd.read_csv(EXP / 'outputs' / 'draws_used.csv').draw_idx.tolist()
 sti = pd.read_csv(REPO / 'data' / 'zimbabwe_sti_data.csv')
 hiv = pd.read_csv(REPO / 'data' / 'zimbabwe_hiv_calib.csv')
+ihme_ct = pd.read_csv(REPO / 'data' / 'zimbabwe_ihme_ct_prevalence.csv')
 INK, ENV, BAND, STRONG = '#1f1f1f', '#d9d9d9', '#2a6fdb', '#1f4fa8'
 
 
@@ -44,6 +47,7 @@ PANELS = [
     ('HIV new infections (thousands per year)', 'hiv', 'new_infections', 1e-3, ['hiv_inf_2000s', 'hiv_inf_2010s'], (hiv, 'hiv_new_infections')),
     ('HIV deaths (thousands per year)', 'hiv', 'new_deaths', 1e-3, ['hiv_deaths_2000s', 'hiv_deaths_2010s'], (hiv, 'hiv_new_deaths')),
     ('NG prevalence, adults (%)', 'ng', 'prevalence', 100, ['ng_prev'], (sti, 'ng_prevalence')),
+    ('CT prevalence, adults (%)', 'ct', 'prevalence', 100, ['ct_prev'], (ihme_ct, 'ct_prevalence')),
     ('TV prevalence, adults (%)', 'tv', 'prevalence', 100, ['tv_prev'], (sti, 'tv_prevalence')),
     ('NG prevalence, women 18–24 years (%)', 'ng', exp10.YOUNG, 100, ['ng_prev_f_18_24_stich'], None),
     ('CT prevalence, women 18–24 years (%)', 'ct', exp10.YOUNG, 100, ['ct_prev_f_18_24_stich'], None),
@@ -55,8 +59,11 @@ PANELS = [
 
 from style import set_style  # noqa: E402
 set_style(9)
-fig, axes = plt.subplots(3, 4, figsize=(16, 10), constrained_layout=True)
-for ax, (title, d, key, s, tgts, data) in zip(axes.flat, PANELS):
+fig, axes = plt.subplots(4, 4, figsize=(16, 13), constrained_layout=True)
+slots = list(axes[0]) + [axes[r, c] for r in (1, 2, 3) for c in range(3)]  # rows: HIV; adult prevalence; women 18-24; incidence
+for r in (1, 2, 3):
+    axes[r, 3].axis('off')
+for ax, (title, d, key, s, tgts, data) in zip(slots, PANELS):
     wide = series(d, key) * s
     q = wide.quantile([0.05, 0.95], axis=1).T
     ax.fill_between(q.index, q[0.05], q[0.95], color=ENV, lw=0, label=f'All {wide.shape[1]} candidate sets, 5–95%')

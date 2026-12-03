@@ -1,4 +1,4 @@
-"""Exp 17 retention (same rule as exp 14, with the targets in targets.py): the best 2.5% of the 2000 combinations by goodness of fit, excluding CT incidence.
+"""Exp 17 retention (exp 14's rule, with the targets in targets.py, ranking acceptable sets only): the best 2.5% of the 2000 combinations by goodness of fit, excluding CT incidence.
 
 CT incidence (IHME) is about four band-widths from every combination and is not an acceptance target; in exp 10's
 score it carried about two-thirds of the total, so ranking by that score selected the lowest CT incidence rather than
@@ -29,7 +29,7 @@ targets = [t for t in exp10.TARGETS if t != 'ct_new_inf_per_yr']
 w = pd.Series({t: exp10.WEIGHTS.get(t, 1.0) for t in targets})
 per_draw['score'] = sum(w[t] * per_draw[f'dist_{t}'] for t in targets) / w.sum()
 per_draw['max_dist'] = per_draw[[f'dist_{t}' for t in targets]].max(axis=1)
-eligible = per_draw[per_draw.min_seeds_sustained >= exp10.MIN_SEEDS_SUSTAINED]
+eligible = per_draw[per_draw.acceptable]  # exp 14 ranked all sustained sets; here the best-scoring ones sit just above the CT band
 n_keep = round(SHARE * len(per_draw))
 keep = eligible.nsmallest(n_keep, 'score')
 assert keep.acceptable.all(), 'a retained set fails the acceptance criteria'

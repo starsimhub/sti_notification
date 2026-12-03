@@ -110,7 +110,7 @@ SNAPSHOT_YEARS = (2027, 2030, 2035, 2040)
 
 DRAWS_CSV = Path(os.environ.get(
     'DRAWS',
-    REPO / 'experiments' / '14_2026-12-01_larger_mix_and_match' / 'outputs' / 'draws_used.csv'))
+    REPO / 'experiments' / '17_2026-12-02_ct_adult_band' / 'outputs' / 'draws_used.csv'))
 
 
 def build_pn_cells():
