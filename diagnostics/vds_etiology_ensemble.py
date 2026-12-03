@@ -33,7 +33,7 @@ os.chdir(REPO)
 from _pipeline import row_to_sim_pars, build_sim  # noqa
 from analyzers import VDSPresenters                # noqa
 
-DRAWS = REPO / 'experiments' / '17_2026-12-02_ct_adult_band' / 'outputs' / 'draws_used.csv'
+DRAWS = REPO / 'experiments' / '18_2026-12-03_pn_ngct_index' / 'outputs' / 'draws_used.csv'
 OUT = REPO / 'results' / 'vds_etiology_presenters_ensemble.csv'
 MARGINALS = VDSPresenters.MARGINALS
 COMBOS = VDSPresenters.COMBOS

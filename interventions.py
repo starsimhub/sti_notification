@@ -111,30 +111,29 @@ BASELINE_ATTEND = {'stable': {'f': 0.80, 'm': 0.50},
 INDEX_TREATMENTS = ('ng_tx', 'ct_tx', 'metronidazole')
 
 
-def baseline_pn_eligibility(sim):
-    """Index-case selector for PN: any agent whose NG, CT or metronidazole
-    treatment fired this step. Cycle prevention is handled inside
+def make_pn_eligibility(poc=None, intv_year=2027):
+    """Index-case selector for PN: agents whose NG or CT treatment fired this step, plus
+    metronidazole once the POC panel is in place. Under syndromic management, metronidazole
+    alone (vaginitis, managed as BV/TV) does not lead to partner notification; under POC,
+    metronidazole follows a positive TV test, so it does. Cycle prevention is handled inside
     :class:`pn.PartnerNotification`.
     """
-    intv = sim.interventions
-    masks = []
-    for name in INDEX_TREATMENTS:
-        tx = intv.get(name)
-        if tx is not None:
-            masks.append(tx.ti_treated == tx.ti)
-    if not masks:
-        return ss.uids()
-    combined = masks[0]
-    for m in masks[1:]:
-        combined = combined | m
-    return combined.uids
+    def eligibility(sim):
+        names = INDEX_TREATMENTS if (poc and sim.now.years >= intv_year) else ('ng_tx', 'ct_tx')
+        uids = ss.uids()
+        for name in names:
+            tx = sim.interventions.get(name)
+            if tx is not None:
+                uids = uids | (tx.ti_treated == tx.ti).uids
+        return uids
+    return eligibility
 
 
 def make_pn(poc=None, pn_pars=None):
     """Build the shared partner-notification intervention.
 
-    The index pool draws from NG/CT/metronidazole treatments collectively;
-    notify/attend rates are set once (no per-disease stratification).
+    The index pool is NG/CT treatment, plus metronidazole under POC (see
+    :func:`make_pn_eligibility`); notify/attend rates are set once (no per-disease stratification).
     Routing of attendees is poc-aware:
 
       * SOC: :class:`SyndromicPN` routes attendees through syndromic_vds/uds.
@@ -160,7 +159,7 @@ def make_pn(poc=None, pn_pars=None):
     cls = POCPN if poc else SyndromicPN
     kw = dict(panel_name='panel') if poc else dict(
         syndromic_vds_name='syndromic_vds', syndromic_uds_name='syndromic_uds')
-    return cls(eligibility=baseline_pn_eligibility, name='pn', label='pn',
+    return cls(eligibility=make_pn_eligibility(poc), name='pn', label='pn',
                pars=pn_pars_built, **kw, **overrides)
 
 

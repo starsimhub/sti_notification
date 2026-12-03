@@ -28,7 +28,7 @@ sys.path[:0] = [str(REPO), str(REPO / 'calibration' / 'artifacts' / 'scripts')]
 os.chdir(REPO)
 from _pipeline import row_to_sim_pars, build_sim  # noqa
 
-DRAWS = REPO / 'experiments' / '17_2026-12-02_ct_adult_band' / 'outputs' / 'draws_used.csv'
+DRAWS = REPO / 'experiments' / '18_2026-12-03_pn_ngct_index' / 'outputs' / 'draws_used.csv'
 OUT = REPO / 'results' / 'network_age_profile.csv'
 BINS = [15, 20, 25, 30, 35, 40, 50]
 P = ('ng', 'ct', 'tv')

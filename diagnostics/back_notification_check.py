@@ -18,7 +18,7 @@ def run(t):
         out[f'{d}_prev'] = 100 * float(np.mean(np.asarray(sim.results[d].prevalence.values)[m]))
     return out
 
-rows = pd.read_csv('experiments/17_2026-12-02_ct_adult_band/outputs/draws_used.csv').to_dict('records')
+rows = pd.read_csv('experiments/18_2026-12-03_pn_ngct_index/outputs/draws_used.csv').to_dict('records')
 tasks = [dict(row=r, seed=int(r['draw_idx']) * 1000 + k, block=b) for r in rows for k in range(2) for b in (False, True)]
 df = pd.DataFrame(sc.parallelize(run, tasks, ncpus=150))
 print(df.groupby('block').mean(numeric_only=True).drop(columns='draw').round(3).to_string())

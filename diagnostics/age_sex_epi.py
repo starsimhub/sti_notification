@@ -23,7 +23,7 @@ sys.path[:0] = [str(REPO), str(REPO / 'calibration' / 'artifacts' / 'scripts')]
 os.chdir(REPO)
 from _pipeline import row_to_sim_pars, build_sim  # noqa: E402
 
-DRAWS = REPO / 'experiments' / '17_2026-12-02_ct_adult_band' / 'outputs' / 'draws_used.csv'
+DRAWS = REPO / 'experiments' / '18_2026-12-03_pn_ngct_index' / 'outputs' / 'draws_used.csv'
 OUT = REPO / 'results' / 'age_sex_epi.csv'
 AGES = ['15_20', '20_25', '25_30', '30_35', '35_50', '50_65']
 P = ('ng', 'ct', 'tv')

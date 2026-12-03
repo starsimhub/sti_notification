@@ -29,7 +29,7 @@ from _pipeline import row_to_sim_pars, set_pars_local  # noqa
 from model import make_sim                             # noqa
 from scenarios import PN_INTENSITY                     # noqa
 
-DRAWS = REPO / 'experiments' / '17_2026-12-02_ct_adult_band' / 'outputs' / 'draws_used.csv'
+DRAWS = REPO / 'experiments' / '18_2026-12-03_pn_ngct_index' / 'outputs' / 'draws_used.csv'
 N_SEEDS = 5
 ARMS = {'SOC': dict(poc=None), 'POC': dict(poc=True)}
 # tx -> disease state key for the "had a real STI" test (TV via metronidazole;
