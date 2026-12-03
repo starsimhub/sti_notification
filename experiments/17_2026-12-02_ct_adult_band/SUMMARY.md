@@ -25,7 +25,7 @@ under those targets? See `README.md`.
 2. **Why retention ranks acceptable sets only.** Exp 14 ranked all sustained sets, and its best 50 were all
    acceptable. Here the best-scoring sets sat just above the 8% CT ceiling: the first `retain.py` run failed its
    assertion that every kept set is acceptable. `retain.py` now ranks the 443 acceptable sets only. Re-running it on
-   3 Dec gives a byte-identical `outputs/draws_used.csv`, and `run_retain.log` now holds that clean run.
+   3 Dec gives a byte-identical `outputs/draws_used.csv`, and the local `run_retain.log` (not committed) now holds that clean run.
 3. **Fit of the retained 50 (median, range).**
 
    | Target | Retained | Band |

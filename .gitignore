@@ -74,3 +74,15 @@ figures/_archive/
 # Fat factorial outputs from run_scenarios.py — see docs/superpowers/specs/2026-07-20-plot-data-extract-design.md
 raw_results/
 !raw_results/.gitkeep
+
+# Run logs, completion flags and smoke-test output (keep local)
+results/*.log
+results/*.done
+results/*.out
+results/scenarios_smoke*
+experiments/*/*.log
+experiments/*/*.done
+scratch/
+*.jsonl
+*.parquet
+experiments/*/outputs/screen/
