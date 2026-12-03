@@ -11,7 +11,7 @@ Partner notification is a standard part of STI case management, and in sub-Sahar
 
 Using an agent-based model calibrated to Zimbabwe, including the aetiology of vaginal discharge among women presenting for care, we compared partner-notification strategies evaluated in the region, under syndromic management and point-of-care testing. We found the following:
 
-- Under syndromic management, current patient referral averted about 2% of infections, while more than half the notifications women made followed a diagnosis without an STI, about two unwarranted notifications for every three infections averted.
+- Under syndromic management, current patient referral averted about 3% of infections, while more than half the notifications women made followed a diagnosis without an STI, about one unwarranted notification for every two infections averted.
 - With accurate point-of-care diagnosis, unwarranted notifications fell to fewer than three per 100 infections averted, and the same reach did more than twice the good.
 - Even so, averting 10% of infections required reaching about a quarter of stable partners, well beyond current patient referral among young people in Zimbabwe.
 - Test specificity, as set in target product profiles, determined how many notifications were unwarranted.
